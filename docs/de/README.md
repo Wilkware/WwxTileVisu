@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.3.20250829-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.4.20261104-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Erweiterung, um das gleiche HTML im WebFront und in der Kachel-Visualisierung (TileVisu) zusammen mit dem WwxSkin zu nutzen.
@@ -18,11 +18,25 @@ Erweiterung, um das gleiche HTML im WebFront und in der Kachel-Visualisierung (T
 
 Da die TileVisu derzeit noch keine Skins unterstützt, ist ein Umweg über ein JavaScript erforderlich.  
 Dieses JavaScript prüft, ob das HTML im WebFront angezeigt wird. Wenn nicht, wird ein Stylesheet in den Head injiziert.  
-Dieses Stylesheet unterstützt die gleichen CSS-Klassen wie der WwxSkin, sodass das gleiche HTML übergangsweise in beiden Visualisierungen genutzt werden kann.
+Dieses Stylesheet unterstützt die gleichen CSS-Klassen wie der WwxSkin, sodass das gleiche HTML übergangsweise in beiden Visualisierungen genutzt werden kann.  
+Die neuen Klassen ab v1.4 (`tiles`, `fit`, Hilfsklassen und Badges) gibt es nur in der Kachel-Visu, der WwxSkin kennt sie nicht.
+
+Tabellenstile (`<table class="wwx ...">`):
+
+* Kopf: `olive`, `blue`, `orange`, `light`, `dark`, `theme`, `lines` (an `<thead>`)
+* `tiles` (an `<table>`): Zeilen als abgerundete Kacheln wie in der Kachel-Visu, kleiner gedimmter Kopf.
+  Sortierte Spalte mit `<th class="sel">` (Pfeil ab) bzw. `<th class="sel asc">` (Pfeil auf), markierte Zeile mit `<tr class="sel">`.
+* Ausrichtung je Spalte: `tc1` … `tc10` (zentriert), `tr1` … `tr10` (rechtsbündig)
+* Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
+
+Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile),
+`wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red` (ohne Farbe neutral) sowie `fixed` (gleiche Breite) und `small` (kleines Kennzeichen).
 
 ### 2. Voraussetzungen
 
 * Symcon ab Version 8.1
+* Für `tiles`, Hilfsklassen und Badges: aktueller Browser bzw. App mit Unterstützung relativer CSS-Farben (`rgb(from …)`), z. B. iOS/Safari ab 16.4, Chrome/Android WebView ab 119
+* Farben kommen aus den Theme-Variablen der Kachel-Visu (`--content-color`, `--card-color`)
 
 ### 3. Installation
 
@@ -32,6 +46,8 @@ Dieses Stylesheet unterstützt die gleichen CSS-Klassen wie der WwxSkin, sodass 
     `<script type="application/javascript" src="./tile/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./tile/wwx.js?v=1.4.20261104"`.  
+    `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
 > Das Verzeichnis `/usr/share/symcon/` gehört zur Symcon-Installation. Nach einem Symcon-Update sollte geprüft werden, ob die Dateien noch vorhanden sind.
@@ -39,6 +55,14 @@ Dieses Stylesheet unterstützt die gleichen CSS-Klassen wie der WwxSkin, sodass 
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/ip-symcon-skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.4.20261104
+
+* _NEW_: Tabellenstil `tiles` (Zeilen als Kacheln, Sortierpfeil über `sel`/`asc`, markierte Zeile)
+* _NEW_: Version aus `wwx.js?v=…` wird an `wwx.css` weitergegeben (gegen den Browser-Cache)
+* _NEW_: Hilfsklassen `wwx-sub`, `wwx-dim`, `wwx-nowrap`, `wwx-alert`, `wwx-note`, `wwx-time`, `wwx-badge` und Spaltenklasse `fit`
+* _CHG_: Standardtabelle: Zeilen abwechselnd hinterlegt statt Trennlinien, Zellen leicht gedimmt, Kopf abgerundet
+* _FIX_: Dokumentation der Tabellenstile
 
 v1.3.20250829
 

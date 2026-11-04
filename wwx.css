@@ -1,13 +1,13 @@
 /**
  * wwx.css
  *
- * Injection stylesheet for the new TileVisu (version 7.x).
+ * Injection stylesheet for the new TileVisu.
  * Background: Use the same HTML & CSS (~HTMLBox) in WebFront and TileVisu!
  * https://github.com/wilkware/WwxTileVisu
  *
  * @package       WwxTileView - (W)ilk(w)are E(x)tension for Tile Visu
  * @author        Heiko Wilknitz <heiko@wilkware.de>
- * @copyright     2024 Heiko Wilknitz
+ * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
  * 
@@ -26,13 +26,13 @@ body {
     }
 
     ::-webkit-scrollbar-track {
-        border-radius: 5px;
+        border-radius: 4px;
         background: transparent;
         border: solid 3px transparent;
     }
     /* Handle */
     ::-webkit-scrollbar-thumb {
-        border-radius: 5px;
+        border-radius: 4px;
         background: transparent;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -49,7 +49,7 @@ body {
 table.wwx {
     border-collapse: collapse;
     width: 100%;
-    font-size: 14px;
+/*    font-size: 14px; */
 }
 
 .wwx th,
@@ -59,13 +59,30 @@ table.wwx {
     padding: 4px;
 }
 
+.wwx td {
+    opacity: 75%;
+    /* color: color-mix(in srgb, var(--content-color) 80%, transparent); */
+}    
+
+/*
 .wwx tr {
     border-bottom: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+}
+*/
+.wwx tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--content-color) 5%, transparent);
+}
+
+.wwx tr:nth-child(even) td:first-child {
+    border-radius: 4px 0 0 4px;
+}
+.wwx tr:nth-child(even) td:last-child {
+    border-radius: 0 4px 4px 0;
 }
 
 .wwx thead {
     font-weight: bold;
-    color: rgb(255, 255, 255);
+ /*   color: rgb(255, 255, 255); */
     position: sticky;
     top: 0;
 }
@@ -74,15 +91,13 @@ table.wwx {
     border-bottom: 0px; 
 }
 
-/*
 .wwx thead th:first-child {
-    border-radius: 5px 0 0 5px;
+    border-radius: 4px 0 0 4px;
 }
 
 .wwx thead th:last-child {
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 4px 4px 0;
 }
-*/
 
 .wwx thead.olive {
     background-color: rgb(160, 160, 0);
@@ -154,4 +169,167 @@ table.wwx {
 .tr9  tr>:nth-child(9),
 .tr10 tr>:nth-child(10) {
     text-align: right;
+}
+
+/*
+ * Table style 'tiles' (since v1.4)
+ * Rows as rounded tiles like the TileVisu itself, dimmed small header.
+ * Usage: <table class="wwx tiles"> ... </table>
+ * Column alignment with tcN/trN, sorted column with <th class="sel">
+ * (arrow down) or <th class="sel asc"> (arrow up), selected row with
+ * <tr class="sel">.
+ */
+table.wwx.tiles {
+    border-collapse: separate;
+    border-spacing: 0 3px;
+    font-size: 12px;
+    color: var(--content-color);
+}
+
+.wwx.tiles tr,
+.wwx.tiles tr:nth-child(even) {
+    border-bottom: 0px;
+    background-color: transparent;
+}
+
+.wwx.tiles thead {
+    font-weight: 500;
+    background-color: var(--card-color);
+}
+
+.wwx.tiles th {
+    padding: 0 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    color: rgb(from var(--content-color) r g b / 45%);
+}
+
+.wwx.tiles th.sel {
+    color: var(--content-color);
+}
+
+.wwx.tiles th.sel::after {
+    content: ' \2193';
+}
+
+.wwx.tiles th.sel.asc::after {
+    content: ' \2191';
+}
+
+.wwx.tiles td {
+    opacity: 100%;
+    padding: 4px 8px;
+    background-color: rgb(from var(--content-color) r g b / 4%);
+}
+
+.wwx.tiles tr td:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.wwx.tiles tr td:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.wwx.tiles tr td:only-child {
+    border-radius: 8px;
+}
+
+.wwx.tiles tr.sel td {
+    font-weight: 700;
+    background-color: rgb(from var(--content-color) r g b / 12%);
+}
+
+/* Column as narrow as its content (e.g. badges, time) */
+.wwx th.fit,
+.wwx td.fit {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Helpers for content (usable in all table styles) */
+.wwx-sub {
+    display: block;
+    font-size: 10px;
+    color: rgb(from var(--content-color) r g b / 50%);
+}
+
+.wwx-dim {
+    color: rgb(from var(--content-color) r g b / 50%);
+}
+
+.wwx-nowrap {
+    white-space: nowrap;
+}
+
+.wwx-alert {
+    font-weight: 600;
+    color: rgb(243, 90, 44);
+}
+
+.wwx-note {
+    padding: 20px 8px;
+    text-align: center;
+    color: rgb(from var(--content-color) r g b / 55%);
+}
+
+.wwx-time {
+    padding: 2px 8px 0;
+    font-size: 10px;
+    text-align: right;
+    color: rgb(from var(--content-color) r g b / 45%);
+}
+
+/* Badges, colors like the message badges (default = neutral) */
+.wwx-badge {
+    display: inline-block;
+    margin: 1px 4px 1px 0;
+    padding: 1px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    color: rgb(from var(--content-color) r g b / 50%);
+    background-color: rgb(from var(--content-color) r g b / 10%);
+}
+
+.wwx-badge.fixed {
+    min-width: 58px;
+    margin: 0;
+}
+
+.wwx-badge.small {
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 9px;
+}
+
+.wwx-badge.green,
+.wwx-badge.blue,
+.wwx-badge.yellow,
+.wwx-badge.orange,
+.wwx-badge.red {
+    color: rgb(255, 255, 255);
+}
+
+.wwx-badge.green {
+    background-color: rgb(88, 169, 6);
+}
+
+.wwx-badge.blue {
+    background-color: rgb(17, 160, 243);
+}
+
+.wwx-badge.yellow {
+    background-color: rgb(255, 193, 7);
+}
+
+.wwx-badge.orange {
+    background-color: rgb(255, 152, 0);
+}
+
+.wwx-badge.red {
+    background-color: rgb(243, 90, 44);
 }
