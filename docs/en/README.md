@@ -52,7 +52,7 @@ Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red 
 > [!NOTE]
 > The directory `/usr/share/symcon/` belongs to the Symcon installation. After a Symcon update, check whether the files are still present.
 
-A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/ip-symcon-skins/wwx-tile-visu/) (German).
+A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
 
