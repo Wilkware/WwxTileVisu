@@ -36,3 +36,28 @@ if (!root.getAttribute('xmlns')) {
     link.href = "./tile/wwx.css" + (version ? '?' + version : '');
     document.head.appendChild(link);
 }
+
+// Refresh button (since v1.5): <button class="wwx-refresh" data-refresh="key"></button>
+// Calls the refresh switch ./hook/refresh?key=... and spins the icon while waiting.
+// The redrawn content arrives via the variable update; errors mark the button red.
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.wwx-refresh') : null;
+    if (!btn || btn.classList.contains('busy')) return;
+    btn.classList.remove('error');
+    btn.classList.add('busy');
+    fetch('./hook/refresh?key=' + encodeURIComponent(btn.getAttribute('data-refresh') || ''), {cache: 'no-cache'})
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+            if (!d.ok) {
+                btn.classList.add('error');
+                btn.title = d.message || 'Fehler';
+            }
+        })
+        .catch(function () {
+            btn.classList.add('error');
+            btn.title = 'Nicht erreichbar';
+        })
+        .finally(function () {
+            btn.classList.remove('busy');
+        });
+});

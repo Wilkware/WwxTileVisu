@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.4.20261104-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.5.20261128-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Erweiterung, um das gleiche HTML im WebFront und in der Kachel-Visualisierung (TileVisu) zusammen mit dem WwxSkin zu nutzen.
@@ -32,6 +32,15 @@ Tabellenstile (`<table class="wwx ...">`):
 Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile),
 `wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red` (ohne Farbe neutral) sowie `fixed` (gleiche Breite) und `small` (kleines Kennzeichen).
 
+Aktualisieren-Knopf (ab v1.5):
+
+* `<button type="button" class="wwx-refresh" data-refresh="schluessel"></button>`: kleiner Knopf mit Kreispfeil (CSS-Maske, kein SVG im HTML).
+  Ein Klick ruft `./hook/refresh?key=schluessel` auf (JSON-Antwort `{ok, skipped, message}`); währenddessen dreht sich der Pfeil (`busy`), bei Fehler wird er rot (`error`, Meldung als Tooltip).
+  Der Knopf lädt die Kachel nicht selbst neu: Der Webhook startet das Skript, das die HTML-Variable neu schreibt, und die Kachel zeigt den neuen Inhalt über die Variablenänderung.
+  Den Webhook stellt man selbst bereit, siehe [Webhook einrichten](#webhook-einrichten).
+* `wwx-foot` (Fußzeile, bleibt beim Scrollen unten stehen): `<div class="wwx-foot"><span class="wwx-time">Stand …</span><button class="wwx-refresh" …></button></div>` – Knopf klein rechts neben dem Stand.
+* `wwx-head` mit `wwx-title` (Kopfzeile, bleibt oben stehen) für Kacheln mit eigenen Bedienelementen oben; Knopf in normaler Größe.
+
 ### 2. Voraussetzungen
 
 * Symcon ab Version 8.1
@@ -46,15 +55,72 @@ Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote
     `<script type="application/javascript" src="./tile/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./tile/wwx.js?v=1.4.20261104"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./tile/wwx.js?v=1.5.20261128"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
 > Das Verzeichnis `/usr/share/symcon/` gehört zur Symcon-Installation. Nach einem Symcon-Update sollte geprüft werden, ob die Dateien noch vorhanden sind.
 
+#### Webhook einrichten
+
+Nur nötig, wenn der Aktualisieren-Knopf `wwx-refresh` genutzt wird.
+
+1. Ein neues Skript anlegen und folgenden Code einfügen. Im Array `$scripts` je Knopf den Schlüssel (`data-refresh`) und die ID des Skripts eintragen, das die HTML-Variable der Kachel neu schreibt.
+2. In der Instanz _WebHook Control_ (Kern Instanzen) einen Hook `/hook/refresh` anlegen und als Ziel dieses Skript wählen. Der Pfad ist in `wwx.js` fest vorgegeben.
+3. Im HTML der Kachel den Knopf mit dem passenden Schlüssel ausgeben, z. B. `<button type="button" class="wwx-refresh" data-refresh="wetter"></button>`.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// Webhook /hook/refresh for wwx-refresh buttons.
+// Key (data-refresh) => script that rewrites the tile's HTML variable
+$scripts = [
+    'wetter' => 12345,
+];
+// Lock time per key in seconds
+$cooldown = 30;
+
+header('Content-Type: application/json');
+$key = (string) ($_GET['key'] ?? '');
+$id = $scripts[$key] ?? 0;
+if (!IPS_ScriptExists($id)) {
+    echo json_encode(['ok' => false, 'skipped' => false, 'message' => 'Unbekannter Schlüssel']);
+    return;
+}
+if ((time() - IPS_GetScript($id)['ScriptExecuted']) < $cooldown) {
+    echo json_encode(['ok' => true, 'skipped' => true, 'message' => 'Gerade erst aktualisiert']);
+    return;
+}
+IPS_RunScriptWait($id);
+echo json_encode(['ok' => true, 'skipped' => false, 'message' => 'Aktualisiert']);
+```
+
+Antwort an `wwx.js`:
+
+| Feld      | Bedeutung |
+| --------- | --------- |
+| `ok`      | `false` färbt den Knopf rot, `message` erscheint als Tooltip. |
+| `skipped` | `true`, wenn das Skript wegen der Sperrzeit nicht gestartet wurde. Das ist kein Fehler, die Daten sind ja gerade erst frisch (`ok` bleibt `true`). |
+| `message` | Kurzer Text, z. B. für den Tooltip im Fehlerfall. |
+
+> [!IMPORTANT]
+> Ein Webhook ist ohne Anmeldung erreichbar, auch über Symcon Connect. Deshalb nimmt das Skript nur die im Array hinterlegten Schlüssel an und führt nie eine Skript-ID aus der URL aus.
+> Die Sperrzeit verhindert, dass Doppelklicks, mehrere Geräte oder wiederholte Aufrufe das Zielskript mehrfach starten und externe Dienste im Sekundentakt abfragen.
+> Sie richtet sich nach dem letzten Lauf des Zielskripts, ein Lauf per Timer zählt also mit.
+
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.5.20261128
+
+* _NEW_: Aktualisieren-Knopf `wwx-refresh` (Kreispfeil als CSS-Maske, kein SVG im HTML), Zustände `busy` (Pfeil dreht sich) und `error` (rot, Meldung als Tooltip)
+* _NEW_: Klick-Behandlung in `wwx.js`: Aufruf `./hook/refresh?key=…` (aus `data-refresh`), Auswertung der JSON-Antwort; ein laufender Aufruf wird nicht doppelt gestartet
+* _NEW_: Fußzeile `wwx-foot` (`sticky` unten, Hintergrund wie die Kachel): Stand `wwx-time` links, kleiner Knopf rechts – Standardplatz für den Knopf
+* _NEW_: Kopfzeile `wwx-head` mit `wwx-title` (`sticky` oben) für Kacheln mit eigenen Bedienelementen oben
+* _NEW_: Beispiel-Skript für den Webhook `/hook/refresh` mit Sperrzeit je Schlüssel in der Dokumentation
 
 v1.4.20261104
 

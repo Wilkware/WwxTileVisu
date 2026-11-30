@@ -333,3 +333,102 @@ table.wwx.tiles {
 .wwx-badge.red {
     background-color: rgb(243, 90, 44);
 }
+
+/**
+ * Refresh button and header line (since v1.5)
+ *
+ * <div class="wwx-head"><span class="wwx-title">Title</span>
+ *   <button class="wwx-refresh" data-refresh="key" title="Aktualisieren"></button></div>
+ * Look like the refresh button of the Blink tile; wwx.js calls ./hook/refresh?key=...
+ * and spins the icon while waiting ('busy'), 'error' on failure.
+ */
+.wwx-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 6px;
+    background-color: var(--card-color);
+}
+
+.wwx-head .wwx-title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wwx-refresh {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--accent-color);
+    background-color: color-mix(in srgb, var(--accent-color) 12%, transparent);
+}
+
+.wwx-refresh:hover {
+    background-color: color-mix(in srgb, var(--accent-color) 22%, transparent);
+}
+
+.wwx-refresh::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.wwx-refresh.busy::before {
+    animation: wwx-spin 1s linear infinite;
+}
+
+.wwx-refresh.error {
+    color: rgb(243, 90, 44);
+    background-color: color-mix(in srgb, rgb(243, 90, 44) 12%, transparent);
+}
+
+@keyframes wwx-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer with timestamp and refresh button (since v1.5) */
+.wwx-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0 0 8px;
+    background-color: var(--card-color);
+}
+
+.wwx-foot .wwx-time {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+}
+
+.wwx-foot .wwx-refresh {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+.wwx-foot .wwx-refresh::before {
+    width: 15px;
+    height: 15px;
+}
