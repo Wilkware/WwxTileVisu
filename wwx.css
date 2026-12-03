@@ -829,7 +829,8 @@ table.wwx.tiles {
 }
 
 /**
- * Label line: caption on the left, value on the right, e.g. above a range bar or a sparkline
+ * Label line: caption on the left, value on the right, e.g. above a range bar or a sparkline;
+ * caption and value look like wwx-kpi-label and the value of a wwx-kpi card
  * <div class="wwx-label"><span>Moisture <i>14 days</i></span><b>66 %</b></div>
  */
 .wwx-label {
@@ -839,7 +840,6 @@ table.wwx.tiles {
     gap: 8px;
     font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: .04em;
     color: rgb(from var(--content-color) r g b / 55%);
 }
 
@@ -856,7 +856,6 @@ table.wwx.tiles {
     font-size: inherit;
     font-style: normal;
     text-transform: none;
-    letter-spacing: 0;
 }
 
 .wwx-label b {
@@ -864,7 +863,6 @@ table.wwx.tiles {
     font-size: 16px;
     font-weight: 600;
     text-transform: none;
-    letter-spacing: 0;
     white-space: nowrap;
     color: var(--content-color);
 }
