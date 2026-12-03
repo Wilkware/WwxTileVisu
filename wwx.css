@@ -2,6 +2,8 @@
  * wwx.css
  *
  * Injection stylesheet for the new TileVisu.
+ * Global rules: body margin and a slim scrollbar (Chrome) apply to every tile
+ * that loads wwx.js; all components use the prefix 'wwx-'.
  * Background: Use the same HTML & CSS (~HTMLBox) in WebFront and TileVisu!
  * https://github.com/wilkware/WwxTileVisu
  *
@@ -12,6 +14,17 @@
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
  * 
  */
+
+/* palette colors, overridable per tile, e.g. <style>:root { --wwx-red: #e53935; }</style> (since v1.7) */
+:root {
+    --wwx-green: rgb(88, 169, 6);
+    --wwx-blue: rgb(17, 160, 243);
+    --wwx-yellow: rgb(255, 193, 7);
+    --wwx-orange: rgb(255, 152, 0);
+    --wwx-red: rgb(243, 90, 44);
+    --wwx-violet: rgb(134, 25, 230);
+    --wwx-gray: rgb(153, 154, 156);
+}
 
 body {
     margin: 0px;
@@ -104,11 +117,11 @@ table.wwx {
 }
 
 .wwx thead.blue {
-    background-color: rgb(17, 160, 243);
+    background-color: var(--wwx-blue);
 }
 
 .wwx thead.orange {
-    background-color: rgb(255, 152, 0);
+    background-color: var(--wwx-orange);
 }
 
 .wwx thead.light {
@@ -145,29 +158,29 @@ table.wwx {
     1px solid color-mix(in srgb, currentcolor 25%, transparent);
 }
 
-.tc1  tr>:nth-child(1),
-.tc2  tr>:nth-child(2),
-.tc3  tr>:nth-child(3),
-.tc4  tr>:nth-child(4),
-.tc5  tr>:nth-child(5),
-.tc6  tr>:nth-child(6),
-.tc7  tr>:nth-child(7),
-.tc8  tr>:nth-child(8),
-.tc9  tr>:nth-child(9),
-.tc10 tr>:nth-child(10) {
+.tc1  tr>:nth-child(1), .wwx-tc1 tr>:nth-child(1),
+.tc2  tr>:nth-child(2), .wwx-tc2 tr>:nth-child(2),
+.tc3  tr>:nth-child(3), .wwx-tc3 tr>:nth-child(3),
+.tc4  tr>:nth-child(4), .wwx-tc4 tr>:nth-child(4),
+.tc5  tr>:nth-child(5), .wwx-tc5 tr>:nth-child(5),
+.tc6  tr>:nth-child(6), .wwx-tc6 tr>:nth-child(6),
+.tc7  tr>:nth-child(7), .wwx-tc7 tr>:nth-child(7),
+.tc8  tr>:nth-child(8), .wwx-tc8 tr>:nth-child(8),
+.tc9  tr>:nth-child(9), .wwx-tc9 tr>:nth-child(9),
+.tc10 tr>:nth-child(10), .wwx-tc10 tr>:nth-child(10) {
     text-align: center;
 }
 
-.tr1  tr>:nth-child(1),
-.tr2  tr>:nth-child(2),
-.tr3  tr>:nth-child(3),
-.tr4  tr>:nth-child(4),
-.tr5  tr>:nth-child(5),
-.tr6  tr>:nth-child(6),
-.tr7  tr>:nth-child(7),
-.tr8  tr>:nth-child(8),
-.tr9  tr>:nth-child(9),
-.tr10 tr>:nth-child(10) {
+.tr1  tr>:nth-child(1), .wwx-tr1 tr>:nth-child(1),
+.tr2  tr>:nth-child(2), .wwx-tr2 tr>:nth-child(2),
+.tr3  tr>:nth-child(3), .wwx-tr3 tr>:nth-child(3),
+.tr4  tr>:nth-child(4), .wwx-tr4 tr>:nth-child(4),
+.tr5  tr>:nth-child(5), .wwx-tr5 tr>:nth-child(5),
+.tr6  tr>:nth-child(6), .wwx-tr6 tr>:nth-child(6),
+.tr7  tr>:nth-child(7), .wwx-tr7 tr>:nth-child(7),
+.tr8  tr>:nth-child(8), .wwx-tr8 tr>:nth-child(8),
+.tr9  tr>:nth-child(9), .wwx-tr9 tr>:nth-child(9),
+.tr10 tr>:nth-child(10), .wwx-tr10 tr>:nth-child(10) {
     text-align: right;
 }
 
@@ -265,7 +278,7 @@ table.wwx.tiles {
 
 .wwx-alert {
     font-weight: 600;
-    color: rgb(243, 90, 44);
+    color: var(--wwx-red);
 }
 
 .wwx-note {
@@ -315,23 +328,23 @@ table.wwx.tiles {
 }
 
 .wwx-badge.green {
-    background-color: rgb(88, 169, 6);
+    background-color: var(--wwx-green);
 }
 
 .wwx-badge.blue {
-    background-color: rgb(17, 160, 243);
+    background-color: var(--wwx-blue);
 }
 
 .wwx-badge.yellow {
-    background-color: rgb(255, 193, 7);
+    background-color: var(--wwx-yellow);
 }
 
 .wwx-badge.orange {
-    background-color: rgb(255, 152, 0);
+    background-color: var(--wwx-orange);
 }
 
 .wwx-badge.red {
-    background-color: rgb(243, 90, 44);
+    background-color: var(--wwx-red);
 }
 
 /**
@@ -394,8 +407,8 @@ table.wwx.tiles {
 }
 
 .wwx-refresh.error {
-    color: rgb(243, 90, 44);
-    background-color: color-mix(in srgb, rgb(243, 90, 44) 12%, transparent);
+    color: var(--wwx-red);
+    background-color: color-mix(in srgb, var(--wwx-red) 12%, transparent);
 }
 
 @keyframes wwx-spin {
@@ -404,7 +417,7 @@ table.wwx.tiles {
     }
 }
 
-/* Footer with timestamp and refresh button (since v1.5) */
+/* Footer with timestamp and refresh button (since v1.6) */
 .wwx-foot {
     position: sticky;
     bottom: 0;
@@ -431,4 +444,403 @@ table.wwx.tiles {
 .wwx-foot .wwx-refresh::before {
     width: 15px;
     height: 15px;
+}
+
+/**
+ * Badge color violet and tinted badges (since v1.6)
+ * - violet: e.g. 'All' in filters
+ * - tint: colored text on a light tint of the badge color (e.g. inactive filter)
+ */
+.wwx-badge.violet {
+    color: rgb(255, 255, 255);
+    background-color: var(--wwx-violet);
+}
+
+.wwx-badge.green {
+    --wwx-tint: var(--wwx-green);
+}
+
+.wwx-badge.blue {
+    --wwx-tint: var(--wwx-blue);
+}
+
+.wwx-badge.yellow {
+    --wwx-tint: var(--wwx-yellow);
+}
+
+.wwx-badge.orange {
+    --wwx-tint: var(--wwx-orange);
+}
+
+.wwx-badge.red {
+    --wwx-tint: var(--wwx-red);
+}
+
+.wwx-badge.violet {
+    --wwx-tint: var(--wwx-violet);
+}
+
+.wwx-badge.tint {
+    color: var(--wwx-tint, var(--content-color));
+    background-color: rgb(from var(--wwx-tint, var(--content-color)) r g b / 16%);
+    font-weight: 500;
+}
+
+/**
+ * Badge color gray, action badges and bar (since v1.7)
+ *
+ * <div class="wwx-bar">
+ *   <div class="wwx-pick">            radio group: one selected, others 'tint'
+ *     <span class="wwx-badge violet" data-refresh="key" data-args="filter=0">Alle</span>
+ *     <span class="wwx-badge red tint" data-refresh="key" data-args="filter=1">Fehler</span>
+ *   </div>
+ *   <div>                             toggles: on = full, off = 'tint'
+ *     <span class="wwx-badge blue wwx-toggle" data-refresh="key" data-args="auto=0">Auto</span>
+ *   </div>
+ * </div>
+ * wwx.js calls ./hook/refresh?key=...&<data-args>, 'busy' while waiting, 'error' on failure.
+ */
+.wwx-badge.gray {
+    --wwx-tint: var(--wwx-gray);
+}
+
+/* defined after 'tint', so only when not tinted */
+.wwx-badge.gray:not(.tint) {
+    color: rgb(255, 255, 255);
+    background-color: var(--wwx-gray);
+}
+
+/* accent color for controls (switches, tabs, stepper value), palette colors stay for states */
+.wwx-badge.accent {
+    --wwx-tint: var(--accent-color);
+    font-weight: 400; /* like the standard buttons of the visu */
+}
+
+.wwx-badge.accent:not(.tint) {
+    color: var(--content-color);
+    background-color: var(--accent-color);
+}
+
+.wwx-badge[data-refresh] {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.wwx-badge.busy {
+    opacity: .6;
+}
+
+.wwx-badge.error {
+    outline: 1px solid var(--wwx-red);
+    outline-offset: 1px;
+}
+
+.wwx-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    padding-bottom: 6px;
+}
+
+.wwx-bar > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+/**
+ * Status hint with a check in a green circle (since v1.7), e.g. instead of an
+ * empty table on status tiles: <div class="wwx-state"><span>Alles in Ordnung</span>
+ * <span class="wwx-sub">Keine Meldungen</span></div>
+ */
+.wwx-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 16px 8px;
+    text-align: center;
+}
+
+.wwx-state::before {
+    content: '';
+    width: 48px;
+    height: 48px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2358A906' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 24px no-repeat,
+        rgb(88 169 6 / 15%);
+}
+
+/* badges in a bar group centered (a 'fixed' badge has no margin and was stretched, text at the top) */
+.wwx-bar > div {
+    align-items: center;
+}
+
+/**
+ * Buttons (since v1.7): controls sized like the standard buttons of the visu
+ * (EPG bar): padding 4px 10px, radius 6px, 11px, normal weight, height 22px.
+ * <button class="wwx-btn">Jetzt</button> or <span class="wwx-btn accent">Spieltag</span>
+ * - accent (or a palette color): selected / on, plus 'tint': not selected / off
+ * - disabled (attribute or class): 30 %, busy: 60 %, error: red outline
+ */
+.wwx-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: normal;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--content-color);
+    background-color: rgb(from var(--content-color) r g b / 8%);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.wwx-btn.accent {
+    --wwx-tint: var(--accent-color);
+}
+
+.wwx-btn.green {
+    --wwx-tint: var(--wwx-green);
+}
+
+.wwx-btn.blue {
+    --wwx-tint: var(--wwx-blue);
+}
+
+.wwx-btn.yellow {
+    --wwx-tint: var(--wwx-yellow);
+}
+
+.wwx-btn.orange {
+    --wwx-tint: var(--wwx-orange);
+}
+
+.wwx-btn.red {
+    --wwx-tint: var(--wwx-red);
+}
+
+.wwx-btn.violet {
+    --wwx-tint: var(--wwx-violet);
+}
+
+.wwx-btn.gray {
+    --wwx-tint: var(--wwx-gray);
+}
+
+/* selected / on: full color, white text on palette colors, content color on accent */
+.wwx-btn.accent:not(.tint),
+.wwx-btn.green:not(.tint),
+.wwx-btn.blue:not(.tint),
+.wwx-btn.yellow:not(.tint),
+.wwx-btn.orange:not(.tint),
+.wwx-btn.red:not(.tint),
+.wwx-btn.violet:not(.tint),
+.wwx-btn.gray:not(.tint) {
+    color: rgb(255, 255, 255);
+    background-color: var(--wwx-tint);
+}
+
+.wwx-btn.accent:not(.tint) {
+    color: var(--content-color);
+}
+
+/* not selected / off */
+.wwx-btn.tint {
+    color: var(--wwx-tint, var(--content-color));
+    background-color: rgb(from var(--wwx-tint, var(--content-color)) r g b / 16%);
+}
+
+.wwx-btn:disabled,
+.wwx-btn.disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.wwx-btn.busy {
+    opacity: .6;
+}
+
+.wwx-btn.error {
+    outline: 1px solid var(--wwx-red);
+    outline-offset: 1px;
+}
+
+
+/**
+ * Stepper (since v1.7): − value + with delayed sending (see wwx.js)
+ * <span class="wwx-step" data-refresh="key" data-name="pre" data-values="..." data-value="5">
+ *   <span class="wwx-btn" data-step="-1">&minus;</span>
+ *   <span class="wwx-btn accent wwx-step-value">5 min</span>
+ *   <span class="wwx-btn" data-step="1">+</span>
+ * </span>
+ */
+.wwx-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wwx-step .wwx-step-value {
+    min-width: 64px;
+}
+
+.wwx-step:not([data-off]) .wwx-step-value {
+    cursor: default;
+}
+
+/**
+ * Browser filter (since v1.7, see wwx.js): filter badges in a '.wwx-pick[data-filter]',
+ * optional search field, hidden rows/lists get 'wwx-hide'.
+ * <input class="wwx-search" type="search" data-filter="key" placeholder="Suchen …">
+ */
+.wwx-hide {
+    display: none !important;
+}
+
+.wwx-pick[data-filter] [data-v] {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.wwx-search {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 120px;
+    height: 22px;
+    margin: 0;
+    padding: 0 8px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--content-color);
+    background: transparent;
+    border: 1px solid rgb(from var(--content-color) r g b / 30%);
+    border-radius: 6px;
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.wwx-search:focus {
+    border-color: var(--accent-color);
+}
+
+/* bar stays at the top while the list scrolls (lists without a sticky table head) */
+.wwx-bar.sticky {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--card-color);
+}
+
+/**
+ * Key figures (since v1.7): grid of small cards with label (icon + caption), value and sub line
+ * <div class="wwx-kpi">                                   min. card width: style="--wwx-kpi-min: 88px" (default 120px)
+ *   <div title="tooltip">
+ *     <span class="wwx-kpi-label"><svg viewBox="0 0 24 24">…</svg>Symcon</span>
+ *     <b>10.0 <small>/ 12</small> <span class="wwx-badge small green">aktuell</span></b>
+ *     <i>Kanal stable · Live Update 21.10.</i>              (optional)
+ *   </div>
+ * </div>
+ * Icons: 24×24 line icons (stroke), drawn in the accent color.
+ */
+.wwx-kpi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--wwx-kpi-min, 120px), 1fr));
+    gap: 3px;
+    margin-bottom: 8px;
+}
+
+.wwx-kpi > div {
+    min-width: 0;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background-color: rgb(from var(--content-color) r g b / 4%);
+}
+
+.wwx-kpi-label {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 10px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(from var(--content-color) r g b / 55%);
+}
+
+.wwx-kpi-label svg {
+    width: 13px;
+    height: 13px;
+    margin-right: 4px;
+    vertical-align: -2px;
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wwx-kpi b {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.wwx-kpi b small {
+    margin-left: -6px; /* unit/total sticks to the value, badges keep the gap */
+    white-space: pre; /* keeps a leading space, e.g. ' + 12' */
+    font-size: 11px;
+    font-weight: 400;
+    color: rgb(from var(--content-color) r g b / 55%);
+}
+
+.wwx-kpi b .wwx-badge {
+    margin: 0;
+}
+
+.wwx-kpi i {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-style: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(from var(--content-color) r g b / 55%);
+}
+
+/**
+ * Hover (since v1.7), like the refresh button: every clickable control (wwx-btn, badges with
+ * data-refresh, filter badges) gets a stronger background - except selected (full color),
+ * disabled and busy ones.
+ */
+.wwx-btn:not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray):not(:disabled, .disabled, .busy):hover {
+    background-color: rgb(from var(--content-color) r g b / 14%);
+}
+
+.wwx-badge:is([data-refresh], .wwx-pick[data-filter] [data-v]):not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray):not(.disabled, .busy):hover {
+    background-color: rgb(from var(--content-color) r g b / 16%);
+}
+
+.wwx-btn.tint:not(:disabled, .disabled, .busy):hover,
+.wwx-badge.tint:is([data-refresh], .wwx-pick[data-filter] [data-v]):not(.disabled, .busy):hover {
+    background-color: rgb(from var(--wwx-tint, var(--content-color)) r g b / 22%);
 }

@@ -3,16 +3,20 @@
 [![Home](https://img.shields.io/badge/Home-wilkware.de-0b1830.svg?style=flat-square)](https://wilkware.de/skins/wwx-tile-visu/)
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.5.20261128-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.7.20261202-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Erweiterung, um das gleiche HTML im WebFront und in der Kachel-Visualisierung (TileVisu) zusammen mit dem WwxSkin zu nutzen.
+Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
 
 - [Deutsche Dokumentation](docs/de/README.md "Deutsche Dokumentation")
+- [Design-Leitfaden für eigene Kacheln](docs/de/DESIGN.md "Design-Leitfaden")
+- [Demo aller Bausteine](examples/demo.html "Demo") (lokal im Browser öffnen)
 
-Extension to use the same HTML in the WebFront and in the tile visualization (TileVisu) together with the WwxSkin.
+Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
 
 - [English Documentation](docs/en/README.md "English documentation")
+- [Design guide for your own tiles](docs/en/DESIGN.md "Design guide")
+- [Demo of all components](examples/demo.html "Demo") (open locally in a browser)
 
 ## 👨‍💻 Entwickler
 

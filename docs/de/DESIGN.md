@@ -1,0 +1,184 @@
+# 🎨 WwxTileVisu – Design-Leitfaden für eigene Kacheln
+
+Dieser Leitfaden beschreibt, wie man mit `wwx.css`/`wwx.js` eigene HTML-Kacheln (Variable mit Darstellung _Webinhalt_) baut, die zusammenpassen und wie die Standard-Elemente der Kachel-Visu aussehen.
+Alle Bausteine sind in [`examples/demo.html`](../../examples/demo.html) zu sehen. Installation und Webhook: siehe [README](README.md).
+
+## 1. Grundsätze
+
+1. **Symcon-Optik zuerst:** Kacheln sollen aussehen wie die Standard-Elemente der Visu (Knöpfe, Schalter, Listen). Im Zweifel an den Symcon-Knöpfen messen.
+2. **Eine Quelle:** Gestaltung und wiederkehrendes Verhalten (Knöpfe, Filter, Suche, Stepper, Aktualisieren, relative Zeiten) kommen aus `wwx.css`/`wwx.js`.
+   Eigenes CSS/JS in der Kachel nur für echte Sonderelemente – mit eigenem Präfix (z. B. `epg-`) und gekapselt in einer Funktion, damit keine globalen Namen entstehen.
+3. **Theme-fest:** Nur Theme-Variablen (`--content-color`, `--card-color`, `--accent-color`) und Palettenfarben (`--wwx-…`), keine festen Grautöne. Jede Kachel hell **und** dunkel prüfen.
+4. **Ruhig:** Fett nur für Beschriftungen, Werte und Zustands-Badges. Keine Rahmen (Ausnahme: Eingabefelder), keine Schatten, keine farbigen Spangen.
+5. **Eine Knopfgröße:** Alle Bedienelemente einer Kachel sind gleich hoch (22 px), auch Eingabe- und Suchfelder.
+6. **Kein eigener Titel:** Den Kacheltitel zeigt Symcon. Eine Leiste oben nur, wenn die Kachel dort Bedienelemente braucht.
+
+## 2. Farben – Bedeutung oder Bedienung
+
+Die wichtigste Regel: **Palettenfarben zeigen einen Zustand oder eine Bedeutung, die Akzentfarbe zeigt Bedienung.** Ein OK-Zustand ist grün, nicht in Akzentfarbe.
+
+| Rolle | Farbe | Beispiele |
+| ----- | ----- | --------- |
+| Bedienung an / gewählt | Akzent (`accent`) | Schalter an, gewählter Reiter, Stepper-Wert, „Jetzt“ |
+| Bedienung aus / nicht gewählt | Akzent `tint` | Schalter aus, anderer Reiter, Stepper „Aus“ |
+| Fehler | Rot `--wwx-red` | Fehler, Alarm, Sperrung |
+| Warnung | Gelb `--wwx-yellow` | Warnung, Baustelle |
+| Ereignis / dringlicher Hinweis | Orange `--wwx-orange` | Ereignis, „Heute“ |
+| Erfolg / OK | Grün `--wwx-green` | Erfolg, „Alles in Ordnung“ |
+| Info / Aufgabe | Blau `--wwx-blue` | Info, Hinweis, Aufgabe |
+| Neutral | Grau `--wwx-gray` | Benutzer, unbestimmt |
+| „Alle“ in Filtern | Violett `--wwx-violet` | immer violett |
+| Vergangen / unwichtig | ohne Farbe + `wwx-dim` | vorbei, offen |
+
+* **Bedienung mit Bedeutung** darf eine Palettenfarbe tragen (Filter „Fehler“ rot, Gruppe „Fahrzeuge“ grün): gewählt voll, sonst dieselbe Farbe `tint`.
+* `tint` = farbige Schrift auf leicht getöntem Grund. Schrift auf Akzentgrund: `--content-color`, auf Palettengrund: weiß.
+* Liegt die eigene Akzentfarbe nah an Rot oder Orange, unterscheiden sich Bedienung und Zustand über die Form: Bedienung = Knopf (`wwx-btn`, normal, 22 px hoch), Zustand = Badge (fett, klein).
+* Palettenfarben lassen sich je Kachel oder global anpassen: `<style>:root { --wwx-red: #e53935; }</style>`. Die Akzentfarbe kommt immer aus dem Theme der Visu.
+
+## 3. Schrift und Texte
+
+* Leisten, Knöpfe und Badges: **11 px**. Bedienelemente erben nie die größere Grundschrift der Kachel.
+* **Bedienelemente nicht fett** (wie die Standard-Knöpfe der Visu). Zustands-Badges fett, Eingabewerte fett, Suchtext normal.
+* Unterzeile: `wwx-sub` (klein, gedimmt). Zeiten und Stand: `wwx-time`. Vergangenes: `wwx-dim`. Rote Hervorhebung: `wwx-alert`.
+* Texte aus `wwx.js` kommen aus `wwx.text` (de/en nach `<html lang>` bzw. Browsersprache) und lassen sich überschreiben (`wwx.text.of = 'aus';`). Texte der Kachel selbst schreibt das Skript.
+
+## 4. Bausteine
+
+### 4.1 Leiste oben – `wwx-bar`
+
+```html
+<div class="wwx-bar">
+  <div class="wwx-pick">…Auswahl…</div>
+  <div>…Knöpfe/Schalter…</div>
+</div>
+```
+
+Links Beschriftung, Suchfeld oder Auswahlgruppe, rechts Knöpfe. Abstand zur Liste 6 px (eingebaut). `wwx-bar sticky` bleibt beim Scrollen oben (für Listen ohne klebenden Tabellenkopf).
+
+### 4.2 Knöpfe – `wwx-btn`
+
+```html
+<button type="button" class="wwx-btn">&#9664;</button>
+<button type="button" class="wwx-btn accent">Jetzt</button>
+<span class="wwx-btn accent tint">Tabelle</span>
+```
+
+* Maße der Visu-Knöpfe: Innenabstand 4/10 px, Radius 6 px, 11 px, normal, 22 px hoch.
+* `accent` oder Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus. Ohne Farbe = neutrale Aktion.
+* `disabled` (Attribut oder Klasse): 30 %, `busy`: läuft, `error`: roter Rahmen + Tooltip.
+* Hover wie beim Aktualisieren-Knopf: alles Klickbare (Knöpfe, Filter- und Aktions-Badges) wird kräftiger hinterlegt (`tint` 22 % statt 16 %, neutral 14 % statt 8 %). Kein Hover bei gewählten (voll gefärbten), gesperrten und laufenden Elementen – auch wenn sie noch klickbar sind (Schalter an, Stepper-Wert).
+* Die Hover-Regel gilt für Bedienelemente (Knöpfe, Badges). Klickbare Tabellenzeilen (aufklappen, öffnen) bekommen keinen Hover, sonst wird eine Liste beim Überfahren unruhig.
+* **Reine Aktionen** (◀ ▶ blättern, − +) bleiben neutral und werden am Ende gesperrt.
+* **Knöpfe mit Zustand** (z. B. „Jetzt“): Zustand erreicht = `accent`, sonst `accent tint`.
+
+### 4.3 Schalter (an/aus)
+
+* Allein: `wwx-btn accent` (an) / `wwx-btn accent tint` (aus).
+* In einer Zeile mit Filter-Badges: `<span class="wwx-badge accent wwx-toggle" data-refresh="…">Auto</span>`, aus mit `tint` – gleiche Höhe wie die Badges.
+
+### 4.4 Reiter (Ansicht umschalten)
+
+`wwx-btn accent` für den gewählten, `wwx-btn accent tint` für die anderen Reiter.
+
+### 4.5 Auswahl und Filter
+
+* **Filter mit Bedeutung** (Badges in `wwx-pick`): gewählt = Bedeutungsfarbe voll, sonst `tint`; „Alle“ violett. Optional mit Anzahl („Fehler 3“).
+* **Werte-/Schnellauswahl** (z. B. Mischverhältnisse): `wwx-btn accent`, nicht gewählt `tint`.
+* **Filtern im Browser** – alle Daten stehen in der Kachel: immer über den Browser-Filter von `wwx.js`, kein eigenes Filter-Skript:
+
+```html
+<div class="wwx-bar">
+  <input class="wwx-search" type="search" data-filter="msg" placeholder="Suchen …">
+  <div class="wwx-pick" data-filter="msg">
+    <span class="wwx-badge violet" data-v="">Alle 5</span>
+    <span class="wwx-badge red tint" data-v="1" data-none="Keine Fehler">Fehler 2</span>
+  </div>
+</div>
+<table class="wwx tiles" data-filter-list="msg"> … <tr data-f="1" data-q="Suchtext"> … </table>
+<div class="wwx-note" data-filter-none="msg">Keine Meldungen</div>
+<div class="wwx-foot"><span class="wwx-time"><span data-filter-count="msg" data-unit="Meldungen"></span> · Stand 14:05 Uhr</span></div>
+```
+
+  Zeilen dürfen mehrere Werte haben (`data-f="1 3"`). Die Auswahl bleibt je Gerät erhalten, Esc leert die Suche. Später geladene Zeilen: danach `wwxFilter('msg')` aufrufen.
+* **Filtern auf dem Server** (der Server muss etwas tun, z. B. ein Log durchsuchen): Badges mit `data-refresh`/`data-args` über den Webhook.
+
+### 4.6 Stepper – `wwx-step`
+
+```html
+<span class="wwx-step" data-refresh="timer" data-name="pre" data-values="-1,0,5,10"
+      data-labels='["Aus","Start","5 min","10 min"]' data-value="5" data-off="-1">
+  <span class="wwx-btn" data-step="-1">&minus;</span>
+  <span class="wwx-btn accent wwx-step-value">5 min</span>
+  <span class="wwx-btn" data-step="1">+</span>
+</span>
+```
+
+− und + sind neutrale Knöpfe, der Wert ist `accent` (aus = `tint`). Gesendet wird erst 0,8 s nach dem letzten Klick – schnelle Klicks lösen nur einen Aufruf aus. Den Anfangszustand (gesperrte Enden) gibt die Kachel schon richtig aus.
+
+### 4.7 Eingabe- und Suchfelder
+
+* Suchfeld: `wwx-search` – 22 px hoch, Rahmen 1 px, Radius 6 px, Fokus in Akzentfarbe, wächst in der Leiste mit.
+* Eigene Eingabefelder (z. B. Zahl mit −/+) mit denselben Maßen: 22 px hoch, `box-sizing: border-box`, Rahmen 1 px `--content-color` 30 %, Radius 6 px, Wert fett.
+
+### 4.8 Zustands-Badges – `wwx-badge`
+
+`wwx-badge` + Palettenfarbe, fett. `fixed` für gleich breite Werte in einer Spalte (Spalte dann `th.fit`), `small` für kleine Kennzeichen (LIVE).
+
+### 4.9 Tabellen und Listen
+
+* `<table class="wwx tiles">` mit `<thead>`: Zeilen als Kacheln. Badge-, Zeit- und Zahlenspalten `th.fit`, Zellen ohne Umbruch `wwx-nowrap`.
+* Sortierte Spalte `th.sel` (bzw. `th.sel asc`), markierte Zeile `tr.sel`, Vergangenes `wwx-dim`.
+* Ausrichtung an der Tabelle: `wwx-tc1…10` (zentriert), `wwx-tr1…10` (rechts).
+
+### 4.10 Kennzahlen – `wwx-kpi`
+
+```html
+<div class="wwx-kpi">
+  <div title="Tooltip">
+    <span class="wwx-kpi-label"><svg viewBox="0 0 24 24">…</svg>Module</span>
+    <b>42 <small>/ 45</small></b>
+    <i>3 deaktiviert</i>
+  </div>
+</div>
+```
+
+* Für Übersichts-Kacheln (System, Integrität, Zähler). Beschriftung oben (Großbuchstaben, gedimmt) mit Linien-Symbol 24×24 – `stroke` wird in Akzentfarbe gezeichnet, keine Füllung.
+* Wert `<b>`: `<small>` hängt direkt am Wert (Einheit, „/ 45“), Badges halten Abstand. Unterzeile `<i>` optional.
+* Mindestbreite je Karte: `style="--wwx-kpi-min: 100px"` (Standard 120 px), das Raster bricht selbst um.
+
+### 4.11 Leer-Zustände
+
+* **Status-Kacheln** (Batterien, Servicemeldungen …): `<div class="wwx-state"><span>Alles in Ordnung</span><span class="wwx-sub">Keine Meldungen</span></div>`.
+* **Listen** (Log, Kalender …): `<div class="wwx-note">Keine Einträge</div>`; bei Filtern über `data-filter-none`.
+
+### 4.12 Fußzeile – `wwx-foot`
+
+```html
+<div class="wwx-foot">
+  <span class="wwx-time">5 Einträge · Stand 02.12.2026 14:05 Uhr</span>
+  <button type="button" class="wwx-refresh" data-refresh="wetter" title="Aktualisieren"></button>
+</div>
+```
+
+Links Anzahl und Stand, rechts ↻. Klebt unten. Bei Filtern zählt `data-filter-count` mit („2 von 5 …“).
+
+### 4.13 Zeiten und Datum
+
+* Feste Angaben: Uhrzeit „HH:MM Uhr“, Datum „TT.MM.“ bzw. „TT.MM.JJJJ“, Wochentag kurz („So“).
+* Relative Angaben schreibt die Kachel einmal als Ersatztext, `wwx.js` hält sie jede Minute aktuell:
+
+| Attribut | Ausgabe |
+| -------- | ------- |
+| `data-wwx-ago` | gerade eben · vor 5 Min. · vor 3 Std. · Heute 14:05 · Gestern 20:04 · Sa 28.11. 05:30 |
+| `data-wwx-until` | in 5 Min. · in 3 Std. · heute 18:00 · morgen 06:00 · Sa 28.11. 05:30 |
+| `data-wwx-since` | 12 Min. · 4 Std. 10 Min. · 3 Tage 4 Std. (Dauer, z. B. Laufzeit) |
+
+Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . $ts . '">' . date('H:i', $ts) . '</span>'`.
+
+## 5. Technik
+
+* Variable mit Darstellung **Webinhalt**, das HTML beginnt mit dem Skript-Tag für `wwx.js` (mit Versionsangabe gegen den Browser-Cache).
+* Nur schreiben, wenn sich das HTML geändert hat – jede Änderung zeichnet die Kachel auf allen Geräten neu.
+* Klicks, die etwas auf dem Server tun sollen, laufen über den Webhook `/hook/refresh` (`data-refresh`, `data-args`, Stepper). Der Webhook nimmt nur bekannte Schlüssel und erlaubte Werte an und führt nie eine ID aus der URL aus.
+* Was ohne Server geht (Filtern, Suchen, Zeiten aktualisieren), erledigt der Browser.
+* Prüfen: hell und dunkel, mit der eigenen Akzentfarbe, schmale Kachel (Handy) und breite Kachel.

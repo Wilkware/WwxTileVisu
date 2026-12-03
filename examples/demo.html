@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WwxTileVisu – Demo</title>
+<script>
+    // Demo only: language from ?lang=de|en (wwx.js reads <html lang> when it loads)
+    (function () {
+        var m = location.search.match(/[?&]lang=(de|en)/);
+        if (m) document.documentElement.lang = m[1];
+    })();
+</script>
+<!-- In a tile: $html = '<script src="./tile/wwx.js?v=1.7.20261202"></script>' . $html; -->
+<script src="../wwx.js?v=1.7.20261202"></script>
+<style>
+    /* Demo only: the tile visualization provides these theme variables itself */
+    :root {
+        --accent-color: #00CDAB;
+        --card-color: rgb(40, 40, 42);
+        --content-color: rgb(255, 255, 255);
+        color-scheme: dark;
+    }
+    :root.light {
+        --card-color: rgb(255, 255, 255);
+        --content-color: rgb(33, 33, 33);
+        color-scheme: light;
+    }
+    body {
+        padding: 16px;
+        font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        color: var(--content-color);
+        background: color-mix(in srgb, var(--card-color) 85%, black);
+    }
+    :root.light body { background: rgb(236, 237, 240); }
+    .demo-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; }
+    .demo-head h1 { margin: 0; font-size: 18px; font-weight: 600; flex: 1; }
+    .demo-head label { font-size: 12px; display: flex; align-items: center; gap: 6px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+    .demo-tile { position: relative; padding: 12px; border-radius: 12px; background: var(--card-color); overflow: hidden; }
+    .demo-tile > h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+    .demo-tile > h2 small { font-weight: 400; opacity: .55; margin-left: 6px; }
+    .demo-tile .demo-scroll { max-height: 260px; overflow: auto; }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .demo-cap { width: 100%; font-size: 11px; opacity: .55; margin: 6px 0 2px; }
+    code { font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div class="demo-head">
+    <h1>WwxTileVisu 1.7 – components</h1>
+    <label><input type="checkbox" id="demo-light"> light</label>
+    <label>accent <input type="color" id="demo-accent" value="#00CDAB"></label>
+    <label>language
+        <select id="demo-lang"><option value="en">en</option><option value="de">de</option></select>
+    </label>
+</div>
+
+<div class="demo-grid">
+
+    <!-- 1. List with browser filter, search, counter, empty state and footer -->
+    <div class="demo-tile">
+        <h2>Messages <small>browser filter</small></h2>
+        <div class="demo-scroll">
+            <div class="wwx-bar sticky">
+                <input class="wwx-search" type="search" data-filter="demo" placeholder="Search …">
+                <div class="wwx-pick" data-filter="demo">
+                    <span class="wwx-badge violet" data-v="">All 5</span>
+                    <span class="wwx-badge red tint" data-v="err" data-none="No errors">Error 1</span>
+                    <span class="wwx-badge yellow tint" data-v="warn" data-none="No warnings">Warning 2</span>
+                    <span class="wwx-badge blue tint" data-v="info" data-none="No info">Info 2</span>
+                </div>
+            </div>
+            <table class="wwx tiles wwx-tr3" data-filter-list="demo">
+                <thead><tr><th class="fit">Type</th><th>Message</th><th class="fit">When</th></tr></thead>
+                <tbody>
+                    <tr data-f="err"><td><span class="wwx-badge red fixed">Error</span></td><td>Heating pump<div class="wwx-sub">No response for 30 min</div></td><td class="wwx-nowrap"><span class="demo-ago" data-min="12"></span></td></tr>
+                    <tr data-f="warn"><td><span class="wwx-badge yellow fixed">Warning</span></td><td>Window bathroom open<div class="wwx-sub">Outside 3 °C</div></td><td class="wwx-nowrap"><span class="demo-ago" data-min="47"></span></td></tr>
+                    <tr data-f="warn"><td><span class="wwx-badge yellow fixed">Warning</span></td><td>Battery smoke detector hall</td><td class="wwx-nowrap"><span class="demo-ago" data-min="300"></span></td></tr>
+                    <tr data-f="info" class="sel"><td><span class="wwx-badge blue fixed">Info</span></td><td>Waste collection tomorrow<div class="wwx-sub">Paper</div></td><td class="wwx-nowrap"><span class="demo-ago" data-min="1500"></span></td></tr>
+                    <tr data-f="info" data-q="update symcon 10.0"><td><span class="wwx-badge blue fixed">Info</span></td><td class="wwx-dim">Update available</td><td class="wwx-nowrap"><span class="demo-ago" data-min="4400"></span></td></tr>
+                </tbody>
+            </table>
+            <div class="wwx-note wwx-hide" data-filter-none="demo">No messages</div>
+            <div class="wwx-foot">
+                <span class="wwx-time"><span data-filter-count="demo" data-unit="messages"></span> · Updated 14:05</span>
+                <button type="button" class="wwx-refresh" data-refresh="demo" title="Refresh"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Buttons -->
+    <div class="demo-tile">
+        <h2>Buttons <small>wwx-btn</small></h2>
+        <div class="demo-row">
+            <span class="demo-cap">action (neutral) · disabled at the end</span>
+            <button type="button" class="wwx-btn" disabled>&#9664;</button>
+            <button type="button" class="wwx-btn accent">Now</button>
+            <button type="button" class="wwx-btn">&#9654;</button>
+        </div>
+        <div class="demo-row">
+            <span class="demo-cap">tabs: selected = accent, others = accent tint</span>
+            <span class="wwx-btn accent demo-tab">Matchday</span>
+            <span class="wwx-btn accent tint demo-tab">Table</span>
+        </div>
+        <div class="demo-row">
+            <span class="demo-cap">palette colors (meaning) · full = on, tint = off</span>
+            <span class="wwx-btn green">green</span><span class="wwx-btn green tint">tint</span>
+            <span class="wwx-btn blue">blue</span><span class="wwx-btn red tint">red tint</span>
+            <span class="wwx-btn violet">violet</span><span class="wwx-btn gray">gray</span>
+        </div>
+        <div class="demo-row">
+            <span class="demo-cap">states</span>
+            <span class="wwx-btn accent busy">busy</span>
+            <span class="wwx-btn error" title="Error">error</span>
+            <span class="wwx-btn disabled">disabled</span>
+        </div>
+        <div class="demo-row">
+            <span class="demo-cap">stepper (sent 0.8 s after the last click, value toggles off)</span>
+            <span class="wwx-step" data-refresh="demo" data-name="pre" data-values="-1,0,5,10,15,30"
+                  data-labels='["Off","Start","5 min","10 min","15 min","30 min"]' data-value="5" data-off="-1" data-on="5">
+                <span class="wwx-btn" data-step="-1">&minus;</span>
+                <span class="wwx-btn accent wwx-step-value">5 min</span>
+                <span class="wwx-btn" data-step="1">+</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 3. Bar with action badges (server side, via /hook/refresh) -->
+    <div class="demo-tile">
+        <h2>Action badges <small>data-refresh + data-args</small></h2>
+        <div class="wwx-bar">
+            <div class="wwx-pick">
+                <span class="wwx-badge violet" data-refresh="demo" data-args="filter=0">All</span>
+                <span class="wwx-badge red tint" data-refresh="demo" data-args="filter=1">Error</span>
+                <span class="wwx-badge yellow tint" data-refresh="demo" data-args="filter=2">Warning</span>
+            </div>
+            <div>
+                <span class="wwx-badge accent tint wwx-toggle" data-refresh="demo" data-args="max=1">max. 100</span>
+                <span class="wwx-badge accent wwx-toggle" data-refresh="demo" data-args="auto=0">Auto</span>
+            </div>
+        </div>
+        <p class="wwx-sub">The demo answers the webhook locally. In Symcon the target script redraws the tile.</p>
+        <div class="demo-cap">state badges</div>
+        <div class="demo-row">
+            <span class="wwx-badge green">OK</span><span class="wwx-badge blue">Info</span>
+            <span class="wwx-badge yellow">Warning</span><span class="wwx-badge orange">Today</span>
+            <span class="wwx-badge red">Error</span><span class="wwx-badge violet">All</span>
+            <span class="wwx-badge gray">User</span><span class="wwx-badge">neutral</span>
+        </div>
+        <div class="demo-row">
+            <span class="wwx-badge green tint">tint</span><span class="wwx-badge red tint">tint</span>
+            <span class="wwx-badge accent">accent</span><span class="wwx-badge small red">LIVE</span>
+            <span class="wwx-badge fixed blue">fixed</span>
+        </div>
+    </div>
+
+    <!-- 4. Key figures and relative times -->
+    <div class="demo-tile">
+        <h2>Key figures <small>wwx-kpi · relative times</small></h2>
+        <div class="wwx-kpi">
+            <div title="Live update 21.10.2026">
+                <span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7v10l8 4 8-4z"/><path d="M12 12l8-5M12 12v9M12 12 4 7"/></svg>Symcon</span>
+                <b>9.1</b>
+                <i>Channel stable</i>
+            </div>
+            <div>
+                <span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Update</span>
+                <b>10.0<span class="wwx-badge small orange">new</span></b>
+                <i>Build 10339</i>
+            </div>
+            <div>
+                <span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>Uptime</span>
+                <b><span id="demo-since"></span></b>
+                <i>since restart</i>
+            </div>
+            <div>
+                <span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Modules</span>
+                <b>42 <small>/ 45</small></b>
+                <i>3 disabled</i>
+            </div>
+        </div>
+        <table class="wwx tiles wwx-tr2">
+            <tbody>
+                <tr><td><code>data-wwx-ago</code></td><td><span id="demo-ago1"></span></td></tr>
+                <tr><td><code>data-wwx-ago</code></td><td><span id="demo-ago2"></span></td></tr>
+                <tr><td><code>data-wwx-until</code></td><td><span id="demo-until1"></span></td></tr>
+                <tr><td><code>data-wwx-until</code></td><td><span id="demo-until2"></span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 5. Empty states -->
+    <div class="demo-tile">
+        <h2>Empty states <small>wwx-state · wwx-note</small></h2>
+        <div class="wwx-state"><span>All good</span><span class="wwx-sub">No messages</span></div>
+        <div class="wwx-note">No entries</div>
+    </div>
+
+    <!-- 6. Classic table styles (WebFront compatible) -->
+    <div class="demo-tile">
+        <h2>Table styles <small>table.wwx + thead color</small></h2>
+        <table class="wwx wwx-tc2 wwx-tr3">
+            <thead class="theme"><tr><th>Room</th><th>State</th><th>Temp.</th></tr></thead>
+            <tbody>
+                <tr><td>Living room</td><td><span class="wwx-badge green small">on</span></td><td>21.5 °C</td></tr>
+                <tr><td>Kitchen</td><td><span class="wwx-badge gray small">off</span></td><td>19.0 °C</td></tr>
+                <tr><td>Bath</td><td><span class="wwx-badge green small">on</span></td><td class="wwx-alert">24.5 °C</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    // Demo only ------------------------------------------------------------
+    // 1. answer the refresh switch locally (in Symcon: WebHook /hook/refresh)
+    (function () {
+        var orig = window.fetch;
+        window.fetch = function (url, opt) {
+            if (String(url).indexOf('./hook/refresh') === 0) {
+                console.log('wwx →', url);
+                var fail = /filter=2/.test(url); // shows the error state once
+                return new Promise(function (ok) {
+                    setTimeout(function () {
+                        ok(new Response(JSON.stringify({ok: !fail, skipped: false, message: fail ? 'Demo: error state' : 'ok'}),
+                            {headers: {'Content-Type': 'application/json'}}));
+                    }, 700);
+                });
+            }
+            return orig.apply(this, arguments);
+        };
+    })();
+    // 2. timestamps relative to now (a tile gets them from PHP: time(), $ts …)
+    (function () {
+        var now = Math.floor(Date.now() / 1000);
+        function set(id, attr, ts) { var e = document.getElementById(id); e.setAttribute(attr, ts); }
+        set('demo-since', 'data-wwx-since', now - (3 * 86400 + 4 * 3600 + 120));
+        set('demo-ago1', 'data-wwx-ago', now - 5 * 60);
+        set('demo-ago2', 'data-wwx-ago', now - 26 * 3600);
+        set('demo-until1', 'data-wwx-until', now + 20 * 60);
+        set('demo-until2', 'data-wwx-until', now + 30 * 3600);
+        document.querySelectorAll('.demo-ago').forEach(function (e) {
+            e.setAttribute('data-wwx-ago', now - (+e.getAttribute('data-min')) * 60);
+        });
+        if (window.wwx) wwx.times();
+    })();
+    // 3. tabs (in a tile usually a server round trip)
+    document.querySelectorAll('.demo-tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+            document.querySelectorAll('.demo-tab').forEach(function (o) { o.classList.toggle('tint', o !== t); });
+        });
+    });
+    // 4. demo controls
+    document.getElementById('demo-light').addEventListener('change', function (e) {
+        document.documentElement.classList.toggle('light', e.target.checked);
+    });
+    document.getElementById('demo-accent').addEventListener('input', function (e) {
+        document.documentElement.style.setProperty('--accent-color', e.target.value);
+    });
+    var lang = document.getElementById('demo-lang');
+    lang.value = document.documentElement.lang;
+    lang.addEventListener('change', function () { location.search = '?lang=' + lang.value; });
+</script>
+</body>
+</html>

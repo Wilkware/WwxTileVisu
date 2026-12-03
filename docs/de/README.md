@@ -2,10 +2,10 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.5.20261128-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.7.20261202-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Erweiterung, um das gleiche HTML im WebFront und in der Kachel-Visualisierung (TileVisu) zusammen mit dem WwxSkin zu nutzen.
+Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
 
 ## 📃 Inhaltsverzeichnis
 
@@ -16,21 +16,27 @@ Erweiterung, um das gleiche HTML im WebFront und in der Kachel-Visualisierung (T
 
 ### 1. Funktionsumfang
 
-Da die TileVisu derzeit noch keine Skins unterstützt, ist ein Umweg über ein JavaScript erforderlich.  
-Dieses JavaScript prüft, ob das HTML im WebFront angezeigt wird. Wenn nicht, wird ein Stylesheet in den Head injiziert.  
-Dieses Stylesheet unterstützt die gleichen CSS-Klassen wie der WwxSkin, sodass das gleiche HTML übergangsweise in beiden Visualisierungen genutzt werden kann.  
-Die neuen Klassen ab v1.4 (`tiles`, `fit`, Hilfsklassen und Badges) gibt es nur in der Kachel-Visu, der WwxSkin kennt sie nicht.
+WwxTileVisu liefert ein einheitliches Erscheinungsbild für eigene HTML-Kacheln in der Kachel-Visu.  
+Da die Kachel-Visu bisher keine Skins unterstützt, bindet `wwx.js` das Stylesheet `wwx.css` in das HTML der Kachel ein.  
+Es stellt Tabellenstile, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe sowie Hilfsklassen bereit.  
+Alle Farben kommen aus dem Theme der Kachel-Visu, die Kacheln folgen also Hell/Dunkel und der Akzentfarbe.
+
+**Kompatibilität zum WebFront:** Das Skript prüft, ob das HTML im WebFront angezeigt wird, und bindet das Stylesheet nur in der Kachel-Visu ein.  
+Die klassischen Tabellenklassen des WwxSkin funktionieren deshalb in beiden Visualisierungen.  
+Alle Klassen ab v1.4 (`tiles`, `fit`, Hilfsklassen, Badges und alle Bausteine ab v1.7) gibt es nur in der Kachel-Visu, der WwxSkin kennt sie nicht.
+
+Wie man daraus eigene Kacheln einheitlich gestaltet (Farben, Größen, welcher Baustein wofür), steht im [Design-Leitfaden](DESIGN.md). Alle Bausteine zum Ausprobieren zeigt [`examples/demo.html`](../../examples/demo.html) (Datei lokal im Browser öffnen, hell/dunkel und Akzentfarbe umschaltbar).
 
 Tabellenstile (`<table class="wwx ...">`):
 
 * Kopf: `olive`, `blue`, `orange`, `light`, `dark`, `theme`, `lines` (an `<thead>`)
 * `tiles` (an `<table>`): Zeilen als abgerundete Kacheln wie in der Kachel-Visu, kleiner gedimmter Kopf.
   Sortierte Spalte mit `<th class="sel">` (Pfeil ab) bzw. `<th class="sel asc">` (Pfeil auf), markierte Zeile mit `<tr class="sel">`.
-* Ausrichtung je Spalte: `tc1` … `tc10` (zentriert), `tr1` … `tr10` (rechtsbündig)
+* Ausrichtung je Spalte: `wwx-tc1` … `wwx-tc10` (zentriert), `wwx-tr1` … `wwx-tr10` (rechtsbündig); die kurzen Namen `tc1` … / `tr1` … bleiben als Alias erhalten
 * Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
 
 Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile),
-`wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red` (ohne Farbe neutral) sowie `fixed` (gleiche Breite) und `small` (kleines Kennzeichen).
+`wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (ohne Farbe neutral) sowie `fixed` (gleiche Breite), `small` (kleines Kennzeichen) und `tint` (farbige Schrift auf leicht getöntem Grund, z. B. für nicht gewählte Filter: `<span class="wwx-badge red tint">`).
 
 Aktualisieren-Knopf (ab v1.5):
 
@@ -41,21 +47,57 @@ Aktualisieren-Knopf (ab v1.5):
 * `wwx-foot` (Fußzeile, bleibt beim Scrollen unten stehen): `<div class="wwx-foot"><span class="wwx-time">Stand …</span><button class="wwx-refresh" …></button></div>` – Knopf klein rechts neben dem Stand.
 * `wwx-head` mit `wwx-title` (Kopfzeile, bleibt oben stehen) für Kacheln mit eigenen Bedienelementen oben; Knopf in normaler Größe.
 
+Bausteine ab v1.7:
+
+* `wwx-bar`: Leiste über einer Liste – links Suchfeld bzw. Auswahlgruppe, rechts Knöpfe. Mit `sticky` bleibt sie beim Scrollen oben.
+* `wwx-btn`: Knopf in der Größe der Standard-Knöpfe der Visu (22 px hoch, 11 px Schrift, nicht fett), als `<button>` oder `<span>`.
+  Farbe `accent` oder eine Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus, ohne Farbe = neutrale Aktion.
+  Zustände: `disabled` (Attribut oder Klasse), `busy`, `error`. Hover wie beim Aktualisieren-Knopf bei allen klickbaren Knöpfen und Badges, außer gewählten, gesperrten und laufenden.
+* `wwx-pick` (Auswahlgruppe, einer gewählt, die anderen `tint`) und `wwx-toggle` (an = voll, aus = `tint`).
+* Aktions-Badges und -Knöpfe: jedes Element mit `data-refresh="schluessel"`, optional `data-args="filter=1"`, ruft `./hook/refresh?key=schluessel&filter=1` auf.
+  In einer `wwx-pick`-Gruppe bzw. als `wwx-toggle` zeigt das Badge die Auswahl sofort an, bevor die Kachel neu gezeichnet wird.
+* `wwx-step`: Stepper `− Wert +`, blättert durch `data-values` (Anzeige optional aus `data-labels`) und sendet `data-name=Wert` erst `data-delay` ms (Standard 800) nach dem letzten Klick.
+  Mit `data-off` schaltet ein Klick auf den Wert aus bzw. wieder ein (`data-on`).
+* Browser-Filter (ohne Server): Badges mit `data-v` in `<div class="wwx-pick" data-filter="schluessel">`, optional Suchfeld `<input class="wwx-search" data-filter="schluessel">`,
+  Liste mit `data-filter-list="schluessel"`, Zeilen mit `data-f="wert1 wert2"` (optional `data-q` als Suchtext). Zähler `data-filter-count` (mit `data-unit`: „5 Meldungen“ / „2 von 5 Meldungen“),
+  Leer-Hinweis `data-filter-none` (Text aus `data-none` des gewählten Badges). Ausgeblendet wird mit `wwx-hide`, die Auswahl bleibt je Gerät erhalten (`sessionStorage`), Esc leert die Suche.
+  Später geladene Zeilen: danach `wwxFilter('schluessel')` aufrufen; jedes Filtern löst das Ereignis `wwx-filter` aus.
+* `wwx-kpi`: Raster aus kleinen Kennzahl-Karten – Beschriftung `wwx-kpi-label` (Linien-Symbol 24×24 in Akzentfarbe + Text), Wert `<b>` (mit `<small>` für Einheit/Gesamt und Badges), Unterzeile `<i>`.
+  Mindestbreite je Karte über `style="--wwx-kpi-min: 100px"` (Standard 120 px).
+* Relative Zeiten: `<span data-wwx-ago="1764700000">vor 5 Min.</span>`, `data-wwx-until` („in 20 Min.“, „morgen 06:00“) und `data-wwx-since` (Dauer, z. B. Laufzeit „3 Tage 4 Std.“).
+  Werte sind Unix-Zeitstempel in Sekunden; die Kachel schreibt einen Ersatztext, `wwx.js` hält ihn jede Minute aktuell.
+* `wwx-state`: Statushinweis mit grünem Haken im Kreis (z. B. „Alles in Ordnung“ statt leerer Tabelle), `wwx-search` (Suchfeld), `wwx-hide`.
+
+Allgemein:
+
+* Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>`.
+  Die Akzentfarbe kommt immer aus dem Theme der Kachel-Visu (`--accent-color`).
+* Global wirken nur `body { margin: 0 }` und eine schmale Scrollleiste (Chrome am PC); alle Bausteine tragen das Präfix `wwx-`.
+* `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, text}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
+* Texte der Bausteine („Fehler“, „Nicht erreichbar“, „2 von 5“, „vor 5 Min.“ …) gibt es auf Deutsch und Englisch, je nach `<html lang>` bzw. Browsersprache (sonst Englisch). Einzelne Texte lassen sich überschreiben: `<script>wwx.text.of = 'aus';</script>`.
+
 ### 2. Voraussetzungen
 
 * Symcon ab Version 8.1
-* Für `tiles`, Hilfsklassen und Badges: aktueller Browser bzw. App mit Unterstützung relativer CSS-Farben (`rgb(from …)`), z. B. iOS/Safari ab 16.4, Chrome/Android WebView ab 119
-* Farben kommen aus den Theme-Variablen der Kachel-Visu (`--content-color`, `--card-color`)
+* Aktueller Browser bzw. App mit Unterstützung relativer CSS-Farben (`rgb(from …)`) und `color-mix()`, sonst fehlen Hintergründe und Tönungen:
+
+  | Browser | Mindestversion |
+  | ------- | -------------- |
+  | Chrome / Edge / Android WebView | 122 |
+  | Firefox | 128 |
+  | Safari / iOS / iPadOS | 18 |
+
+* Farben kommen aus den Theme-Variablen der Kachel-Visu (`--content-color`, `--card-color`, `--accent-color`)
 
 ### 3. Installation
 
 1. Repository `https://github.com/Wilkware/WwxTileVisu` auschecken.
-2. Dateien `wwx.css` und `wwx.js` in das Tile-Verzeichnis von Symcon legen (`/usr/share/symcon/tile/`).
+2. Dateien `wwx.css` und `wwx.js` in das Tile-Verzeichnis von Symcon legen (`/usr/share/symcon/tile/`). Beide Dateien müssen im selben Ordner liegen, `wwx.js` lädt das Stylesheet von dort.
 3. Folgende Zeile vor dem bestehenden HTML-Code einfügen ...  
     `<script type="application/javascript" src="./tile/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./tile/wwx.js?v=1.5.20261128"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./tile/wwx.js?v=1.7.20261202"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -63,38 +105,61 @@ Aktualisieren-Knopf (ab v1.5):
 
 #### Webhook einrichten
 
-Nur nötig, wenn der Aktualisieren-Knopf `wwx-refresh` genutzt wird.
+Nur nötig, wenn der Aktualisieren-Knopf `wwx-refresh`, Aktions-Badges/-Knöpfe mit `data-refresh` oder der Stepper `wwx-step` genutzt werden.
 
-1. Ein neues Skript anlegen und folgenden Code einfügen. Im Array `$scripts` je Knopf den Schlüssel (`data-refresh`) und die ID des Skripts eintragen, das die HTML-Variable der Kachel neu schreibt.
+1. Ein neues Skript anlegen und folgenden Code einfügen. Im Array `$hooks` je Schlüssel (`data-refresh`) die ID des Skripts eintragen, das die HTML-Variable der Kachel neu schreibt.
+   Nutzt die Kachel `data-args` oder einen Stepper, unter `args` je Parametername die erlaubten Werte angeben.
 2. In der Instanz _WebHook Control_ (Kern Instanzen) einen Hook `/hook/refresh` anlegen und als Ziel dieses Skript wählen. Der Pfad ist in `wwx.js` fest vorgegeben.
-3. Im HTML der Kachel den Knopf mit dem passenden Schlüssel ausgeben, z. B. `<button type="button" class="wwx-refresh" data-refresh="wetter"></button>`.
+3. Im HTML der Kachel den Knopf mit dem passenden Schlüssel ausgeben, z. B. `<button type="button" class="wwx-refresh" data-refresh="wetter"></button>`
+   oder `<span class="wwx-badge red tint" data-refresh="meldungen" data-args="filter=1">Fehler</span>`.
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-// Webhook /hook/refresh for wwx-refresh buttons.
-// Key (data-refresh) => script that rewrites the tile's HTML variable
-$scripts = [
-    'wetter' => 12345,
+// Webhook /hook/refresh for wwx-refresh buttons, action badges and steppers.
+// Key (data-refresh) => target script and allowed arguments (name => allowed values)
+$hooks = [
+    'wetter' => ['script' => 12345],
+    'meldungen' => ['script' => 23456, 'args' => ['filter' => ['0', '1', '2']]],
+    'heizung' => ['script' => 34567, 'args' => ['temp' => ['18', '19', '20', '21', '22']]],
 ];
-// Lock time per key in seconds
+// Lock time per key in seconds (only for calls without arguments)
 $cooldown = 30;
 
 header('Content-Type: application/json');
 $key = (string) ($_GET['key'] ?? '');
-$id = $scripts[$key] ?? 0;
-if (!IPS_ScriptExists($id)) {
+$hook = $hooks[$key] ?? null;
+if ($hook === null || !IPS_ScriptExists($hook['script'])) {
     echo json_encode(['ok' => false, 'skipped' => false, 'message' => 'Unbekannter Schlüssel']);
     return;
 }
-if ((time() - IPS_GetScript($id)['ScriptExecuted']) < $cooldown) {
+$args = [];
+foreach ($hook['args'] ?? [] as $name => $allowed) {
+    if (!isset($_GET[$name])) {
+        continue;
+    }
+    $value = $_GET[$name];
+    if (!is_string($value) || !in_array($value, $allowed, true)) {
+        echo json_encode(['ok' => false, 'skipped' => false, 'message' => 'Ungültiger Wert']);
+        return;
+    }
+    $args[$name] = $value;
+}
+if ($args === [] && (time() - IPS_GetScript($hook['script'])['ScriptExecuted']) < $cooldown) {
     echo json_encode(['ok' => true, 'skipped' => true, 'message' => 'Gerade erst aktualisiert']);
     return;
 }
-IPS_RunScriptWait($id);
+IPS_RunScriptWaitEx($hook['script'], ['ARGS' => json_encode($args)]);
 echo json_encode(['ok' => true, 'skipped' => false, 'message' => 'Aktualisiert']);
+```
+
+Im Zielskript kommen die geprüften Werte als JSON in `$_IPS['ARGS']` an. Bei einem Lauf per Timer oder ohne Argumente ist die Liste leer:
+
+```php
+$args = json_decode($_IPS['ARGS'] ?? '[]', true) ?: [];
+$filter = (int) ($args['filter'] ?? 0);
 ```
 
 Antwort an `wwx.js`:
@@ -106,13 +171,38 @@ Antwort an `wwx.js`:
 | `message` | Kurzer Text, z. B. für den Tooltip im Fehlerfall. |
 
 > [!IMPORTANT]
-> Ein Webhook ist ohne Anmeldung erreichbar, auch über Symcon Connect. Deshalb nimmt das Skript nur die im Array hinterlegten Schlüssel an und führt nie eine Skript-ID aus der URL aus.
+> Ein Webhook ist ohne Anmeldung erreichbar, auch über Symcon Connect. Deshalb nimmt das Skript nur die im Array hinterlegten Schlüssel und Werte an und führt nie eine Skript-ID aus der URL aus.
+> Nicht hinterlegte Parameter werden ignoriert, ein nicht erlaubter Wert wird abgelehnt.
 > Die Sperrzeit verhindert, dass Doppelklicks, mehrere Geräte oder wiederholte Aufrufe das Zielskript mehrfach starten und externe Dienste im Sekundentakt abfragen.
 > Sie richtet sich nach dem letzten Lauf des Zielskripts, ein Lauf per Timer zählt also mit.
+> Aufrufe mit Argumenten (Auswahl, Schalter, Stepper) laufen immer, sonst ginge eine Änderung kurz nach dem letzten Lauf verloren.
 
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.7.20261202
+
+* _NEW_: Knopf `wwx-btn` in Visu-Größe mit Farben `accent` und Palette, `tint` = nicht gewählt, Zustände `disabled`, `busy`, `error`
+* _NEW_: Leiste `wwx-bar` (optional `sticky`), Auswahlgruppe `wwx-pick`, Schalter `wwx-toggle`
+* _NEW_: Aktions-Badges/-Knöpfe: jedes Element mit `data-refresh` und optional `data-args` ruft die Weiche auf, sofortige Rückmeldung in Gruppen und Schaltern
+* _NEW_: Stepper `wwx-step` (− Wert +, sendet verzögert nach dem letzten Klick, optional aus/ein über `data-off`/`data-on`)
+* _NEW_: Browser-Filter mit Suchfeld `wwx-search`, Zähler, Leer-Hinweis, `wwx-hide` und `wwxFilter()`
+* _NEW_: Kennzahl-Raster `wwx-kpi` (Beschriftung mit Symbol, Wert, Unterzeile)
+* _NEW_: Relative Zeiten `data-wwx-ago`, `data-wwx-until`, `data-wwx-since` (minütlich aktualisiert)
+* _NEW_: Statushinweis `wwx-state`, Badge-Farben `gray` und `accent`
+* _NEW_: Palettenfarben als CSS-Variablen `--wwx-…`, Ausrichtung auch als `wwx-tc1…10`/`wwx-tr1…10`
+* _NEW_: Texte de/en über `wwx.text`
+* _NEW_: Design-Leitfaden (`docs/de/DESIGN.md`) und Demo aller Bausteine (`examples/demo.html`)
+* _CHG_: `wwx.js` läuft gekapselt (nur `wwxFilter` und `wwx` global), Stylesheet wird aus dem Ordner des Skripts geladen
+* _CHG_: Webhook-Beispiel prüft erlaubte Werte je Schlüssel (`data-args`, Stepper) und reicht sie als `ARGS` an das Zielskript weiter
+* _CHG_: Kurzbeschreibung und Funktionsumfang auf die Kachel-Visu ausgerichtet, WebFront-Kompatibilität als eigener Absatz
+* _FIX_: Kacheln mit eigenen globalen Namen (z. B. `const root`) brechen nicht mehr ab
+
+v1.6.20261130
+
+* _NEW_: Badge-Farbe `violet` (z. B. „Alle“ in Filtern)
+* _NEW_: Badge-Variante `tint` (farbige Schrift auf getöntem Grund, etwas leichtere Schrift), z. B. für nicht gewählte Filter – gewählt voll, sonst `tint`
 
 v1.5.20261128
 

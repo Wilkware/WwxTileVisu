@@ -1,0 +1,183 @@
+# 🎨 WwxTileVisu – Design guide for your own tiles
+
+This guide describes how to build your own HTML tiles (variable with the presentation _web content_) with `wwx.css`/`wwx.js` so that they fit together and look like the standard elements of the tile visualization.
+All components can be seen in [`examples/demo.html`](../../examples/demo.html). Installation and webhook: see [README](README.md).
+
+## 1. Principles
+
+1. **Symcon look first:** tiles should look like the standard elements of the visu (buttons, switches, lists). When in doubt, measure against the Symcon buttons.
+2. **One source:** styling and recurring behavior (buttons, filter, search, stepper, refresh, relative times) come from `wwx.css`/`wwx.js`.
+   Own CSS/JS in a tile only for truly special elements – with your own prefix (e.g. `epg-`) and wrapped in a function so that no global names are created.
+3. **Theme-proof:** only theme variables (`--content-color`, `--card-color`, `--accent-color`) and palette colors (`--wwx-…`), no fixed grays. Check every tile in light **and** dark.
+4. **Calm:** bold only for labels, values and state badges. No borders (except input fields), no shadows, no colored stripes.
+5. **One control size:** all controls of a tile have the same height (22 px), input and search fields too.
+6. **No own title:** Symcon shows the tile title. A bar at the top only if the tile needs controls there.
+
+## 2. Colors – meaning or control
+
+The most important rule: **palette colors show a state or a meaning, the accent color shows control.** An OK state is green, not accent.
+
+| Role | Color | Examples |
+| ---- | ----- | -------- |
+| Control on / selected | accent (`accent`) | switch on, selected tab, stepper value, "Now" |
+| Control off / not selected | accent `tint` | switch off, other tab, stepper "Off" |
+| Error | red `--wwx-red` | error, alarm, blocked |
+| Warning | yellow `--wwx-yellow` | warning, roadworks |
+| Event / urgent hint | orange `--wwx-orange` | event, "Today" |
+| Success / OK | green `--wwx-green` | success, "All good" |
+| Info / task | blue `--wwx-blue` | info, hint, task |
+| Neutral | gray `--wwx-gray` | user, undetermined |
+| "All" in filters | violet `--wwx-violet` | always violet |
+| Past / unimportant | no color + `wwx-dim` | over, open |
+
+* **Control with meaning** may use a palette color (filter "Error" red, group "Vehicles" green): selected solid, otherwise the same color `tint`.
+* `tint` = colored text on a light tint. Text on accent: `--content-color`, on palette colors: white.
+* If your accent color is close to red or orange, control and state differ by shape: control = button (`wwx-btn`, normal weight, 22 px high), state = badge (bold, small).
+* Palette colors can be changed per tile or globally: `<style>:root { --wwx-red: #e53935; }</style>`. The accent color always comes from the visu theme.
+
+## 3. Font and texts
+
+* Bars, buttons and badges: **11 px**. Controls never inherit the larger base font of the tile.
+* **Controls are not bold** (like the standard visu buttons). State badges bold, input values bold, search text normal.
+* Sub line: `wwx-sub` (small, dimmed). Times and timestamp: `wwx-time`. Past items: `wwx-dim`. Red highlight: `wwx-alert`.
+* Texts from `wwx.js` come from `wwx.text` (de/en by `<html lang>` or browser language) and can be overridden (`wwx.text.of = 'from';`). The tile's own texts are written by the script.
+
+## 4. Components
+
+### 4.1 Bar at the top – `wwx-bar`
+
+```html
+<div class="wwx-bar">
+  <div class="wwx-pick">…choice…</div>
+  <div>…buttons/switches…</div>
+</div>
+```
+
+Label, search field or choice group on the left, buttons on the right. Gap to the list 6 px (built in). `wwx-bar sticky` stays at the top while scrolling (for lists without a sticky table header).
+
+### 4.2 Buttons – `wwx-btn`
+
+```html
+<button type="button" class="wwx-btn">&#9664;</button>
+<button type="button" class="wwx-btn accent">Now</button>
+<span class="wwx-btn accent tint">Table</span>
+```
+
+* Size of the visu buttons: padding 4/10 px, radius 6 px, 11 px, normal weight, 22 px high.
+* `accent` or a palette color = selected/on, plus `tint` = not selected/off. Without color = neutral action.
+* `disabled` (attribute or class): 30 %, `busy`: running, `error`: red outline + tooltip.
+* Hover like the refresh button: everything clickable (buttons, filter and action badges) gets a stronger background (`tint` 22 % instead of 16 %, neutral 14 % instead of 8 %). No hover on selected (full color), disabled and busy elements – even if they are still clickable (switch on, stepper value).
+* The hover rule applies to controls (buttons, badges). Clickable table rows (expand, open) get no hover, otherwise a list becomes restless when moving the mouse over it.
+* **Pure actions** (◀ ▶ paging, − +) stay neutral and are disabled at the end.
+* **Buttons with a state** (e.g. "Now"): state reached = `accent`, otherwise `accent tint`.
+
+### 4.3 Switches (on/off)
+
+* Alone: `wwx-btn accent` (on) / `wwx-btn accent tint` (off).
+* In a row with filter badges: `<span class="wwx-badge accent wwx-toggle" data-refresh="…">Auto</span>`, off with `tint` – same height as the badges.
+
+### 4.4 Tabs (switch the view)
+
+`wwx-btn accent` for the selected tab, `wwx-btn accent tint` for the others.
+
+### 4.5 Choice and filter
+
+* **Filter with meaning** (badges in `wwx-pick`): selected = meaning color solid, otherwise `tint`; "All" violet. Optionally with a count ("Error 3").
+* **Value / quick choice** (e.g. mixing ratios): `wwx-btn accent`, not selected `tint`.
+* **Filter in the browser** – all data is in the tile: always use the browser filter of `wwx.js`, no own filter script:
+
+```html
+<div class="wwx-bar">
+  <input class="wwx-search" type="search" data-filter="msg" placeholder="Search …">
+  <div class="wwx-pick" data-filter="msg">
+    <span class="wwx-badge violet" data-v="">All 5</span>
+    <span class="wwx-badge red tint" data-v="1" data-none="No errors">Error 2</span>
+  </div>
+</div>
+<table class="wwx tiles" data-filter-list="msg"> … <tr data-f="1" data-q="search text"> … </table>
+<div class="wwx-note" data-filter-none="msg">No messages</div>
+<div class="wwx-foot"><span class="wwx-time"><span data-filter-count="msg" data-unit="messages"></span> · Updated 14:05</span></div>
+```
+
+  Rows may have several values (`data-f="1 3"`). The choice is kept per device, Escape clears the search. Rows loaded later: call `wwxFilter('msg')` afterwards.
+* **Filter on the server** (the server has to do something, e.g. search a log): badges with `data-refresh`/`data-args` via the webhook.
+
+### 4.6 Stepper – `wwx-step`
+
+```html
+<span class="wwx-step" data-refresh="timer" data-name="pre" data-values="-1,0,5,10"
+      data-labels='["Off","Start","5 min","10 min"]' data-value="5" data-off="-1">
+  <span class="wwx-btn" data-step="-1">&minus;</span>
+  <span class="wwx-btn accent wwx-step-value">5 min</span>
+  <span class="wwx-btn" data-step="1">+</span>
+</span>
+```
+
+− and + are neutral buttons, the value is `accent` (off = `tint`). The value is sent 0.8 s after the last click only – quick clicks cause a single call. The tile already renders the initial state (disabled ends) correctly.
+
+### 4.7 Input and search fields
+
+* Search field: `wwx-search` – 22 px high, 1 px border, radius 6 px, focus in the accent color, grows inside the bar.
+* Own input fields (e.g. a number with −/+) with the same size: 22 px high, `box-sizing: border-box`, 1 px border `--content-color` 30 %, radius 6 px, value bold.
+
+### 4.8 State badges – `wwx-badge`
+
+`wwx-badge` + palette color, bold. `fixed` for equally wide values in a column (column then `th.fit`), `small` for small tags (LIVE).
+
+### 4.9 Tables and lists
+
+* `<table class="wwx tiles">` with `<thead>`: rows as tiles. Badge, time and number columns `th.fit`, cells without wrapping `wwx-nowrap`.
+* Sorted column `th.sel` (or `th.sel asc`), selected row `tr.sel`, past items `wwx-dim`.
+* Alignment on the table: `wwx-tc1…10` (centered), `wwx-tr1…10` (right).
+
+### 4.10 Key figures – `wwx-kpi`
+
+```html
+<div class="wwx-kpi">
+  <div title="Tooltip">
+    <span class="wwx-kpi-label"><svg viewBox="0 0 24 24">…</svg>Modules</span>
+    <b>42 <small>/ 45</small></b>
+    <i>3 disabled</i>
+  </div>
+</div>
+```
+
+* For overview tiles (system, integrity, counters). Label on top (upper case, dimmed) with a 24×24 line icon – the `stroke` is drawn in the accent color, no fill.
+* Value `<b>`: `<small>` sticks to the value (unit, "/ 45"), badges keep their gap. Sub line `<i>` optional.
+* Minimum card width: `style="--wwx-kpi-min: 100px"` (default 120 px), the grid wraps by itself.
+
+### 4.11 Empty states
+
+* **Status tiles** (batteries, service messages …): `<div class="wwx-state"><span>All good</span><span class="wwx-sub">No messages</span></div>`.
+* **Lists** (log, calendar …): `<div class="wwx-note">No entries</div>`; with filters via `data-filter-none`.
+
+### 4.12 Footer – `wwx-foot`
+
+```html
+<div class="wwx-foot">
+  <span class="wwx-time">5 entries · Updated 12/02/2026 14:05</span>
+  <button type="button" class="wwx-refresh" data-refresh="weather" title="Refresh"></button>
+</div>
+```
+
+Count and timestamp on the left, ↻ on the right. Sticks to the bottom. With filters, `data-filter-count` counts along ("2 of 5 …").
+
+### 4.13 Times and dates
+
+* Relative times are written once by the tile as a fallback text, `wwx.js` keeps them current every minute:
+
+| Attribute | Output (English) |
+| --------- | ---------------- |
+| `data-wwx-ago` | just now · 5 min ago · 3 h ago · Today 14:05 · Yesterday 20:04 · Sat 28.11. 05:30 |
+| `data-wwx-until` | in 5 min · in 3 h · today 18:00 · tomorrow 06:00 · Sat 28.11. 05:30 |
+| `data-wwx-since` | 12 min · 4 h 10 min · 3 days 4 h (duration, e.g. uptime) |
+
+Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts . '">' . date('H:i', $ts) . '</span>'`.
+
+## 5. Technique
+
+* Variable with the presentation **web content**, the HTML starts with the script tag for `wwx.js` (with a version against the browser cache).
+* Only write when the HTML has changed – every change redraws the tile on all devices.
+* Clicks that should do something on the server go through the webhook `/hook/refresh` (`data-refresh`, `data-args`, stepper). The webhook only accepts known keys and allowed values and never runs an ID taken from the URL.
+* Whatever works without a server (filtering, searching, updating times) is done by the browser.
+* Check: light and dark, with your own accent color, a narrow tile (phone) and a wide tile.

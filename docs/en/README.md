@@ -2,10 +2,10 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.5.20261128-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.7.20261202-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Extension to use the same HTML in the WebFront and in the tile visualization (TileVisu) together with the WwxSkin.
+Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
 
 ## 📃 Table of contents
 
@@ -16,21 +16,27 @@ Extension to use the same HTML in the WebFront and in the tile visualization (Ti
 
 ### 1. Features
 
-Since the TileVisu does not support skins yet, a detour via JavaScript is required.  
-This JavaScript checks whether the HTML is displayed in the WebFront. If not, a stylesheet is injected into the head.  
-This stylesheet supports the same CSS classes as the WwxSkin, so the same HTML can be used in both visualizations for the time being.  
-The new classes since v1.4 (`tiles`, `fit`, helper classes and badges) are only available in the TileVisu, the WwxSkin does not know them.
+WwxTileVisu provides a consistent look for custom HTML tiles in the TileVisu.  
+Since the TileVisu does not support skins yet, `wwx.js` injects the stylesheet `wwx.css` into the tile's HTML.  
+It provides table styles, badges, header and footer bars, selection and refresh buttons as well as helper classes.  
+All colors come from the TileVisu theme, so the tiles follow light/dark mode and the accent color.
+
+**WebFront compatibility:** The script checks whether the HTML is displayed in the WebFront and injects the stylesheet only in the TileVisu.  
+The classic table classes of the WwxSkin therefore work in both visualizations.  
+All classes since v1.4 (`tiles`, `fit`, helper classes, badges and all components since v1.7) are only available in the TileVisu, the WwxSkin does not know them.
+
+How to build your own tiles consistently with them (colors, sizes, which component for what) is described in the [design guide](DESIGN.md). All components can be tried out in [`examples/demo.html`](../../examples/demo.html) (open the file locally in a browser, light/dark and accent color can be switched).
 
 Table styles (`<table class="wwx ...">`):
 
 * Header: `olive`, `blue`, `orange`, `light`, `dark`, `theme`, `lines` (on `<thead>`)
 * `tiles` (on `<table>`): rows as rounded tiles like the TileVisu, small dimmed header.
   Sorted column with `<th class="sel">` (arrow down) or `<th class="sel asc">` (arrow up), selected row with `<tr class="sel">`.
-* Column alignment: `tc1` … `tc10` (centered), `tr1` … `tr10` (right-aligned)
+* Column alignment: `wwx-tc1` … `wwx-tc10` (centered), `wwx-tr1` … `wwx-tr10` (right-aligned); the short names `tc1` … / `tr1` … remain as aliases
 * Column width: `<th class="fit">` makes a column as narrow as its content (fixed width for badges, times etc.)
 
 Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red highlight), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer),
-`wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red` (neutral without color) plus `fixed` (same width) and `small` (small tag).
+`wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (neutral without color) plus `fixed` (same width), `small` (small tag) and `tint` (colored text on a light tint, e.g. for unselected filters: `<span class="wwx-badge red tint">`).
 
 Refresh button (since v1.5):
 
@@ -41,21 +47,57 @@ Refresh button (since v1.5):
 * `wwx-foot` (footer, stays at the bottom while scrolling): `<div class="wwx-foot"><span class="wwx-time">Updated …</span><button class="wwx-refresh" …></button></div>` – small button right of the timestamp.
 * `wwx-head` with `wwx-title` (header, stays at the top) for tiles with their own controls at the top; button in normal size.
 
+Components since v1.7:
+
+* `wwx-bar`: bar above a list – search field or choice group on the left, buttons on the right. With `sticky` it stays at the top while scrolling.
+* `wwx-btn`: button in the size of the standard visu buttons (22 px high, 11 px font, normal weight), as `<button>` or `<span>`.
+  Color `accent` or a palette color = selected/on, plus `tint` = not selected/off, without color = neutral action.
+  States: `disabled` (attribute or class), `busy`, `error`. Hover like the refresh button on all clickable buttons and badges, except selected, disabled and busy ones.
+* `wwx-pick` (choice group, one selected, the others `tint`) and `wwx-toggle` (on = solid, off = `tint`).
+* Action badges and buttons: every element with `data-refresh="key"`, optionally `data-args="filter=1"`, calls `./hook/refresh?key=key&filter=1`.
+  Inside a `wwx-pick` group or as `wwx-toggle` the badge shows the choice at once, before the tile is redrawn.
+* `wwx-step`: stepper `− value +`, moves through `data-values` (labels optionally from `data-labels`) and sends `data-name=value` only `data-delay` ms (default 800) after the last click.
+  With `data-off`, a click on the value switches off or back on (`data-on`).
+* Browser filter (no server): badges with `data-v` in `<div class="wwx-pick" data-filter="key">`, optional search field `<input class="wwx-search" data-filter="key">`,
+  list with `data-filter-list="key"`, rows with `data-f="value1 value2"` (optional `data-q` as search text). Counter `data-filter-count` (with `data-unit`: "5 messages" / "2 of 5 messages"),
+  empty hint `data-filter-none` (text from `data-none` of the selected badge). Hidden elements get `wwx-hide`, the choice is kept per device (`sessionStorage`), Escape clears the search.
+  Rows loaded later: call `wwxFilter('key')` afterwards; every run dispatches the event `wwx-filter`.
+* `wwx-kpi`: grid of small key figure cards – label `wwx-kpi-label` (24×24 line icon in the accent color + text), value `<b>` (with `<small>` for unit/total and badges), sub line `<i>`.
+  Minimum card width via `style="--wwx-kpi-min: 100px"` (default 120 px).
+* Relative times: `<span data-wwx-ago="1764700000">5 min ago</span>`, `data-wwx-until` ("in 20 min", "tomorrow 06:00") and `data-wwx-since` (duration, e.g. uptime "3 days 4 h").
+  Values are unix timestamps in seconds; the tile writes a fallback text, `wwx.js` keeps it current every minute.
+* `wwx-state`: status hint with a green check in a circle (e.g. "All good" instead of an empty table), `wwx-search` (search field), `wwx-hide`.
+
+General:
+
+* Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>`.
+  The accent color always comes from the TileVisu theme (`--accent-color`).
+* Only `body { margin: 0 }` and a slim scrollbar (Chrome on desktop) apply globally; all components use the prefix `wwx-`.
+* `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, text}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
+* Component texts ("Error", "Not reachable", "2 of 5", "5 min ago" …) exist in German and English, chosen by `<html lang>` or the browser language (default English). Override single texts: `<script>wwx.text.of = 'from';</script>`.
+
 ### 2. Requirements
 
 * Symcon version 8.1 or higher
-* For `tiles`, helper classes and badges: a current browser or app supporting relative CSS colors (`rgb(from …)`), e.g. iOS/Safari 16.4+, Chrome/Android WebView 119+
-* Colors are taken from the TileVisu theme variables (`--content-color`, `--card-color`)
+* A current browser or app supporting relative CSS colors (`rgb(from …)`) and `color-mix()`, otherwise backgrounds and tints are missing:
+
+  | Browser | Minimum version |
+  | ------- | --------------- |
+  | Chrome / Edge / Android WebView | 122 |
+  | Firefox | 128 |
+  | Safari / iOS / iPadOS | 18 |
+
+* Colors are taken from the TileVisu theme variables (`--content-color`, `--card-color`, `--accent-color`)
 
 ### 3. Installation
 
 1. Check out the repository `https://github.com/Wilkware/WwxTileVisu`.
-2. Copy the files `wwx.css` and `wwx.js` into the Symcon tile directory (`/usr/share/symcon/tile/`).
+2. Copy the files `wwx.css` and `wwx.js` into the Symcon tile directory (`/usr/share/symcon/tile/`). Both files must be in the same folder, `wwx.js` loads the stylesheet from there.
 3. Insert the following line before your existing HTML code ...  
     `<script type="application/javascript" src="./tile/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./tile/wwx.js?v=1.5.20261128"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./tile/wwx.js?v=1.7.20261202"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -63,38 +105,61 @@ Refresh button (since v1.5):
 
 #### Set up the webhook
 
-Only required if you use the refresh button `wwx-refresh`.
+Only required if you use the refresh button `wwx-refresh`, action badges/buttons with `data-refresh` or the stepper `wwx-step`.
 
-1. Create a new script and paste the following code. In the array `$scripts`, enter for each button the key (`data-refresh`) and the ID of the script that rewrites the tile's HTML variable.
+1. Create a new script and paste the following code. In the array `$hooks`, enter for each key (`data-refresh`) the ID of the script that rewrites the tile's HTML variable.
+   If the tile uses `data-args` or a stepper, list the allowed values per parameter name under `args`.
 2. In the instance _WebHook Control_ (core instances), add a hook `/hook/refresh` and select this script as target. The path is fixed in `wwx.js`.
-3. Output the button with the matching key in the tile's HTML, e.g. `<button type="button" class="wwx-refresh" data-refresh="weather"></button>`.
+3. Output the button with the matching key in the tile's HTML, e.g. `<button type="button" class="wwx-refresh" data-refresh="weather"></button>`
+   or `<span class="wwx-badge red tint" data-refresh="messages" data-args="filter=1">Error</span>`.
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-// Webhook /hook/refresh for wwx-refresh buttons.
-// Key (data-refresh) => script that rewrites the tile's HTML variable
-$scripts = [
-    'weather' => 12345,
+// Webhook /hook/refresh for wwx-refresh buttons, action badges and steppers.
+// Key (data-refresh) => target script and allowed arguments (name => allowed values)
+$hooks = [
+    'weather' => ['script' => 12345],
+    'messages' => ['script' => 23456, 'args' => ['filter' => ['0', '1', '2']]],
+    'heating' => ['script' => 34567, 'args' => ['temp' => ['18', '19', '20', '21', '22']]],
 ];
-// Lock time per key in seconds
+// Lock time per key in seconds (only for calls without arguments)
 $cooldown = 30;
 
 header('Content-Type: application/json');
 $key = (string) ($_GET['key'] ?? '');
-$id = $scripts[$key] ?? 0;
-if (!IPS_ScriptExists($id)) {
+$hook = $hooks[$key] ?? null;
+if ($hook === null || !IPS_ScriptExists($hook['script'])) {
     echo json_encode(['ok' => false, 'skipped' => false, 'message' => 'Unknown key']);
     return;
 }
-if ((time() - IPS_GetScript($id)['ScriptExecuted']) < $cooldown) {
+$args = [];
+foreach ($hook['args'] ?? [] as $name => $allowed) {
+    if (!isset($_GET[$name])) {
+        continue;
+    }
+    $value = $_GET[$name];
+    if (!is_string($value) || !in_array($value, $allowed, true)) {
+        echo json_encode(['ok' => false, 'skipped' => false, 'message' => 'Invalid value']);
+        return;
+    }
+    $args[$name] = $value;
+}
+if ($args === [] && (time() - IPS_GetScript($hook['script'])['ScriptExecuted']) < $cooldown) {
     echo json_encode(['ok' => true, 'skipped' => true, 'message' => 'Just updated']);
     return;
 }
-IPS_RunScriptWait($id);
+IPS_RunScriptWaitEx($hook['script'], ['ARGS' => json_encode($args)]);
 echo json_encode(['ok' => true, 'skipped' => false, 'message' => 'Updated']);
+```
+
+The target script receives the checked values as JSON in `$_IPS['ARGS']`. When run by timer or without arguments, the list is empty:
+
+```php
+$args = json_decode($_IPS['ARGS'] ?? '[]', true) ?: [];
+$filter = (int) ($args['filter'] ?? 0);
 ```
 
 Response to `wwx.js`:
@@ -106,13 +171,38 @@ Response to `wwx.js`:
 | `message` | Short text, e.g. for the tooltip on error. |
 
 > [!IMPORTANT]
-> A webhook is reachable without login, also via Symcon Connect. That is why the script only accepts the keys stored in the array and never runs a script ID taken from the URL.
+> A webhook is reachable without login, also via Symcon Connect. That is why the script only accepts the keys and values stored in the array and never runs a script ID taken from the URL.
+> Parameters not listed are ignored, a value that is not allowed is rejected.
 > The lock time prevents double clicks, several devices or repeated calls from starting the target script multiple times and polling external services every second.
 > It is based on the last run of the target script, so a run by timer counts as well.
+> Calls with arguments (selection, toggle, stepper) always run, otherwise a change shortly after the last run would be lost.
 
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.7.20261202
+
+* _NEW_: Button `wwx-btn` in visu size with colors `accent` and palette, `tint` = not selected, states `disabled`, `busy`, `error`
+* _NEW_: Bar `wwx-bar` (optionally `sticky`), choice group `wwx-pick`, switch `wwx-toggle`
+* _NEW_: Action badges/buttons: every element with `data-refresh` and optional `data-args` calls the switch, immediate feedback in groups and toggles
+* _NEW_: Stepper `wwx-step` (− value +, sends delayed after the last click, optional off/on via `data-off`/`data-on`)
+* _NEW_: Browser filter with search field `wwx-search`, counter, empty hint, `wwx-hide` and `wwxFilter()`
+* _NEW_: Key figure grid `wwx-kpi` (label with icon, value, sub line)
+* _NEW_: Relative times `data-wwx-ago`, `data-wwx-until`, `data-wwx-since` (updated every minute)
+* _NEW_: Status hint `wwx-state`, badge colors `gray` and `accent`
+* _NEW_: Palette colors as CSS variables `--wwx-…`, alignment also as `wwx-tc1…10`/`wwx-tr1…10`
+* _NEW_: Texts de/en via `wwx.text`
+* _NEW_: Design guide (`docs/en/DESIGN.md`) and demo of all components (`examples/demo.html`)
+* _CHG_: `wwx.js` runs in its own scope (only `wwxFilter` and `wwx` global), stylesheet is loaded from the script's folder
+* _CHG_: Webhook example checks allowed values per key (`data-args`, stepper) and passes them to the target script as `ARGS`
+* _CHG_: Short description and features aligned with the TileVisu, WebFront compatibility as a separate paragraph
+* _FIX_: Tiles with their own global names (e.g. `const root`) no longer break
+
+v1.6.20261130
+
+* _NEW_: Badge color `violet` (e.g. 'All' in filters)
+* _NEW_: Badge variant `tint` (colored text on a light tint, slightly lighter font weight), e.g. for unselected filters – selected solid, otherwise `tint`
 
 v1.5.20261128
 
