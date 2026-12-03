@@ -174,6 +174,40 @@ Count and timestamp on the left, ↻ on the right. Sticks to the bottom. With fi
 
 Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts . '">' . date('H:i', $ts) . '</span>'`.
 
+### 4.14 Label line – `wwx-label`
+
+```html
+<div class="wwx-label"><span>Soil moisture <i>14 days</i></span><b>24 %</b></div>
+```
+
+* Caption on the left (small, dimmed, upper case), value on the right in `<b>`. An addition such as the period goes in `<i>`.
+* Meant as the heading of a `wwx-range` or `wwx-spark`, but fits above any block with a value.
+
+### 4.15 Range bar – `wwx-range`
+
+```html
+<div class="wwx-range" style="--wwx-range-from: 12%; --wwx-range-to: 67%; --wwx-range-value: 24%"></div>
+```
+
+* For a measured value with a target range (soil moisture, fertilizer, humidity, state of charge). The server converts value and limits into percent of its scale, always with `%`.
+* The target range is a state and therefore green (`--wwx-green`), the marker uses the content color. `warn`: value outside the target range, marker yellow. Values outside the scale stay at the edge.
+* `--wwx-range-from` and `--wwx-range-to` belong together; without both the bar only shows the marker. Without a reading set `novalue`, otherwise the marker sits at 0.
+* Caption and value go above it in a `wwx-label` line.
+
+### 4.16 Sparkline – `wwx-spark`
+
+```html
+<svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none">
+  <rect class="band" x="0" y="8" width="300" height="14"/>
+  <line class="grid" x1="100" y1="0" x2="100" y2="40"/>
+  <polyline class="line" fill="none" points="0,20 150,10 300,12"/>
+</svg>
+```
+
+* Small history (e.g. the last 14 days) without axes. The server scales the points to the viewBox 300 × 40 with y between 2 and 38, so the line is not clipped at the edge. The SVG stretches to the width of the tile.
+* `band` (target range, green), `grid` (thin line, e.g. start of a week) and `line` (history in the content color). Only the line is required.
+* No colors in the SVG, they come from `wwx.css`. The one exception is `fill="none"` on the line, so it is not filled black when the CSS is not loaded.
+
 ## 5. Technique
 
 * Variable with the presentation **web content**, the HTML starts with the script tag for `wwx.js` (with a version against the browser cache).

@@ -199,7 +199,26 @@
         <div class="wwx-note">No entries</div>
     </div>
 
-    <!-- 6. Classic table styles (WebFront compatible) -->
+    <!-- 6. Range bars and sparklines -->
+    <div class="demo-tile">
+        <h2>Ranges <small>wwx-label · wwx-range · wwx-spark</small></h2>
+        <div class="wwx-label"><span>Moisture <i>14 days</i></span><b>24 %</b></div>
+        <svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none">
+            <rect class="band" x="0" y="8.5" width="300" height="14"/>
+            <line class="grid" x1="64" y1="0" x2="64" y2="40"/><line class="grid" x1="214" y1="0" x2="214" y2="40"/>
+            <polyline class="line" fill="none" points="0,24 40,26 80,27 110,28 120,12 160,14 200,16 240,13 270,18 300,19"/>
+        </svg>
+        <div class="wwx-label"><span>Fertilizer <i>in range</i></span><b>725 µS/cm</b></div>
+        <div class="wwx-range" style="--wwx-range-from: 11.7%; --wwx-range-to: 66.7%; --wwx-range-value: 24.2%"></div>
+        <div class="wwx-label"><span>Fertilizer <i>warn</i></span><b>1 µS/cm</b></div>
+        <div class="wwx-range warn" style="--wwx-range-from: 11.7%; --wwx-range-to: 66.7%; --wwx-range-value: 0%"></div>
+        <div class="wwx-label"><span>Fertilizer <i>novalue</i></span><b>n/a</b></div>
+        <div class="wwx-range novalue" style="--wwx-range-from: 11.7%; --wwx-range-to: 66.7%"></div>
+        <div class="wwx-label"><span>Without a target range</span><b>40 %</b></div>
+        <div class="wwx-range" style="--wwx-range-value: 40%"></div>
+    </div>
+
+    <!-- 7. Classic table styles (WebFront compatible) -->
     <div class="demo-tile">
         <h2>Table styles <small>table.wwx + thead color</small></h2>
         <table class="wwx wwx-tc2 wwx-tr3">
