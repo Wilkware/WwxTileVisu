@@ -177,10 +177,10 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 ### 4.14 Label line – `wwx-label`
 
 ```html
-<div class="wwx-label"><span>Soil moisture <i>14 days</i></span><b>24 %</b></div>
+<div class="wwx-label"><span>Soil moisture <i>14 days</i></span><b>24<small> %</small></b></div>
 ```
 
-* Caption on the left (small, dimmed, upper case), value on the right in `<b>`. An addition such as the period goes in `<i>`.
+* Caption on the left (small, dimmed, upper case) like `wwx-kpi-label`, value on the right in `<b>` like the value of a `wwx-kpi` card, the unit in `<small>`. An addition such as the period goes in `<i>`.
 * Meant as the heading of a `wwx-range` or `wwx-spark`, but fits above any block with a value.
 
 ### 4.15 Range bar – `wwx-range`

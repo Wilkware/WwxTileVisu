@@ -178,10 +178,10 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 ### 4.14 Beschriftungszeile – `wwx-label`
 
 ```html
-<div class="wwx-label"><span>Bodenfeuchte <i>14 Tage</i></span><b>24 %</b></div>
+<div class="wwx-label"><span>Bodenfeuchte <i>14 Tage</i></span><b>24<small> %</small></b></div>
 ```
 
-* Beschriftung links (klein, gedimmt, Großbuchstaben), Wert rechts in `<b>`. Ein Zusatz wie der Zeitraum steht in `<i>`.
+* Beschriftung links (klein, gedimmt, Großbuchstaben) wie `wwx-kpi-label`, Wert rechts in `<b>` wie der Wert einer `wwx-kpi`-Karte, die Einheit in `<small>`. Ein Zusatz wie der Zeitraum steht in `<i>`.
 * Gedacht als Kopf über `wwx-range` oder `wwx-spark`, passt aber über jeden Block mit einem Wert.
 
 ### 4.15 Balken mit Sollbereich – `wwx-range`

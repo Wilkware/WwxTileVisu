@@ -64,7 +64,7 @@ Bausteine ab v1.7:
   Später geladene Zeilen: danach `wwxFilter('schluessel')` aufrufen; jedes Filtern löst das Ereignis `wwx-filter` aus.
 * `wwx-kpi`: Raster aus kleinen Kennzahl-Karten – Beschriftung `wwx-kpi-label` (Linien-Symbol 24×24 in Akzentfarbe + Text), Wert `<b>` (mit `<small>` für Einheit/Gesamt und Badges), Unterzeile `<i>`.
   Mindestbreite je Karte über `style="--wwx-kpi-min: 100px"` (Standard 120 px).
-* `wwx-label`: Zeile mit Beschriftung links (gedimmt, Zusatz in `<i>`) und Wert `<b>` rechts, z. B. über einem Balken oder einer Kurve.
+* `wwx-label`: Zeile mit Beschriftung links (gedimmt, Zusatz in `<i>`) und Wert `<b>` rechts (Einheit in `<small>` wie bei `wwx-kpi`), z. B. über einem Balken oder einer Kurve.
 * `wwx-range`: Balken mit Marke für den aktuellen Wert und optionalem Sollbereich (grün), Lage in Prozent über `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
   `warn` färbt die Marke gelb (Wert außerhalb des Sollbereichs), `novalue` blendet sie aus. Werte außerhalb der Skala bleiben am Rand.
 * `wwx-spark`: kleine Verlaufskurve als SVG (`viewBox="0 0 300 40"`, y zwischen 2 und 38), mit `band` (Sollbereich), `grid` (Rasterlinie) und `line` (Verlauf); die Farben kommen aus `wwx.css`.

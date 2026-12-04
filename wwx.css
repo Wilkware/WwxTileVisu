@@ -830,8 +830,8 @@ table.wwx.tiles {
 
 /**
  * Label line: caption on the left, value on the right, e.g. above a range bar or a sparkline;
- * caption and value look like wwx-kpi-label and the value of a wwx-kpi card
- * <div class="wwx-label"><span>Moisture <i>14 days</i></span><b>66 %</b></div>
+ * caption and value look like wwx-kpi-label and the value of a wwx-kpi card, the unit in <small> like there
+ * <div class="wwx-label"><span>Moisture <i>14 days</i></span><b>66<small> %</small></b></div>
  */
 .wwx-label {
     display: flex;
@@ -855,7 +855,6 @@ table.wwx.tiles {
     margin: 0;
     font-size: inherit;
     font-style: normal;
-    text-transform: none;
 }
 
 .wwx-label b {
@@ -865,6 +864,13 @@ table.wwx.tiles {
     text-transform: none;
     white-space: nowrap;
     color: var(--content-color);
+}
+
+.wwx-label b small {
+    margin-left: 0;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgb(from var(--content-color) r g b / 55%);
 }
 
 /**
