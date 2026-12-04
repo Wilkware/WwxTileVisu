@@ -78,6 +78,11 @@ Components since v1.8:
 * `wwx-spark`: small history curve as SVG (`viewBox="0 0 300 40"`, y between 2 and 38) with `band` (target range), `grid` (grid line) and `line` (history in the content color); with `accent` history and range in the accent color like the charts of the visu.
   Own colors per element: `--wwx-spark-line`, `--wwx-spark-band`, e.g. `style="--wwx-spark-line: var(--accent-color)"`.
 
+Components since v1.9:
+
+* `wwx-timeline`: timeline with periods per row (bars `<i>` with `--wwx-timeline-from`, `--wwx-timeline-to`, optional `--wwx-timeline-size`), grid `--wwx-timeline-grid`, axis `wwx-timeline-axis` (`--wwx-timeline-at`), legend `wwx-timeline-key`.
+  Palette colors and `accent` on a bar, `now` hatched (still running), hint via `data-tip` + `tabindex="0"`. In tables `th.wwx-timeline-col` (60 % of the width).
+
 General:
 
 * Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>`.

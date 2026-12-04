@@ -78,6 +78,11 @@ Bausteine ab v1.8:
 * `wwx-spark`: kleine Verlaufskurve als SVG (`viewBox="0 0 300 40"`, y zwischen 2 und 38), mit `band` (Sollbereich), `grid` (Rasterlinie) und `line` (Verlauf in Schriftfarbe); mit `accent` Verlauf und Bereich in Akzentfarbe wie die Diagramme der Visu.
   Eigene Farben je Element: `--wwx-spark-line`, `--wwx-spark-band`, z. B. `style="--wwx-spark-line: var(--accent-color)"`.
 
+Bausteine ab v1.9:
+
+* `wwx-timeline`: Zeitachse mit Zeiträumen je Zeile (Balken `<i>` mit `--wwx-timeline-from`, `--wwx-timeline-to`, optional `--wwx-timeline-size`), Raster `--wwx-timeline-grid`, Achse `wwx-timeline-axis` (`--wwx-timeline-at`), Legende `wwx-timeline-key`.
+  Palettenfarben und `accent` am Balken, `now` schraffiert (läuft noch), Hinweis über `data-tip` + `tabindex="0"`. In Tabellen `th.wwx-timeline-col` (60 % der Breite).
+
 Allgemein:
 
 * Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>`.

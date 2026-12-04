@@ -231,6 +231,60 @@
         </svg>
     </div>
 
+    <!-- 6b. Timeline -->
+    <div class="demo-tile">
+        <h2>Timeline <small>wwx-timeline</small></h2>
+        <table class="wwx tiles">
+            <thead><tr><th>Device</th>
+                <th class="wwx-timeline-col"><div class="wwx-timeline-axis"><span style="--wwx-timeline-at: 0%">2018</span><span style="--wwx-timeline-at: 37.5%">2021</span><span style="--wwx-timeline-at: 75%">2024</span></div></th>
+                <th class="fit wwx-num">Current</th></tr></thead>
+            <tbody>
+                <tr><td>Thermostat<span class="wwx-sub">Bath</span></td>
+                    <td><div class="wwx-timeline" style="--wwx-timeline-grid: 37.5%">
+                        <i class="green" style="--wwx-timeline-from: 5%; --wwx-timeline-to: 25%; --wwx-timeline-size: 40%" tabindex="0" data-tip="2018-05 to 2019-08: 480 days"></i>
+                        <i class="green" style="--wwx-timeline-from: 25%; --wwx-timeline-to: 45%; --wwx-timeline-size: 38%" tabindex="0" data-tip="2019-08 to 2021-08: 584 days"></i>
+                        <i class="orange" style="--wwx-timeline-from: 45%; --wwx-timeline-to: 48%; --wwx-timeline-size: 10%" tabindex="0" data-tip="2021-08 to 2021-11: 88 days"></i>
+                        <i class="green" style="--wwx-timeline-from: 48%; --wwx-timeline-to: 75%; --wwx-timeline-size: 55%" tabindex="0" data-tip="2021-11 to 2024-01: 790 days"></i>
+                        <i class="gray now" style="--wwx-timeline-from: 75%; --wwx-timeline-to: 100%; --wwx-timeline-size: 45%" tabindex="0" data-tip="since 2024-01: 700 days"></i>
+                    </div></td>
+                    <td class="wwx-num"><b>700 d</b><span class="wwx-sub">Ø 485 · 5×</span></td></tr>
+                <tr><td>Door contact<span class="wwx-sub">Hall</span></td>
+                    <td><div class="wwx-timeline" style="--wwx-timeline-grid: 37.5%">
+                        <i class="green" style="--wwx-timeline-from: 20%; --wwx-timeline-to: 70%; --wwx-timeline-size: 100%" tabindex="0" data-tip="2019-06 to 2023-07: 1,500 days"></i>
+                        <i class="gray now" style="--wwx-timeline-from: 70%; --wwx-timeline-to: 100%; --wwx-timeline-size: 60%" tabindex="0" data-tip="since 2023-07: 880 days"></i>
+                    </div></td>
+                    <td class="wwx-num"><b>880 d</b><span class="wwx-sub">Ø 1,500 · 2×</span></td></tr>
+            </tbody>
+        </table>
+        <table class="wwx tiles">
+            <thead><tr><th>Activity</th>
+                <th class="wwx-timeline-col"><div class="wwx-timeline-axis"><span style="--wwx-timeline-at: 0%">00:00</span><span style="--wwx-timeline-at: 50%">12:00</span></div></th>
+                <th class="fit wwx-num">On</th></tr></thead>
+            <tbody>
+                <tr><td>Heat pump<span class="wwx-sub">last on 14:05</span></td>
+                    <td><div class="wwx-timeline" style="--wwx-timeline-grid: 25%">
+                        <i style="--wwx-timeline-from: 0%; --wwx-timeline-to: 20%" tabindex="0" data-tip="yesterday 22:10 to 04:48: 6:38 h"></i>
+                        <i style="--wwx-timeline-from: 26%; --wwx-timeline-to: 52%" tabindex="0" data-tip="06:14 to 12:29: 6:15 h"></i>
+                        <i class="now" style="--wwx-timeline-from: 58.7%; --wwx-timeline-to: 90%" tabindex="0" data-tip="since 14:05: 7:31 h"></i>
+                    </div></td>
+                    <td class="wwx-num"><b>19:12 h</b><span class="wwx-sub">3×</span></td></tr>
+                <tr><td>Hot water<span class="wwx-sub">last on 13:00</span></td>
+                    <td><div class="wwx-timeline" style="--wwx-timeline-grid: 25%">
+                        <i style="--wwx-timeline-from: 54.2%; --wwx-timeline-to: 57.9%" tabindex="0" data-tip="13:00 to 13:54: 54 min"></i>
+                    </div></td>
+                    <td class="wwx-num"><b>54 min</b><span class="wwx-sub">1×</span></td></tr>
+                <tr><td>Front door<span class="wwx-sub">last on 17:21</span></td>
+                    <td><div class="wwx-timeline" style="--wwx-timeline-grid: 25%">
+                        <i style="--wwx-timeline-from: 31.3%; --wwx-timeline-to: 31.4%" tabindex="0" data-tip="07:31 to 07:32: 40 s"></i>
+                        <i style="--wwx-timeline-from: 49.9%; --wwx-timeline-to: 50%" tabindex="0" data-tip="11:58 to 11:59: 25 s"></i>
+                        <i style="--wwx-timeline-from: 72.3%; --wwx-timeline-to: 72.4%" tabindex="0" data-tip="17:21 to 17:22: 30 s"></i>
+                    </div></td>
+                    <td class="wwx-num"><b>1 min</b><span class="wwx-sub">3×</span></td></tr>
+            </tbody>
+        </table>
+        <div class="wwx-sub"><span class="wwx-timeline-key green">Run time</span> <span class="wwx-timeline-key orange">clearly shorter than Ø</span> <span class="wwx-timeline-key gray now">current battery</span> · <span class="wwx-timeline-key now">running</span></div>
+    </div>
+
     <!-- 7. Classic table styles (WebFront compatible) -->
     <div class="demo-tile">
         <h2>Table styles <small>table.wwx + thead color</small></h2>
