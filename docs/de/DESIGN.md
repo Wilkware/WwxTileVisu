@@ -213,6 +213,29 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * `accent` am SVG: Verlauf und Bereich in Akzentfarbe, wie die Diagramme der Visu. Einzeln über `--wwx-spark-line` und `--wwx-spark-band`, z. B. nur die Linie: `style="--wwx-spark-line: var(--accent-color)"`.
 * Keine Farben im SVG, die kommen aus `wwx.css`. Einzige Ausnahme ist `fill="none"` an der Linie, damit sie ohne geladenes CSS nicht schwarz gefüllt wird.
 
+### 4.17 Zeitachse – `wwx-timeline`
+```html
+<table class="wwx tiles">
+  <thead><tr><th>Gerät</th>
+    <th class="wwx-timeline-col"><div class="wwx-timeline-axis"><span style="--wwx-timeline-at: 0%">2018</span><span style="--wwx-timeline-at: 37.5%">2021</span><span style="--wwx-timeline-at: 75%">2024</span></div></th>
+    <th class="fit wwx-num">Aktuell</th></tr></thead>
+  <tbody><tr><td>Thermostat<span class="wwx-sub">Bad</span></td>
+    <td><div class="wwx-timeline" style="--wwx-timeline-grid: 37.5%">
+      <i class="green" style="--wwx-timeline-from: 30%; --wwx-timeline-to: 62%; --wwx-timeline-size: 80%" tabindex="0" data-tip="20.05.2020 bis 15.07.2022: 786 Tage"></i>
+      <i class="gray now" style="--wwx-timeline-from: 62%; --wwx-timeline-to: 100%; --wwx-timeline-size: 70%" tabindex="0" data-tip="seit 15.07.2022: 1.235 Tage"></i>
+    </div></td>
+    <td class="wwx-num"><b>1.235 T.</b></td></tr></tbody>
+</table>
+```
+
+* Zeiträume auf einer gemeinsamen Achse, je Zeile eine Spur: z. B. die Batterien eines Geräts über Jahre oder die Laufzeiten einer Wärmepumpe über einen Tag. Die Lage rechnet der Server in Prozent der Achse um, immer mit `%`: Balken `--wwx-timeline-from` und `--wwx-timeline-to`, Beschriftungen `--wwx-timeline-at`.
+* Raster: `--wwx-timeline-grid` ist der Abstand der senkrechten Linien, die Achse beginnt auf einer Linie. Raster und Beschriftung sind unabhängig. In schmalen Kacheln ist die Spur nur rund 80 px breit, dort höchstens drei kurze Marken setzen (z. B. Raster alle 6 Stunden, Uhrzeiten alle 12).
+* Balken in gedimmter Schriftfarbe. Eine Palettenfarbe nur für einen Zustand oder eine Bedeutung (z. B. grün normal, orange deutlich kürzer als üblich), `accent` wie bei `wwx-spark`, eigene Farbe über `--wwx-timeline-color`. `now`: der Zeitraum läuft noch (schraffiert).
+* Höhe optional über `--wwx-timeline-size` (z. B. nach Laufzeit), sonst volle Höhe. Jeder Balken ist mindestens 3 px hoch und breit, auch sehr kurze Ereignisse bleiben sichtbar.
+* Hinweis: `data-tip` mit `tabindex="0"` zeigt den Text beim Überfahren und beim Antippen, ohne JavaScript. Er wandert mit der Lage des Balkens, damit er in der Kachel bleibt.
+* In einer Tabelle gehört `th.wwx-timeline-col` an die Spalte der Zeitachse: Sie bekommt 60 % der Breite, sonst nehmen lange Namen den Platz.
+* Legende: `<span class="wwx-timeline-key green">Laufzeit</span>`, auch mit `now`, z. B. in der Fußzeile.
+
 ## 5. Technik
 
 * Variable mit Darstellung **Webinhalt**, das HTML beginnt mit dem Skript-Tag für `wwx.js` (mit Versionsangabe gegen den Browser-Cache).

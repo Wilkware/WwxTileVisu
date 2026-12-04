@@ -212,6 +212,29 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * `accent` on the SVG: history and range in the accent color, like the charts of the visu. Individually via `--wwx-spark-line` and `--wwx-spark-band`, e.g. only the line: `style="--wwx-spark-line: var(--accent-color)"`.
 * No colors in the SVG, they come from `wwx.css`. The one exception is `fill="none"` on the line, so it is not filled black when the CSS is not loaded.
 
+### 4.17 Timeline – `wwx-timeline`
+```html
+<table class="wwx tiles">
+  <thead><tr><th>Device</th>
+    <th class="wwx-timeline-col"><div class="wwx-timeline-axis"><span style="--wwx-timeline-at: 0%">2018</span><span style="--wwx-timeline-at: 37.5%">2021</span><span style="--wwx-timeline-at: 75%">2024</span></div></th>
+    <th class="fit wwx-num">Current</th></tr></thead>
+  <tbody><tr><td>Thermostat<span class="wwx-sub">Bath</span></td>
+    <td><div class="wwx-timeline" style="--wwx-timeline-grid: 37.5%">
+      <i class="green" style="--wwx-timeline-from: 30%; --wwx-timeline-to: 62%; --wwx-timeline-size: 80%" tabindex="0" data-tip="2020-05-20 to 2022-07-15: 786 days"></i>
+      <i class="gray now" style="--wwx-timeline-from: 62%; --wwx-timeline-to: 100%; --wwx-timeline-size: 70%" tabindex="0" data-tip="since 2022-07-15: 1,235 days"></i>
+    </div></td>
+    <td class="wwx-num"><b>1,235 d</b></td></tr></tbody>
+</table>
+```
+
+* Periods on a shared axis, one track per row: e.g. the batteries of a device over years or the run times of a heat pump over a day. The server converts the position to percent of the axis, always with `%`: bars `--wwx-timeline-from` and `--wwx-timeline-to`, captions `--wwx-timeline-at`.
+* Grid: `--wwx-timeline-grid` is the distance of the vertical lines, the axis starts on a line. Grid and captions are independent. In narrow tiles the track is only about 80 px wide, use at most three short captions there (e.g. grid every 6 hours, times every 12).
+* Bars in the dimmed content color. A palette color only for a state or meaning (e.g. green normal, orange clearly shorter than usual), `accent` as in `wwx-spark`, own color via `--wwx-timeline-color`. `now`: the period is still running (hatched).
+* Height optional via `--wwx-timeline-size` (e.g. by run time), otherwise full height. Every bar is at least 3 px high and wide, so very short events stay visible.
+* Hint: `data-tip` with `tabindex="0"` shows the text on hover and on tap, without JavaScript. It moves with the position of the bar so it stays inside the tile.
+* In a table, put `th.wwx-timeline-col` on the column of the timeline: it gets 60 % of the width, otherwise long names take the space.
+* Legend: `<span class="wwx-timeline-key green">Run time</span>`, also with `now`, e.g. in the footer.
+
 ## 5. Technique
 
 * Variable with the presentation **web content**, the HTML starts with the script tag for `wwx.js` (with a version against the browser cache).

@@ -984,6 +984,117 @@ table.wwx.tiles {
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
 }
+/**
+ * Timeline: periods on a shared time axis, one track per row
+ * (e.g. battery history over years, run times of a heat pump over a day)
+ * Axis, e.g. in the table head:
+ * <div class="wwx-timeline-axis"><span style="--wwx-timeline-at: 0%">2014</span><span style="--wwx-timeline-at: 16.7%">2016</span></div>
+ * Track:
+ * <div class="wwx-timeline" style="--wwx-timeline-grid: 16.7%">
+ *   <i class="green" style="--wwx-timeline-from: 10%; --wwx-timeline-to: 30%; --wwx-timeline-size: 60%" tabindex="0" data-tip="..."></i>
+ *   <i class="gray now" style="--wwx-timeline-from: 30%; --wwx-timeline-to: 100%"></i>
+ * </div>
+ * Legend: <span class="wwx-timeline-key green">Run time</span>
+ * In a table: <th class="wwx-timeline-col"> on the column of axis and tracks (60 % of the width).
+ * Positions in percent of the axis, written with a dot and '%'; the server computes them, the axis starts at a grid line.
+ * --wwx-timeline-grid: distance of the vertical grid lines (optional), --wwx-timeline-size: bar height (optional, default full).
+ * Bar color in the content color, palette classes for a state or meaning, accent like wwx-spark, own color via --wwx-timeline-color.
+ * now = ongoing period (hatched). data-tip shows a hint on hover, with tabindex="0" also on tap (no JavaScript).
+ */
+.wwx-timeline {
+    position: relative;
+    height: 28px;
+    min-width: 80px;
+    background-image: repeating-linear-gradient(to right, rgb(from var(--content-color) r g b / 12%) 0 1px, transparent 1px var(--wwx-timeline-grid, 100%));
+}
+
+.wwx-timeline > i {
+    position: absolute;
+    bottom: 0;
+    left: clamp(0%, var(--wwx-timeline-from, 0%), 100%);
+    right: clamp(0%, calc(100% - var(--wwx-timeline-to, 100%)), 100%);
+    box-sizing: border-box;
+    min-width: 3px;
+    height: clamp(3px, var(--wwx-timeline-size, 100%), 100%);
+    padding-left: 1px;
+    border-radius: 2px;
+    background-clip: content-box;
+    background-color: var(--wwx-timeline-color, rgb(from var(--content-color) r g b / 55%));
+    font-style: normal;
+}
+
+.wwx-timeline > i.now,
+.wwx-timeline-key.now::before {
+    background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(from var(--card-color) r g b / 45%) 3px 5px);
+}
+
+.wwx-timeline > i.accent, .wwx-timeline-key.accent { --wwx-timeline-color: var(--accent-color); }
+.wwx-timeline > i.green, .wwx-timeline-key.green { --wwx-timeline-color: var(--wwx-green); }
+.wwx-timeline > i.blue, .wwx-timeline-key.blue { --wwx-timeline-color: var(--wwx-blue); }
+.wwx-timeline > i.yellow, .wwx-timeline-key.yellow { --wwx-timeline-color: var(--wwx-yellow); }
+.wwx-timeline > i.orange, .wwx-timeline-key.orange { --wwx-timeline-color: var(--wwx-orange); }
+.wwx-timeline > i.red, .wwx-timeline-key.red { --wwx-timeline-color: var(--wwx-red); }
+.wwx-timeline > i.violet, .wwx-timeline-key.violet { --wwx-timeline-color: var(--wwx-violet); }
+.wwx-timeline > i.gray, .wwx-timeline-key.gray { --wwx-timeline-color: var(--wwx-gray); }
+
+.wwx-timeline > i[data-tip] {
+    outline: none;
+}
+
+.wwx-timeline > i[data-tip]:is(:hover, :focus) {
+    z-index: 3;
+    filter: brightness(1.2);
+}
+
+.wwx-timeline > i[data-tip]:is(:hover, :focus)::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 0;
+    z-index: 2;
+    /* moves with the position of the bar: left-aligned at the start of the axis, right-aligned at its end */
+    transform: translateX(calc(-1 * clamp(0%, var(--wwx-timeline-from, 0%), 100%)));
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--card-color);
+    background-color: var(--content-color);
+    pointer-events: none;
+}
+
+.wwx-timeline-axis {
+    position: relative;
+    height: 1.4em;
+    min-width: 80px;
+}
+
+.wwx-timeline-axis > span {
+    position: absolute;
+    left: clamp(0%, var(--wwx-timeline-at, 0%), 100%);
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+/* table column of the timeline: asks for 60 % of the width, otherwise long captions take the free space */
+th.wwx-timeline-col {
+    width: 60%;
+}
+
+.wwx-timeline-key {
+    white-space: nowrap;
+}
+
+.wwx-timeline-key::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 2px;
+    background-color: var(--wwx-timeline-color, rgb(from var(--content-color) r g b / 55%));
+}
 
 /**
  * Hover (since v1.7), like the refresh button: every clickable control (wwx-btn, badges with
