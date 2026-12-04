@@ -33,7 +33,7 @@ Table styles (`<table class="wwx ...">`):
 * `tiles` (on `<table>`): rows as rounded tiles like the TileVisu, small dimmed header.
   Sorted column with `<th class="sel">` (arrow down) or `<th class="sel asc">` (arrow up), selected row with `<tr class="sel">`.
 * Column alignment: `wwx-tc1` … `wwx-tc10` (centered), `wwx-tr1` … `wwx-tr10` (right-aligned, digits of equal width); the short names `tc1` … / `tr1` … remain as aliases
-* Numbers per cell: `<td class="wwx-num">` – right-aligned, no wrapping, digits of equal width (`tabular-nums`) so they line up. Independent of the column number, also on `<th>`.
+* Numbers per cell (since v1.8): `<td class="wwx-num">` – right-aligned, no wrapping, digits of equal width (`tabular-nums`) so they line up. Independent of the column number, also on `<th>`.
 * Column width: `<th class="fit">` makes a column as narrow as its content (fixed width for badges, times etc.)
 
 Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red highlight), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer),

@@ -233,7 +233,7 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * Height optional via `--wwx-timeline-size` (e.g. by run time), otherwise full height. Every bar is at least 3 px high and wide, so very short events stay visible.
 * Hint: `data-tip` with `tabindex="0"` shows the text on hover and on tap, without JavaScript. It moves with the position of the bar so it stays inside the tile.
 * In a table, put `th.wwx-timeline-col` on the column of the timeline: it gets 60 % of the width, otherwise long names take the space.
-* Legend: `<span class="wwx-timeline-key green">Run time</span>`, also with `now`, e.g. in the footer.
+* Legend: `<span class="wwx-timeline-key green">Run time</span>`, e.g. in the footer. Explain color and hatching separately: one entry per color without `now`, plus once `<span class="wwx-timeline-key now">still running</span>`.
 
 ## 5. Technique
 

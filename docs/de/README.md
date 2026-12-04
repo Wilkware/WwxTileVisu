@@ -33,7 +33,7 @@ Tabellenstile (`<table class="wwx ...">`):
 * `tiles` (an `<table>`): Zeilen als abgerundete Kacheln wie in der Kachel-Visu, kleiner gedimmter Kopf.
   Sortierte Spalte mit `<th class="sel">` (Pfeil ab) bzw. `<th class="sel asc">` (Pfeil auf), markierte Zeile mit `<tr class="sel">`.
 * Ausrichtung je Spalte: `wwx-tc1` … `wwx-tc10` (zentriert), `wwx-tr1` … `wwx-tr10` (rechtsbündig, Ziffern gleich breit); die kurzen Namen `tc1` … / `tr1` … bleiben als Alias erhalten
-* Zahlen je Zelle: `<td class="wwx-num">` – rechtsbündig, ohne Umbruch, Ziffern gleich breit (`tabular-nums`), sodass sie untereinander stehen. Unabhängig von der Spaltennummer, auch an `<th>`.
+* Zahlen je Zelle (ab v1.8): `<td class="wwx-num">` – rechtsbündig, ohne Umbruch, Ziffern gleich breit (`tabular-nums`), sodass sie untereinander stehen. Unabhängig von der Spaltennummer, auch an `<th>`.
 * Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
 
 Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile),

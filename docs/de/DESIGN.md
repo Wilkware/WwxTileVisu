@@ -234,7 +234,7 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * Höhe optional über `--wwx-timeline-size` (z. B. nach Laufzeit), sonst volle Höhe. Jeder Balken ist mindestens 3 px hoch und breit, auch sehr kurze Ereignisse bleiben sichtbar.
 * Hinweis: `data-tip` mit `tabindex="0"` zeigt den Text beim Überfahren und beim Antippen, ohne JavaScript. Er wandert mit der Lage des Balkens, damit er in der Kachel bleibt.
 * In einer Tabelle gehört `th.wwx-timeline-col` an die Spalte der Zeitachse: Sie bekommt 60 % der Breite, sonst nehmen lange Namen den Platz.
-* Legende: `<span class="wwx-timeline-key green">Laufzeit</span>`, auch mit `now`, z. B. in der Fußzeile.
+* Legende: `<span class="wwx-timeline-key green">Laufzeit</span>`, z. B. in der Fußzeile. Farbe und Schraffur getrennt erklären: ein Eintrag je Farbe ohne `now`, dazu einmal `<span class="wwx-timeline-key now">läuft noch</span>`.
 
 ## 5. Technik
 

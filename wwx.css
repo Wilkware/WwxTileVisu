@@ -985,7 +985,7 @@ table.wwx.tiles {
     vector-effect: non-scaling-stroke;
 }
 /**
- * Timeline: periods on a shared time axis, one track per row
+ * Timeline (since v1.9): periods on a shared time axis, one track per row
  * (e.g. battery history over years, run times of a heat pump over a day)
  * Axis, e.g. in the table head:
  * <div class="wwx-timeline-axis"><span style="--wwx-timeline-at: 0%">2014</span><span style="--wwx-timeline-at: 16.7%">2016</span></div>
@@ -1028,14 +1028,45 @@ table.wwx.tiles {
     background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(from var(--card-color) r g b / 45%) 3px 5px);
 }
 
-.wwx-timeline > i.accent, .wwx-timeline-key.accent { --wwx-timeline-color: var(--accent-color); }
-.wwx-timeline > i.green, .wwx-timeline-key.green { --wwx-timeline-color: var(--wwx-green); }
-.wwx-timeline > i.blue, .wwx-timeline-key.blue { --wwx-timeline-color: var(--wwx-blue); }
-.wwx-timeline > i.yellow, .wwx-timeline-key.yellow { --wwx-timeline-color: var(--wwx-yellow); }
-.wwx-timeline > i.orange, .wwx-timeline-key.orange { --wwx-timeline-color: var(--wwx-orange); }
-.wwx-timeline > i.red, .wwx-timeline-key.red { --wwx-timeline-color: var(--wwx-red); }
-.wwx-timeline > i.violet, .wwx-timeline-key.violet { --wwx-timeline-color: var(--wwx-violet); }
-.wwx-timeline > i.gray, .wwx-timeline-key.gray { --wwx-timeline-color: var(--wwx-gray); }
+.wwx-timeline > i.accent,
+.wwx-timeline-key.accent {
+    --wwx-timeline-color: var(--accent-color);
+}
+
+.wwx-timeline > i.green,
+.wwx-timeline-key.green {
+    --wwx-timeline-color: var(--wwx-green);
+}
+
+.wwx-timeline > i.blue,
+.wwx-timeline-key.blue {
+    --wwx-timeline-color: var(--wwx-blue);
+}
+
+.wwx-timeline > i.yellow,
+.wwx-timeline-key.yellow {
+    --wwx-timeline-color: var(--wwx-yellow);
+}
+
+.wwx-timeline > i.orange,
+.wwx-timeline-key.orange {
+    --wwx-timeline-color: var(--wwx-orange);
+}
+
+.wwx-timeline > i.red,
+.wwx-timeline-key.red {
+    --wwx-timeline-color: var(--wwx-red);
+}
+
+.wwx-timeline > i.violet,
+.wwx-timeline-key.violet {
+    --wwx-timeline-color: var(--wwx-violet);
+}
+
+.wwx-timeline > i.gray,
+.wwx-timeline-key.gray {
+    --wwx-timeline-color: var(--wwx-gray);
+}
 
 .wwx-timeline > i[data-tip] {
     outline: none;
@@ -1043,7 +1074,8 @@ table.wwx.tiles {
 
 .wwx-timeline > i[data-tip]:is(:hover, :focus) {
     z-index: 3;
-    filter: brightness(1.2);
+    outline: 1px solid var(--content-color);
+    outline-offset: 1px;
 }
 
 .wwx-timeline > i[data-tip]:is(:hover, :focus)::after {
