@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./tile/wwx.js?v=1.7.20261202"></script>' . $html; -->
-<script src="../wwx.js?v=1.7.20261202"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.8.20261203"></script>' . $html; -->
+<script src="../wwx.js?v=1.8.20261203"></script>
 <style>
     /* Demo only: the tile visualization provides these theme variables itself */
     :root {
@@ -208,6 +208,20 @@
                 <tr><td>Living room</td><td><span class="wwx-badge green small">on</span></td><td>21.5 °C</td></tr>
                 <tr><td>Kitchen</td><td><span class="wwx-badge gray small">off</span></td><td>19.0 °C</td></tr>
                 <tr><td>Bath</td><td><span class="wwx-badge green small">on</span></td><td class="wwx-alert">24.5 °C</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 7. Number cells -->
+    <div class="demo-tile">
+        <h2>Number cells <small>td.wwx-num</small></h2>
+        <table class="wwx tiles">
+            <thead><tr><th>Meter</th><th class="wwx-num">Today</th><th class="wwx-num">Month</th></tr></thead>
+            <tbody>
+                <tr><td>Heat pump</td><td class="wwx-num">11.4 kWh</td><td class="wwx-num">318.7 kWh</td></tr>
+                <tr><td>Household</td><td class="wwx-num">7.9 kWh</td><td class="wwx-num">1,204.0 kWh</td></tr>
+                <tr><td>Wallbox</td><td class="wwx-num">0.0 kWh</td><td class="wwx-num">96.3 kWh</td></tr>
+                <tr><td>PV yield</td><td class="wwx-num">18.1 kWh</td><td class="wwx-num">411.8 kWh</td></tr>
             </tbody>
         </table>
     </div>

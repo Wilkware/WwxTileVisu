@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.7.20261202-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.8.20261203-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -32,7 +32,8 @@ Table styles (`<table class="wwx ...">`):
 * Header: `olive`, `blue`, `orange`, `light`, `dark`, `theme`, `lines` (on `<thead>`)
 * `tiles` (on `<table>`): rows as rounded tiles like the TileVisu, small dimmed header.
   Sorted column with `<th class="sel">` (arrow down) or `<th class="sel asc">` (arrow up), selected row with `<tr class="sel">`.
-* Column alignment: `wwx-tc1` … `wwx-tc10` (centered), `wwx-tr1` … `wwx-tr10` (right-aligned); the short names `tc1` … / `tr1` … remain as aliases
+* Column alignment: `wwx-tc1` … `wwx-tc10` (centered), `wwx-tr1` … `wwx-tr10` (right-aligned, digits of equal width); the short names `tc1` … / `tr1` … remain as aliases
+* Numbers per cell: `<td class="wwx-num">` – right-aligned, no wrapping, digits of equal width (`tabular-nums`) so they line up. Independent of the column number, also on `<th>`.
 * Column width: `<th class="fit">` makes a column as narrow as its content (fixed width for badges, times etc.)
 
 Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red highlight), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer),
@@ -92,16 +93,25 @@ General:
 ### 3. Installation
 
 1. Check out the repository `https://github.com/Wilkware/WwxTileVisu`.
-2. Copy the files `wwx.css` and `wwx.js` into the Symcon tile directory (`/usr/share/symcon/tile/`). Both files must be in the same folder, `wwx.js` loads the stylesheet from there.
+2. Copy the files `wwx.css` and `wwx.js` into the Symcon `user` folder. It is served under `./user/` and survives Symcon updates.
+    Both files must be in the same folder, `wwx.js` loads the stylesheet from there.
+
+    | System | Folder |
+    | ------ | ------ |
+    | Linux, Raspberry Pi, SymBox | `/var/lib/symcon/user/` |
+    | Windows | `C:\ProgramData\Symcon\user\` |
+
+    The Symcon folder itself can be queried with `IPS_GetKernelDir()`, `user` is located directly below it.
 3. Insert the following line before your existing HTML code ...  
-    `<script type="application/javascript" src="./tile/wwx.js"></script>`  
+    `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./tile/wwx.js?v=1.7.20261202"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.8.20261203"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
-> The directory `/usr/share/symcon/` belongs to the Symcon installation. After a Symcon update, check whether the files are still present.
+> Previously the tile directory `/usr/share/symcon/tile/` (call `./tile/wwx.js`) was recommended. This still works, but it belongs to the Symcon installation
+> and may be lost on an update. When moving to `user`, adjust the path in the `<script>` tag.
 
 #### Set up the webhook
 
@@ -180,6 +190,12 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.8.20261203
+
+* _NEW_: Number cell `wwx-num` (right-aligned, no wrapping, digits of equal width), independent of the column number
+* _CHG_: Alignment `wwx-tr1…10` with digits of equal width (`tabular-nums`)
+* _CHG_: Installation in the `user` folder (survives updates), paths for Linux and Windows
 
 v1.7.20261202
 

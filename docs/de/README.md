@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.7.20261202-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.8.20261203-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -32,7 +32,8 @@ Tabellenstile (`<table class="wwx ...">`):
 * Kopf: `olive`, `blue`, `orange`, `light`, `dark`, `theme`, `lines` (an `<thead>`)
 * `tiles` (an `<table>`): Zeilen als abgerundete Kacheln wie in der Kachel-Visu, kleiner gedimmter Kopf.
   Sortierte Spalte mit `<th class="sel">` (Pfeil ab) bzw. `<th class="sel asc">` (Pfeil auf), markierte Zeile mit `<tr class="sel">`.
-* Ausrichtung je Spalte: `wwx-tc1` … `wwx-tc10` (zentriert), `wwx-tr1` … `wwx-tr10` (rechtsbündig); die kurzen Namen `tc1` … / `tr1` … bleiben als Alias erhalten
+* Ausrichtung je Spalte: `wwx-tc1` … `wwx-tc10` (zentriert), `wwx-tr1` … `wwx-tr10` (rechtsbündig, Ziffern gleich breit); die kurzen Namen `tc1` … / `tr1` … bleiben als Alias erhalten
+* Zahlen je Zelle: `<td class="wwx-num">` – rechtsbündig, ohne Umbruch, Ziffern gleich breit (`tabular-nums`), sodass sie untereinander stehen. Unabhängig von der Spaltennummer, auch an `<th>`.
 * Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
 
 Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile),
@@ -92,16 +93,25 @@ Allgemein:
 ### 3. Installation
 
 1. Repository `https://github.com/Wilkware/WwxTileVisu` auschecken.
-2. Dateien `wwx.css` und `wwx.js` in das Tile-Verzeichnis von Symcon legen (`/usr/share/symcon/tile/`). Beide Dateien müssen im selben Ordner liegen, `wwx.js` lädt das Stylesheet von dort.
+2. Dateien `wwx.css` und `wwx.js` in den Ordner `user` von Symcon legen. Er wird unter `./user/` ausgeliefert und übersteht Symcon-Updates.
+    Beide Dateien müssen im selben Ordner liegen, `wwx.js` lädt das Stylesheet von dort.
+
+    | System | Ordner |
+    | ------ | ------ |
+    | Linux, Raspberry Pi, SymBox | `/var/lib/symcon/user/` |
+    | Windows | `C:\ProgramData\Symcon\user\` |
+
+    Der Symcon-Ordner selbst lässt sich mit `IPS_GetKernelDir()` abfragen, `user` liegt direkt darunter.
 3. Folgende Zeile vor dem bestehenden HTML-Code einfügen ...  
-    `<script type="application/javascript" src="./tile/wwx.js"></script>`  
+    `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./tile/wwx.js?v=1.7.20261202"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.8.20261203"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
-> Das Verzeichnis `/usr/share/symcon/` gehört zur Symcon-Installation. Nach einem Symcon-Update sollte geprüft werden, ob die Dateien noch vorhanden sind.
+> Bisher wurde das Tile-Verzeichnis `/usr/share/symcon/tile/` (Aufruf `./tile/wwx.js`) empfohlen. Das funktioniert weiterhin, gehört aber zur Symcon-Installation
+> und kann bei einem Update verloren gehen. Beim Umzug nach `user` den Pfad im `<script>` anpassen.
 
 #### Webhook einrichten
 
@@ -180,6 +190,12 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.8.20261203
+
+* _NEW_: Zahlenzelle `wwx-num` (rechtsbündig, ohne Umbruch, Ziffern gleich breit), unabhängig von der Spaltennummer
+* _CHG_: Ausrichtung `wwx-tr1…10` mit gleich breiten Ziffern (`tabular-nums`)
+* _CHG_: Installation im Ordner `user` (übersteht Updates), Pfade für Linux und Windows
 
 v1.7.20261202
 

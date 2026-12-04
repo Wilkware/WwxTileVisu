@@ -182,6 +182,7 @@ table.wwx {
 .tr9  tr>:nth-child(9), .wwx-tr9 tr>:nth-child(9),
 .tr10 tr>:nth-child(10), .wwx-tr10 tr>:nth-child(10) {
     text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
 /*
@@ -273,6 +274,17 @@ table.wwx.tiles {
 }
 
 .wwx-nowrap {
+    white-space: nowrap;
+}
+
+/*
+ * Number cell (since v1.8): right-aligned, digits of equal width so they line up.
+ * Usage: <td class="wwx-num">1.234,5 kWh</td> (also on <th> or any element)
+ */
+.wwx-num,
+.wwx .wwx-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 

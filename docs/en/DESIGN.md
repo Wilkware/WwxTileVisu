@@ -129,6 +129,7 @@ Label, search field or choice group on the left, buttons on the right. Gap to th
 * `<table class="wwx tiles">` with `<thead>`: rows as tiles. Badge, time and number columns `th.fit`, cells without wrapping `wwx-nowrap`.
 * Sorted column `th.sel` (or `th.sel asc`), selected row `tr.sel`, past items `wwx-dim`.
 * Alignment on the table: `wwx-tc1…10` (centered), `wwx-tr1…10` (right).
+* Numbers on the cell: `wwx-num` (right, digits of equal width) – more robust than `wwx-trN`, as it does not depend on the column number.
 
 ### 4.10 Key figures – `wwx-kpi`
 

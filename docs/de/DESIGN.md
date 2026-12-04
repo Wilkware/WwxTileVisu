@@ -129,6 +129,7 @@ Links Beschriftung, Suchfeld oder Auswahlgruppe, rechts Knöpfe. Abstand zur Lis
 * `<table class="wwx tiles">` mit `<thead>`: Zeilen als Kacheln. Badge-, Zeit- und Zahlenspalten `th.fit`, Zellen ohne Umbruch `wwx-nowrap`.
 * Sortierte Spalte `th.sel` (bzw. `th.sel asc`), markierte Zeile `tr.sel`, Vergangenes `wwx-dim`.
 * Ausrichtung an der Tabelle: `wwx-tc1…10` (zentriert), `wwx-tr1…10` (rechts).
+* Zahlen an der Zelle: `wwx-num` (rechts, Ziffern gleich breit) – robuster als `wwx-trN`, weil unabhängig von der Spaltennummer.
 
 ### 4.10 Kennzahlen – `wwx-kpi`
 
