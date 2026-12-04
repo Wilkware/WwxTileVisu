@@ -216,6 +216,19 @@
         <div class="wwx-range novalue" style="--wwx-range-from: 11.7%; --wwx-range-to: 66.7%"></div>
         <div class="wwx-label"><span>Without a target range</span><b>40<small> %</small></b></div>
         <div class="wwx-range" style="--wwx-range-value: 40%"></div>
+        <div class="wwx-label"><span>Charging window <i>accent</i></span><b>01:00 – 06:00</b></div>
+        <div class="wwx-range accent" style="--wwx-range-from: 4.2%; --wwx-range-to: 25%; --wwx-range-value: 58.3%"></div>
+        <div class="wwx-label"><span>Outdoor <i>frost zone in red</i></span><b>4.0<small> °C</small></b></div>
+        <div class="wwx-range" style="--wwx-range-from: 0%; --wwx-range-to: 30%; --wwx-range-value: 35%; --wwx-range-band: rgb(from var(--wwx-red) r g b / 35%)"></div>
+        <div class="wwx-label"><span>Temperature <i>accent</i></span><b>21.5<small> °C</small></b></div>
+        <svg class="wwx-spark accent" viewBox="0 0 300 40" preserveAspectRatio="none">
+            <rect class="band" x="0" y="12" width="300" height="12"/>
+            <polyline class="line" fill="none" points="0,30 50,26 100,18 150,14 200,16 250,22 300,20"/>
+        </svg>
+        <div class="wwx-label"><span>Humidity <i>accent line only</i></span><b>48<small> %</small></b></div>
+        <svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none" style="--wwx-spark-line: var(--accent-color)">
+            <polyline class="line" fill="none" points="0,20 60,22 120,26 180,24 240,16 300,18"/>
+        </svg>
     </div>
 
     <!-- 7. Classic table styles (WebFront compatible) -->
@@ -231,7 +244,7 @@
         </table>
     </div>
 
-    <!-- 7. Number cells -->
+    <!-- 8. Number cells -->
     <div class="demo-tile">
         <h2>Number cells <small>td.wwx-num</small></h2>
         <table class="wwx tiles">

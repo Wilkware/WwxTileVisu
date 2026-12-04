@@ -193,6 +193,8 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 
 * Für einen Messwert mit Sollbereich (Bodenfeuchte, Dünger, Luftfeuchte, Ladestand). Wert und Grenzen rechnet der Server in Prozent seiner Skala um, immer mit `%`.
 * Der Sollbereich ist ein Zustand und deshalb grün (`--wwx-green`), die Marke hat die Schriftfarbe. `warn`: Wert außerhalb des Sollbereichs, Marke gelb. Werte außerhalb der Skala bleiben am Rand stehen.
+* `accent`: Bereich in Akzentfarbe, wenn er keinen OK-Zustand zeigt, sondern z. B. ein eingestelltes Zeitfenster oder einen gewählten Bereich.
+* Eigene Farben je Element über `--wwx-range-band` und `--wwx-range-mark`, z. B. ein Gefahrenbereich (Frost, Überhitzung) in Rot: `style="… --wwx-range-band: rgb(from var(--wwx-red) r g b / 35%)"`. Die Regeln aus Abschnitt 2 gelten weiter.
 * `--wwx-range-from` und `--wwx-range-to` gehören zusammen; ohne beide zeigt der Balken nur die Marke. Ohne Messwert `novalue` setzen, sonst steht die Marke bei 0.
 * Beschriftung und Wert stehen darüber in einer `wwx-label`-Zeile.
 
@@ -208,6 +210,7 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 
 * Kleiner Verlauf (z. B. die letzten 14 Tage) ohne Achsen. Der Server skaliert die Punkte auf die viewBox 300 × 40, y zwischen 2 und 38, damit die Linie nicht am Rand abgeschnitten wird. Das SVG streckt sich auf die Breite der Kachel.
 * `band` (Sollbereich, grün), `grid` (dünne Linie, z. B. Wochenbeginn) und `line` (Verlauf in Schriftfarbe). Nur die Linie ist Pflicht.
+* `accent` am SVG: Verlauf und Bereich in Akzentfarbe, wie die Diagramme der Visu. Einzeln über `--wwx-spark-line` und `--wwx-spark-band`, z. B. nur die Linie: `style="--wwx-spark-line: var(--accent-color)"`.
 * Keine Farben im SVG, die kommen aus `wwx.css`. Einzige Ausnahme ist `fill="none"` an der Linie, damit sie ohne geladenes CSS nicht schwarz gefüllt wird.
 
 ## 5. Technik

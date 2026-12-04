@@ -841,7 +841,7 @@ table.wwx.tiles {
 }
 
 /**
- * Label line: caption on the left, value on the right, e.g. above a range bar or a sparkline;
+ * Label line (since v1.8): caption on the left, value on the right, e.g. above a range bar or a sparkline;
  * caption and value look like wwx-kpi-label and the value of a wwx-kpi card, the unit in <small> like there
  * <div class="wwx-label"><span>Moisture <i>14 days</i></span><b>66<small> %</small></b></div>
  */
@@ -886,13 +886,15 @@ table.wwx.tiles {
 }
 
 /**
- * Range bar: marker for the current value on a track, with an optional target range
+ * Range bar (since v1.8): marker for the current value on a track, with an optional target range
  * (e.g. soil moisture, fertilizer, humidity, state of charge)
  * <div class="wwx-range" style="--wwx-range-from: 12%; --wwx-range-to: 67%; --wwx-range-value: 24%"></div>
  * Positions in percent of the scale, written with a dot and '%'. The target range needs both from and to;
  * without a value add 'novalue', otherwise the marker sits at 0 %. Values outside the scale stay at the edge.
  * warn = value outside the target range (marker yellow), novalue = no marker (no reading).
- * The target range is a state (ok), therefore green, not the accent color.
+ * The target range is a state (ok), therefore green, not the accent color;
+ * accent = target range in the accent color, when it is not an ok state (e.g. a configured time window).
+ * Own colors per element: --wwx-range-band (target range), --wwx-range-mark (marker).
  */
 .wwx-range {
     position: relative;
@@ -911,7 +913,11 @@ table.wwx.tiles {
     left: clamp(0%, var(--wwx-range-from, 0%), 100%);
     right: clamp(0%, calc(100% - var(--wwx-range-to, 0%)), 100%);
     border-radius: 4px;
-    background-color: rgb(from var(--wwx-green) r g b / 35%);
+    background-color: var(--wwx-range-band, rgb(from var(--wwx-green) r g b / 35%));
+}
+
+.wwx-range.accent {
+    --wwx-range-band: rgb(from var(--accent-color) r g b / 35%);
 }
 
 .wwx-range::after {
@@ -923,7 +929,7 @@ table.wwx.tiles {
     height: 14px;
     margin-left: -2px;
     border-radius: 2px;
-    background-color: var(--content-color);
+    background-color: var(--wwx-range-mark, var(--content-color));
 }
 
 .wwx-range.warn::after {
@@ -935,7 +941,9 @@ table.wwx.tiles {
 }
 
 /**
- * Sparkline: small history curve as inline SVG, colors only from here
+ * Sparkline (since v1.8): small history curve as inline SVG, colors only from here;
+ * line in the content color, band green (ok state); 'accent' = line and band in the accent color.
+ * Own colors per element: --wwx-spark-line, --wwx-spark-band
  * <svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none">
  *   <rect class="band" x="0" y="8" width="300" height="14"/>      target range (optional)
  *   <line class="grid" x1="100" y1="0" x2="100" y2="40"/>          grid line, e.g. start of a week (optional)
@@ -955,7 +963,12 @@ table.wwx.tiles {
 }
 
 .wwx-spark .band {
-    fill: rgb(from var(--wwx-green) r g b / 25%);
+    fill: var(--wwx-spark-band, rgb(from var(--wwx-green) r g b / 25%));
+}
+
+.wwx-spark.accent {
+    --wwx-spark-line: var(--accent-color);
+    --wwx-spark-band: rgb(from var(--accent-color) r g b / 25%);
 }
 
 .wwx-spark .grid {
@@ -966,7 +979,7 @@ table.wwx.tiles {
 
 .wwx-spark .line {
     fill: none;
-    stroke: var(--content-color);
+    stroke: var(--wwx-spark-line, var(--content-color));
     stroke-width: 1.5;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;

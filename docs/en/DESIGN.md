@@ -192,6 +192,8 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 
 * For a measured value with a target range (soil moisture, fertilizer, humidity, state of charge). The server converts value and limits into percent of its scale, always with `%`.
 * The target range is a state and therefore green (`--wwx-green`), the marker uses the content color. `warn`: value outside the target range, marker yellow. Values outside the scale stay at the edge.
+* `accent`: range in the accent color when it does not show an ok state but e.g. a configured time window or a selected range.
+* Own colors per element via `--wwx-range-band` and `--wwx-range-mark`, e.g. a danger zone (frost, overheating) in red: `style="… --wwx-range-band: rgb(from var(--wwx-red) r g b / 35%)"`. The rules from section 2 still apply.
 * `--wwx-range-from` and `--wwx-range-to` belong together; without both the bar only shows the marker. Without a reading set `novalue`, otherwise the marker sits at 0.
 * Caption and value go above it in a `wwx-label` line.
 
@@ -207,6 +209,7 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 
 * Small history (e.g. the last 14 days) without axes. The server scales the points to the viewBox 300 × 40 with y between 2 and 38, so the line is not clipped at the edge. The SVG stretches to the width of the tile.
 * `band` (target range, green), `grid` (thin line, e.g. start of a week) and `line` (history in the content color). Only the line is required.
+* `accent` on the SVG: history and range in the accent color, like the charts of the visu. Individually via `--wwx-spark-line` and `--wwx-spark-band`, e.g. only the line: `style="--wwx-spark-line: var(--accent-color)"`.
 * No colors in the SVG, they come from `wwx.css`. The one exception is `fill="none"` on the line, so it is not filled black when the CSS is not loaded.
 
 ## 5. Technique
