@@ -130,6 +130,9 @@ Links Beschriftung, Suchfeld oder Auswahlgruppe, rechts Knöpfe. Abstand zur Lis
 * Sortierte Spalte `th.sel` (bzw. `th.sel asc`), markierte Zeile `tr.sel`, Vergangenes `wwx-dim`.
 * Ausrichtung an der Tabelle: `wwx-tc1…10` (zentriert), `wwx-tr1…10` (rechts).
 * Zahlen an der Zelle: `wwx-num` (rechts, Ziffern gleich breit) – robuster als `wwx-trN`, weil unabhängig von der Spaltennummer.
+  Die Ziffern kommen dort aus Roboto, weil Poppins keine gleich breiten Ziffern hat; so stehen die Kommas untereinander.
+* Breite Tabellen, die in schmalen Kacheln seitlich rollen: `wwx-fix1` an der Tabelle hält die erste Spalte (Zeit, Name) fest.
+  Die Tabelle dazu in `<div class="wwx-scroll">` setzen, dann rollt nur sie, und Zeilen darüber und darunter (`wwx-sub`, `wwx-foot`) bleiben stehen.
 
 ### 4.10 Kennzahlen – `wwx-kpi`
 

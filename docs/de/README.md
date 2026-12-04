@@ -83,11 +83,19 @@ Bausteine ab v1.9:
 * `wwx-timeline`: Zeitachse mit Zeiträumen je Zeile (Balken `<i>` mit `--wwx-timeline-from`, `--wwx-timeline-to`, optional `--wwx-timeline-size`), Raster `--wwx-timeline-grid`, Achse `wwx-timeline-axis` (`--wwx-timeline-at`), Legende `wwx-timeline-key`.
   Palettenfarben und `accent` am Balken, `now` schraffiert (läuft noch), Hinweis über `data-tip` + `tabindex="0"`. In Tabellen `th.wwx-timeline-col` (60 % der Breite).
 
+Bausteine ab v1.10:
+
+* Ziffern gleich breit: In `wwx-num` und `wwx-tr1…10` kommen die Ziffern 0 bis 9 aus Roboto, das die Kachel-Visu mitliefert (`/assets/google_fonts`), alles andere bleibt Poppins.
+  Poppins hat keine gleich breiten Ziffern, `tabular-nums` allein wirkt dort nicht. Eine andere Grundschrift lässt sich über `--wwx-font` angeben.
+* `wwx-fix1` (an `<table class="wwx tiles">`): Die erste Spalte bleibt beim seitlichen Rollen stehen und ist etwas kräftiger, Zellen mit `colspan` (z. B. Hinweiszeilen) bleiben außen vor.
+  Inhalt, der unter sie rollt, blendet an ihrer Kante weich aus (Verlauf in der Farbe der Zeile, kein Schatten).
+* `wwx-scroll`: Rollbereich für eine Tabelle. Direkt im `<body>` füllt er die restliche Höhe der Kachel, nur die Tabelle rollt, Zeilen darüber und darunter (`wwx-sub`, `wwx-foot`) bleiben stehen.
+
 Allgemein:
 
 * Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>`.
   Die Akzentfarbe kommt immer aus dem Theme der Kachel-Visu (`--accent-color`).
-* Global wirken nur `body { margin: 0 }` und eine schmale Scrollleiste (Chrome am PC); alle Bausteine tragen das Präfix `wwx-`.
+* Global wirken nur `body { margin: 0 }` und eine schmale Scrollleiste (Chrome am PC), dazu die Höhenaufteilung von `<html>` und `<body>`, wenn ein `wwx-scroll` direkt im `<body>` steht; alle Bausteine tragen das Präfix `wwx-`.
 * `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, text}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
 * Texte der Bausteine („Fehler“, „Nicht erreichbar“, „2 von 5“, „vor 5 Min.“ …) gibt es auf Deutsch und Englisch, je nach `<html lang>` bzw. Browsersprache (sonst Englisch). Einzelne Texte lassen sich überschreiben: `<script>wwx.text.of = 'aus';</script>`.
 
