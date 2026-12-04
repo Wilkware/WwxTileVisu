@@ -16,6 +16,7 @@
 <style>
     /* Demo only: the tile visualization provides these theme variables itself */
     :root {
+        --wwx-font: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* base font of this demo for wwx-num */
         --accent-color: #00CDAB;
         --card-color: rgb(40, 40, 42);
         --content-color: rgb(255, 255, 255);
@@ -310,6 +311,25 @@
                 <tr><td>PV yield</td><td class="wwx-num">18.1 kWh</td><td class="wwx-num">411.8 kWh</td></tr>
             </tbody>
         </table>
+    </div>
+
+    <!-- 10. Fixed first column -->
+    <div class="demo-tile">
+        <h2>Fixed first column <small>wwx-scroll + table.wwx-fix1</small></h2>
+        <div class="wwx-scroll">
+            <table class="wwx tiles wwx-fix1">
+                <thead><tr><th>h</th><th class="wwx-num">SOC</th><th class="wwx-num">PV</th><th class="wwx-num">Demand</th><th class="wwx-num">Buy</th><th class="wwx-num">Price</th><th class="wwx-num">Sell</th><th>Mode</th><th class="wwx-num">Charge</th><th class="wwx-num">Discharge</th></tr></thead>
+                <tbody>
+                    <tr><td>21:00</td><td class="wwx-num">11.7</td><td class="wwx-num">0.00</td><td class="wwx-num">0.50</td><td class="wwx-num">0.00</td><td class="wwx-num">0.546</td><td class="wwx-num">0.00</td><td>Normal</td><td class="wwx-num">0.00</td><td class="wwx-num">-0.50</td></tr>
+                    <tr><td>21:15</td><td class="wwx-num">11.1</td><td class="wwx-num">0.00</td><td class="wwx-num">0.55</td><td class="wwx-num">0.00</td><td class="wwx-num">0.528</td><td class="wwx-num">0.00</td><td>Normal</td><td class="wwx-num">0.00</td><td class="wwx-num">-0.55</td></tr>
+                    <tr><td>21:30</td><td class="wwx-num">10.4</td><td class="wwx-num">0.00</td><td class="wwx-num">0.60</td><td class="wwx-num">0.60</td><td class="wwx-num">0.517</td><td class="wwx-num">0.00</td><td>Hold</td><td class="wwx-num">0.00</td><td class="wwx-num">0.00</td></tr>
+                    <tr><td>22:45</td><td class="wwx-num">8.0</td><td class="wwx-num">0.00</td><td class="wwx-num">0.40</td><td class="wwx-num">2.08</td><td class="wwx-num">0.479</td><td class="wwx-num">0.00</td><td><span class="wwx-badge orange small">Charge</span></td><td class="wwx-num">1.68</td><td class="wwx-num">0.00</td></tr>
+                    <tr><td>23:00</td><td class="wwx-num">9.5</td><td class="wwx-num">0.00</td><td class="wwx-num">0.40</td><td class="wwx-num">2.08</td><td class="wwx-num">0.479</td><td class="wwx-num">0.00</td><td><span class="wwx-badge orange small">Charge</span></td><td class="wwx-num">1.68</td><td class="wwx-num">0.00</td></tr>
+                    <tr><td>12:00</td><td class="wwx-num">13.9</td><td class="wwx-num">2.27</td><td class="wwx-num">0.35</td><td class="wwx-num">0.00</td><td class="wwx-num">0.455</td><td class="wwx-num"><span class="wwx-badge green small">1.92</span></td><td>Normal</td><td class="wwx-num">0.00</td><td class="wwx-num">0.00</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="demo-cap">Scroll sideways: the time column stays, content fades out at its edge.</div>
     </div>
 
 </div>

@@ -130,6 +130,9 @@ Label, search field or choice group on the left, buttons on the right. Gap to th
 * Sorted column `th.sel` (or `th.sel asc`), selected row `tr.sel`, past items `wwx-dim`.
 * Alignment on the table: `wwx-tc1…10` (centered), `wwx-tr1…10` (right).
 * Numbers on the cell: `wwx-num` (right, digits of equal width) – more robust than `wwx-trN`, as it does not depend on the column number.
+  The digits there come from Roboto, because Poppins has no digits of equal width; this way the decimal separators line up.
+* Wide tables that scroll sideways in narrow tiles: `wwx-fix1` on the table keeps the first column (time, name) in place.
+  Put the table into `<div class="wwx-scroll">`, then only the table scrolls and lines above and below it (`wwx-sub`, `wwx-foot`) stay in place.
 
 ### 4.10 Key figures – `wwx-kpi`
 

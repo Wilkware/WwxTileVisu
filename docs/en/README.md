@@ -83,11 +83,19 @@ Components since v1.9:
 * `wwx-timeline`: timeline with periods per row (bars `<i>` with `--wwx-timeline-from`, `--wwx-timeline-to`, optional `--wwx-timeline-size`), grid `--wwx-timeline-grid`, axis `wwx-timeline-axis` (`--wwx-timeline-at`), legend `wwx-timeline-key`.
   Palette colors and `accent` on a bar, `now` hatched (still running), hint via `data-tip` + `tabindex="0"`. In tables `th.wwx-timeline-col` (60 % of the width).
 
+Components since v1.10:
+
+* Digits of equal width: in `wwx-num` and `wwx-tr1…10` the digits 0 to 9 come from Roboto, which the TileVisu ships as well (`/assets/google_fonts`), everything else stays Poppins.
+  Poppins has no digits of equal width, `tabular-nums` alone does nothing there. Another base font can be set via `--wwx-font`.
+* `wwx-fix1` (on `<table class="wwx tiles">`): the first column stays in place when the table scrolls sideways and is a little stronger; cells with `colspan` (e.g. note rows) are left out.
+  Content scrolling under it fades out at its edge (a fade in the color of the row, no shadow).
+* `wwx-scroll`: scroll pane for a table. Directly in `<body>` it fills the remaining tile height, only the table scrolls, lines above and below it (`wwx-sub`, `wwx-foot`) stay in place.
+
 General:
 
 * Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>`.
   The accent color always comes from the TileVisu theme (`--accent-color`).
-* Only `body { margin: 0 }` and a slim scrollbar (Chrome on desktop) apply globally; all components use the prefix `wwx-`.
+* Only `body { margin: 0 }` and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll` sits directly in `<body>`; all components use the prefix `wwx-`.
 * `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, text}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
 * Component texts ("Error", "Not reachable", "2 of 5", "5 min ago" …) exist in German and English, chosen by `<html lang>` or the browser language (default English). Override single texts: `<script>wwx.text.of = 'from';</script>`.
 

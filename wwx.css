@@ -183,6 +183,7 @@ table.wwx {
 .tr9  tr>:nth-child(9), .wwx-tr9 tr>:nth-child(9),
 .tr10 tr>:nth-child(10), .wwx-tr10 tr>:nth-child(10) {
     text-align: right;
+    font-family: 'wwx-digits', var(--wwx-font, 'Poppins', sans-serif);
     font-variant-numeric: tabular-nums;
 }
 
@@ -256,6 +257,79 @@ table.wwx.tiles {
     background-color: rgb(from var(--content-color) r g b / 12%);
 }
 
+/*
+ * Scroll pane (since v1.10): only the table scrolls, sideways and down, while the lines
+ * above and below it (e.g. wwx-sub, wwx-foot) stay in place. The pane fills the rest of
+ * the tile height; the sticky table head and wwx-fix1 work inside it.
+ * Usage: <p class="wwx-sub">...</p><div class="wwx-scroll"><table class="wwx tiles">...</table></div><div class="wwx-foot">...</div>
+ */
+html:has(body > .wwx-scroll),
+body:has(> .wwx-scroll) {
+    height: 100%;
+}
+
+body:has(> .wwx-scroll) {
+    display: flex;
+    flex-direction: column;
+}
+
+.wwx-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+/*
+ * Fixed first column (since v1.10) for wide tables that scroll sideways in narrow tiles.
+ * Usage: <table class="wwx tiles wwx-fix1"> ... </table> (best inside wwx-scroll)
+ * The first column stays in place and is a little stronger (not cells spanning several columns,
+ * e.g. a note row). Content scrolling under it fades out over a few pixels instead of being cut
+ * hard; the fade has the color of the row, so it cannot be seen while nothing scrolls.
+ */
+.wwx.tiles.wwx-fix1 thead {
+    z-index: 2;
+}
+
+.wwx.tiles.wwx-fix1 tr > :first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: var(--card-color);
+}
+
+.wwx.tiles.wwx-fix1 tbody td:first-child:not([colspan]) {
+    font-weight: 500;
+    background-image: linear-gradient(rgb(from var(--content-color) r g b / 4%), rgb(from var(--content-color) r g b / 4%));
+}
+
+.wwx.tiles.wwx-fix1 tbody tr.sel td:first-child:not([colspan]) {
+    background-image: linear-gradient(rgb(from var(--content-color) r g b / 12%), rgb(from var(--content-color) r g b / 12%));
+}
+
+.wwx.tiles.wwx-fix1 thead:not(.lines) th:first-child::after,
+.wwx.tiles.wwx-fix1 tbody td:first-child:not([colspan])::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 12px;
+    pointer-events: none;
+    background: linear-gradient(to right, var(--wwx-fix1-edge), transparent);
+}
+
+.wwx.tiles.wwx-fix1 thead th:first-child {
+    --wwx-fix1-edge: var(--card-color);
+}
+
+.wwx.tiles.wwx-fix1 tbody td:first-child {
+    --wwx-fix1-edge: color-mix(in srgb, var(--content-color) 4%, var(--card-color));
+}
+
+.wwx.tiles.wwx-fix1 tbody tr.sel td:first-child {
+    --wwx-fix1-edge: color-mix(in srgb, var(--content-color) 12%, var(--card-color));
+}
+
 /* Column as narrow as its content (e.g. badges, time) */
 .wwx th.fit,
 .wwx td.fit {
@@ -285,8 +359,36 @@ table.wwx.tiles {
 .wwx-num,
 .wwx .wwx-num {
     text-align: right;
+    font-family: 'wwx-digits', var(--wwx-font, 'Poppins', sans-serif);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+/*
+ * Digits of equal width (since v1.10): Poppins, the font of the tile visualization, has no
+ * tabular figures, so 'tabular-nums' does nothing and a 1 is narrower than a 0. In wwx-num and
+ * wwx-tr1...10 only the digits 0-9 come from Roboto, which the visualization ships as well
+ * (/assets/google_fonts); everything else stays Poppins. Other base font: --wwx-font.
+ */
+@font-face {
+    font-family: 'wwx-digits';
+    src: local('Roboto'), local('Roboto-Regular'), url('/assets/google_fonts/Roboto-Regular.ttf') format('truetype');
+    font-weight: 400;
+    unicode-range: U+0030-0039;
+}
+
+@font-face {
+    font-family: 'wwx-digits';
+    src: local('Roboto Medium'), local('Roboto-Medium'), url('/assets/google_fonts/Roboto-Medium.ttf') format('truetype');
+    font-weight: 500;
+    unicode-range: U+0030-0039;
+}
+
+@font-face {
+    font-family: 'wwx-digits';
+    src: local('Roboto Bold'), local('Roboto-Bold'), url('/assets/google_fonts/Roboto-Bold.ttf') format('truetype');
+    font-weight: 700;
+    unicode-range: U+0030-0039;
 }
 
 .wwx-alert {
