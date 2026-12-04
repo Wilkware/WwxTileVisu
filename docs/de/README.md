@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.9.20261204-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.10.20261204-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -128,7 +128,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.9.20261204"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.10.20261204"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -212,6 +212,13 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.10.20261204
+
+* _NEW_: Ziffern gleich breit in `wwx-num` und `wwx-tr1…10`: Die Ziffern 0 bis 9 kommen aus Roboto, das die Kachel-Visu mitliefert, alles andere bleibt Poppins; Grundschrift über `--wwx-font` (Dank an bumaas)
+* _NEW_: Hilfsklasse `wwx-digits` für gleich breite Ziffern ohne andere Ausrichtung, z. B. für Uhrzeiten
+* _NEW_: Feste erste Spalte `wwx-fix1` und Rollbereich `wwx-scroll` für breite Tabellen in schmalen Kacheln (Dank an bumaas)
+* _CHG_: Demo mit den Schriften der Visu (Poppins, Ziffern aus Roboto) über Google Fonts
 
 v1.9.20261204
 
