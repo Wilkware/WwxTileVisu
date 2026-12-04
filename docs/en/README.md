@@ -65,6 +65,10 @@ Components since v1.7:
   Rows loaded later: call `wwxFilter('key')` afterwards; every run dispatches the event `wwx-filter`.
 * `wwx-kpi`: grid of small key figure cards – label `wwx-kpi-label` (24×24 line icon in the accent color + text), value `<b>` (with `<small>` for unit/total and badges), sub line `<i>`.
   Minimum card width via `style="--wwx-kpi-min: 100px"` (default 120 px).
+* `wwx-label`: line with a caption on the left (dimmed, addition in `<i>`) and the value `<b>` on the right (unit in `<small>` as in `wwx-kpi`), e.g. above a bar or a curve.
+* `wwx-range`: bar with a marker for the current value and an optional target range (green), positions in percent via `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
+  `warn` colors the marker yellow (value outside the target range), `novalue` hides it. Values outside the scale stay at the edge.
+* `wwx-spark`: small history curve as SVG (`viewBox="0 0 300 40"`, y between 2 and 38) with `band` (target range), `grid` (grid line) and `line` (history); the colors come from `wwx.css`.
 * Relative times: `<span data-wwx-ago="1764700000">5 min ago</span>`, `data-wwx-until` ("in 20 min", "tomorrow 06:00") and `data-wwx-since` (duration, e.g. uptime "3 days 4 h").
   Values are unix timestamps in seconds; the tile writes a fallback text, `wwx.js` keeps it current every minute.
 * `wwx-state`: status hint with a green check in a circle (e.g. "All good" instead of an empty table), `wwx-search` (search field), `wwx-hide`.

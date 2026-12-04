@@ -176,6 +176,40 @@ Links Anzahl und Stand, rechts ↻. Klebt unten. Bei Filtern zählt `data-filter
 
 Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . $ts . '">' . date('H:i', $ts) . '</span>'`.
 
+### 4.14 Beschriftungszeile – `wwx-label`
+
+```html
+<div class="wwx-label"><span>Bodenfeuchte <i>14 Tage</i></span><b>24<small> %</small></b></div>
+```
+
+* Beschriftung links (klein, gedimmt, Großbuchstaben) wie `wwx-kpi-label`, Wert rechts in `<b>` wie der Wert einer `wwx-kpi`-Karte, die Einheit in `<small>`. Ein Zusatz wie der Zeitraum steht in `<i>`.
+* Gedacht als Kopf über `wwx-range` oder `wwx-spark`, passt aber über jeden Block mit einem Wert.
+
+### 4.15 Balken mit Sollbereich – `wwx-range`
+
+```html
+<div class="wwx-range" style="--wwx-range-from: 12%; --wwx-range-to: 67%; --wwx-range-value: 24%"></div>
+```
+
+* Für einen Messwert mit Sollbereich (Bodenfeuchte, Dünger, Luftfeuchte, Ladestand). Wert und Grenzen rechnet der Server in Prozent seiner Skala um, immer mit `%`.
+* Der Sollbereich ist ein Zustand und deshalb grün (`--wwx-green`), die Marke hat die Schriftfarbe. `warn`: Wert außerhalb des Sollbereichs, Marke gelb. Werte außerhalb der Skala bleiben am Rand stehen.
+* `--wwx-range-from` und `--wwx-range-to` gehören zusammen; ohne beide zeigt der Balken nur die Marke. Ohne Messwert `novalue` setzen, sonst steht die Marke bei 0.
+* Beschriftung und Wert stehen darüber in einer `wwx-label`-Zeile.
+
+### 4.16 Verlaufskurve – `wwx-spark`
+
+```html
+<svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none">
+  <rect class="band" x="0" y="8" width="300" height="14"/>
+  <line class="grid" x1="100" y1="0" x2="100" y2="40"/>
+  <polyline class="line" fill="none" points="0,20 150,10 300,12"/>
+</svg>
+```
+
+* Kleiner Verlauf (z. B. die letzten 14 Tage) ohne Achsen. Der Server skaliert die Punkte auf die viewBox 300 × 40, y zwischen 2 und 38, damit die Linie nicht am Rand abgeschnitten wird. Das SVG streckt sich auf die Breite der Kachel.
+* `band` (Sollbereich, grün), `grid` (dünne Linie, z. B. Wochenbeginn) und `line` (Verlauf in Schriftfarbe). Nur die Linie ist Pflicht.
+* Keine Farben im SVG, die kommen aus `wwx.css`. Einzige Ausnahme ist `fill="none"` an der Linie, damit sie ohne geladenes CSS nicht schwarz gefüllt wird.
+
 ## 5. Technik
 
 * Variable mit Darstellung **Webinhalt**, das HTML beginnt mit dem Skript-Tag für `wwx.js` (mit Versionsangabe gegen den Browser-Cache).

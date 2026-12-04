@@ -98,6 +98,7 @@ table.wwx {
  /*   color: rgb(255, 255, 255); */
     position: sticky;
     top: 0;
+    z-index: 1; /* above positioned content in the rows, e.g. wwx-range */
 }
 
 .wwx thead tr {
@@ -837,6 +838,138 @@ table.wwx.tiles {
     overflow: hidden;
     text-overflow: ellipsis;
     color: rgb(from var(--content-color) r g b / 55%);
+}
+
+/**
+ * Label line: caption on the left, value on the right, e.g. above a range bar or a sparkline;
+ * caption and value look like wwx-kpi-label and the value of a wwx-kpi card, the unit in <small> like there
+ * <div class="wwx-label"><span>Moisture <i>14 days</i></span><b>66<small> %</small></b></div>
+ */
+.wwx-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: rgb(from var(--content-color) r g b / 55%);
+}
+
+.wwx-label > span {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wwx-label i {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    font-style: normal;
+}
+
+.wwx-label b {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: none;
+    white-space: nowrap;
+    color: var(--content-color);
+}
+
+.wwx-label b small {
+    margin-left: 0;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgb(from var(--content-color) r g b / 55%);
+}
+
+/**
+ * Range bar: marker for the current value on a track, with an optional target range
+ * (e.g. soil moisture, fertilizer, humidity, state of charge)
+ * <div class="wwx-range" style="--wwx-range-from: 12%; --wwx-range-to: 67%; --wwx-range-value: 24%"></div>
+ * Positions in percent of the scale, written with a dot and '%'. The target range needs both from and to;
+ * without a value add 'novalue', otherwise the marker sits at 0 %. Values outside the scale stay at the edge.
+ * warn = value outside the target range (marker yellow), novalue = no marker (no reading).
+ * The target range is a state (ok), therefore green, not the accent color.
+ */
+.wwx-range {
+    position: relative;
+    min-width: 40px;
+    height: 8px;
+    margin: 5px 0 3px;
+    border-radius: 4px;
+    background-color: rgb(from var(--content-color) r g b / 10%);
+}
+
+.wwx-range::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(0%, var(--wwx-range-from, 0%), 100%);
+    right: clamp(0%, calc(100% - var(--wwx-range-to, 0%)), 100%);
+    border-radius: 4px;
+    background-color: rgb(from var(--wwx-green) r g b / 35%);
+}
+
+.wwx-range::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: clamp(2px, var(--wwx-range-value, 0%), calc(100% - 2px));
+    width: 4px;
+    height: 14px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background-color: var(--content-color);
+}
+
+.wwx-range.warn::after {
+    background-color: var(--wwx-yellow);
+}
+
+.wwx-range.novalue::after {
+    display: none;
+}
+
+/**
+ * Sparkline: small history curve as inline SVG, colors only from here
+ * <svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none">
+ *   <rect class="band" x="0" y="8" width="300" height="14"/>      target range (optional)
+ *   <line class="grid" x1="100" y1="0" x2="100" y2="40"/>          grid line, e.g. start of a week (optional)
+ *   <polyline class="line" fill="none" points="0,20 150,10 300,12"/>
+ * </svg>
+ * The server scales the points to the viewBox, y between 2 and 38 so peaks are not cut off; the SVG stretches
+ * to the width of the tile. fill="none" keeps the line from being filled black where wwx.css is not loaded.
+ */
+.wwx-spark {
+    display: block;
+    width: 100%;
+    min-width: 40px;
+    height: 30px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background-color: rgb(from var(--content-color) r g b / 5%);
+}
+
+.wwx-spark .band {
+    fill: rgb(from var(--wwx-green) r g b / 25%);
+}
+
+.wwx-spark .grid {
+    stroke: rgb(from var(--content-color) r g b / 15%);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.wwx-spark .line {
+    fill: none;
+    stroke: var(--content-color);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
 }
 
 /**
