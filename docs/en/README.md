@@ -34,9 +34,11 @@ Table styles (`<table class="wwx ...">`):
   Sorted column with `<th class="sel">` (arrow down) or `<th class="sel asc">` (arrow up), selected row with `<tr class="sel">`.
 * Column alignment: `wwx-tc1` … `wwx-tc10` (centered), `wwx-tr1` … `wwx-tr10` (right-aligned, digits of equal width); the short names `tc1` … / `tr1` … remain as aliases
 * Numbers per cell (since v1.8): `<td class="wwx-num">` – right-aligned, no wrapping, digits of equal width (`tabular-nums`) so they line up. Independent of the column number, also on `<th>`.
+* Digits of equal width (since v1.10): in `wwx-num`, `wwx-tr1…10` and the helper class `wwx-digits` (e.g. for times, without other alignment) the digits 0 to 9 come from Roboto, which the TileVisu ships as well (`/assets/google_fonts`), everything else stays Poppins.
+  Poppins has no digits of equal width, `tabular-nums` alone does nothing there. Another base font can be set via `--wwx-font`.
 * Column width: `<th class="fit">` makes a column as narrow as its content (fixed width for badges, times etc.)
 
-Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red highlight), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer),
+Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red highlight), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer), `wwx-digits` (digits of equal width without other alignment, e.g. for times, since v1.10),
 `wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (neutral without color) plus `fixed` (same width), `small` (small tag) and `tint` (colored text on a light tint, e.g. for unselected filters: `<span class="wwx-badge red tint">`).
 
 Refresh button (since v1.5):
@@ -85,8 +87,6 @@ Components since v1.9:
 
 Components since v1.10:
 
-* Digits of equal width: in `wwx-num` and `wwx-tr1…10` the digits 0 to 9 come from Roboto, which the TileVisu ships as well (`/assets/google_fonts`), everything else stays Poppins.
-  Poppins has no digits of equal width, `tabular-nums` alone does nothing there. Another base font can be set via `--wwx-font`.
 * `wwx-fix1` (on `<table class="wwx tiles">`): the first column stays in place when the table scrolls sideways and is a little stronger; cells with `colspan` (e.g. note rows) are left out.
   Content scrolling under it fades out at its edge (a fade in the color of the row, no shadow).
 * `wwx-scroll`: scroll pane for a table. Directly in `<body>` it fills the remaining tile height, only the table scrolls, lines above and below it (`wwx-sub`, `wwx-foot`) stay in place.

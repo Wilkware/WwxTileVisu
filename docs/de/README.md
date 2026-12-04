@@ -34,9 +34,11 @@ Tabellenstile (`<table class="wwx ...">`):
   Sortierte Spalte mit `<th class="sel">` (Pfeil ab) bzw. `<th class="sel asc">` (Pfeil auf), markierte Zeile mit `<tr class="sel">`.
 * Ausrichtung je Spalte: `wwx-tc1` … `wwx-tc10` (zentriert), `wwx-tr1` … `wwx-tr10` (rechtsbündig, Ziffern gleich breit); die kurzen Namen `tc1` … / `tr1` … bleiben als Alias erhalten
 * Zahlen je Zelle (ab v1.8): `<td class="wwx-num">` – rechtsbündig, ohne Umbruch, Ziffern gleich breit (`tabular-nums`), sodass sie untereinander stehen. Unabhängig von der Spaltennummer, auch an `<th>`.
+* Ziffern gleich breit (ab v1.10): In `wwx-num`, `wwx-tr1…10` und der Hilfsklasse `wwx-digits` (z. B. für Uhrzeiten, ohne andere Ausrichtung) kommen die Ziffern 0 bis 9 aus Roboto, das die Kachel-Visu mitliefert (`/assets/google_fonts`), alles andere bleibt Poppins.
+  Poppins hat keine gleich breiten Ziffern, `tabular-nums` allein wirkt dort nicht. Eine andere Grundschrift lässt sich über `--wwx-font` angeben.
 * Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
 
-Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile),
+Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile), `wwx-digits` (Ziffern gleich breit ohne andere Ausrichtung, z. B. für Uhrzeiten, ab v1.10),
 `wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (ohne Farbe neutral) sowie `fixed` (gleiche Breite), `small` (kleines Kennzeichen) und `tint` (farbige Schrift auf leicht getöntem Grund, z. B. für nicht gewählte Filter: `<span class="wwx-badge red tint">`).
 
 Aktualisieren-Knopf (ab v1.5):
@@ -85,8 +87,6 @@ Bausteine ab v1.9:
 
 Bausteine ab v1.10:
 
-* Ziffern gleich breit: In `wwx-num` und `wwx-tr1…10` kommen die Ziffern 0 bis 9 aus Roboto, das die Kachel-Visu mitliefert (`/assets/google_fonts`), alles andere bleibt Poppins.
-  Poppins hat keine gleich breiten Ziffern, `tabular-nums` allein wirkt dort nicht. Eine andere Grundschrift lässt sich über `--wwx-font` angeben.
 * `wwx-fix1` (an `<table class="wwx tiles">`): Die erste Spalte bleibt beim seitlichen Rollen stehen und ist etwas kräftiger, Zellen mit `colspan` (z. B. Hinweiszeilen) bleiben außen vor.
   Inhalt, der unter sie rollt, blendet an ihrer Kante weich aus (Verlauf in der Farbe der Zeile, kein Schatten).
 * `wwx-scroll`: Rollbereich für eine Tabelle. Direkt im `<body>` füllt er die restliche Höhe der Kachel, nur die Tabelle rollt, Zeilen darüber und darunter (`wwx-sub`, `wwx-foot`) bleiben stehen.
