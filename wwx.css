@@ -279,6 +279,15 @@ body:has(> .wwx-scroll) {
     overflow: auto;
 }
 
+/* the sticky head reaches 3px above the pane edge, so no strip of the rows below shows through when browsers round the two edges apart */
+.wwx-scroll .wwx.tiles thead {
+    top: -3px;
+}
+
+.wwx-scroll .wwx.tiles thead th {
+    padding-top: 3px;
+}
+
 /**
  * Fixed first column (since v1.10) for wide tables that scroll sideways in narrow tiles.
  * Usage: <table class="wwx tiles wwx-fix1"> ... </table> (best inside wwx-scroll)
