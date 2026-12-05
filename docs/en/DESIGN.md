@@ -83,6 +83,7 @@ Label, search field or choice group on the left, buttons on the right. Gap to th
 ### 4.5 Choice and filter
 
 * **Filter with meaning** (badges in `wwx-pick`): selected = meaning color solid, otherwise `tint`; "All" violet. Optionally with a count ("Error 3").
+* **Filter without a meaning of its own** (e.g. windows, doors, rooms): plain operation as in section 2, so selected `accent`, otherwise `accent tint`; "All" stays violet.
 * **Value / quick choice** (e.g. mixing ratios): `wwx-btn accent`, not selected `tint`.
 * **Filter in the browser** – all data is in the tile: always use the browser filter of `wwx.js`, no own filter script:
 

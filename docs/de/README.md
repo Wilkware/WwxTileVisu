@@ -44,7 +44,7 @@ Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote
 Aktualisieren-Knopf (ab v1.5):
 
 * `<button type="button" class="wwx-refresh" data-refresh="schluessel"></button>`: kleiner Knopf mit Kreispfeil (CSS-Maske, kein SVG im HTML).
-  Ein Klick ruft `./hook/refresh?key=schluessel` auf (JSON-Antwort `{ok, skipped, message}`); währenddessen dreht sich der Pfeil (`busy`, mindestens eine Umdrehung), bei Fehler wird er rot (`error`, Meldung als Tooltip).
+  Ein Klick ruft `./hook/refresh?key=schluessel` auf (JSON-Antwort `{ok, skipped, message}`); währenddessen dreht sich der Pfeil (`busy`, mindestens eine volle Umdrehung), bei Fehler hält er sofort an und wird rot (`error`, Meldung als Tooltip).
   Der Knopf lädt die Kachel nicht selbst neu: Der Webhook startet das Skript, das die HTML-Variable neu schreibt, und die Kachel zeigt den neuen Inhalt über die Variablenänderung.
   Den Webhook stellt man selbst bereit, siehe [Webhook einrichten](#webhook-einrichten).
 * `wwx-foot` (Fußzeile, bleibt beim Scrollen unten stehen): `<div class="wwx-foot"><span class="wwx-time">Stand …</span><button class="wwx-refresh" …></button></div>` – Knopf klein rechts neben dem Stand.

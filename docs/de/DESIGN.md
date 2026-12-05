@@ -83,6 +83,7 @@ Links Beschriftung, Suchfeld oder Auswahlgruppe, rechts Knöpfe. Abstand zur Lis
 ### 4.5 Auswahl und Filter
 
 * **Filter mit Bedeutung** (Badges in `wwx-pick`): gewählt = Bedeutungsfarbe voll, sonst `tint`; „Alle“ violett. Optional mit Anzahl („Fehler 3“).
+* **Filter ohne eigene Bedeutung** (z. B. Fenster, Türen, Räume): reine Bedienung nach Abschnitt 2, also gewählt `accent`, sonst `accent tint`; „Alle“ bleibt violett.
 * **Werte-/Schnellauswahl** (z. B. Mischverhältnisse): `wwx-btn accent`, nicht gewählt `tint`.
 * **Filtern im Browser** – alle Daten stehen in der Kachel: immer über den Browser-Filter von `wwx.js`, kein eigenes Filter-Skript:
 

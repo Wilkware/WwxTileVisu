@@ -54,16 +54,19 @@ if (!root.getAttribute('xmlns')) {
     document.head.appendChild(link);
 }
 
-// 'busy' lasts at least one turn of the refresh icon and always ends on a full turn,
+// On the refresh icon 'busy' lasts at least one turn and always ends on a full turn,
 // so a switch that answers within a few milliseconds is still seen to work.
+// Badges, buttons and the stepper value do not spin: 'busy' ends with the answer.
+// On error 'busy' ends at once, the red state is the feedback.
 var WWX_TURN = 1000; // ms, same as the wwx-spin animation in wwx.css
 function wwxBusy(el) {
     var start = Date.now();
     el.classList.add('busy');
     return function () {
+        var spins = el.classList.contains('wwx-refresh') && !el.classList.contains('error');
         setTimeout(function () {
             el.classList.remove('busy');
-        }, WWX_TURN - (Date.now() - start) % WWX_TURN);
+        }, spins ? WWX_TURN - (Date.now() - start) % WWX_TURN : 0);
     };
 }
 
