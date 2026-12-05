@@ -532,6 +532,7 @@ body:has(> .wwx-scroll) {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* one turn = WWX_TURN in wwx.js */
 .wwx-refresh.busy::before {
     animation: wwx-spin 1s linear infinite;
 }
