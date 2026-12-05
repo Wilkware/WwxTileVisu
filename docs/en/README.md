@@ -91,6 +91,13 @@ Components since v1.10:
   Content scrolling under it fades out at its edge (a fade in the color of the row, no shadow).
 * `wwx-scroll`: scroll pane for a table. Directly in `<body>` it fills the remaining tile height, only the table scrolls, lines above and below it (`wwx-sub`, `wwx-foot`) stay in place.
 
+Components since v1.11:
+
+* `wwx-form`: form rows, caption on the left like the rows of the visu, controls on the right; all rows have the same height and gap: `<div class="wwx-form"><div><span>Floor</span><div class="wwx-pick">…</div></div></div>`.
+  Controls that do not fit next to the caption move below it and wrap, always right-aligned; `fill` on the row puts them below the caption into columns of equal width over the full width, all rows use the same columns (as many as fit, so it adapts to the device by itself; column at least `--wwx-form-min`, default 72 px).
+* `wwx-check`: multiple choice, toggles (`wwx-toggle`) in this group show a check mark when on. Unlike `wwx-pick` (exactly one, no check mark) this shows that several can be selected.
+* Elements with `data-refresh` and the class `disabled` no longer call the webhook.
+
 General:
 
 * Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>`.

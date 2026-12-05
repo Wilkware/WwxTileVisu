@@ -713,6 +713,74 @@ body:has(> .wwx-scroll) {
 }
 
 /**
+ * Form rows (since v1.11): caption on the left like the rows of the visu, controls on the right.
+ * <div class="wwx-form">
+ *   <div><span>Etage</span><div class="wwx-pick">...</div></div>
+ *   <div class="fill"><span>Räume</span><div class="wwx-check">...</div></div>
+ * </div>
+ * All rows have the same minimum height and gap. Controls that do not fit next to the caption
+ * move below it and wrap, always right-aligned.
+ * 'fill' puts them below the caption into columns of equal width over the full width, every row uses the
+ * columns of the first one: as many as fit, so it adapts to the device by itself
+ * (column at least --wwx-form-min, default 72px). Captions that are too long end with '...'.
+ */
+.wwx-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 6px;
+}
+
+.wwx-form > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    min-height: 26px;
+}
+
+.wwx-form > div > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.wwx-form > div.fill > div {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--wwx-form-min, 72px), 1fr));
+}
+
+.wwx-form > div.fill > div > * {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/**
+ * Multiple choice (since v1.11): toggles in a 'wwx-check' group show a check mark when on,
+ * so it is visible that several can be selected (unlike wwx-pick: exactly one, no check mark).
+ * <div class="wwx-check">
+ *   <span class="wwx-btn accent wwx-toggle" data-refresh="key" data-args="room=1">Küche</span>
+ *   <span class="wwx-btn accent tint wwx-toggle" data-refresh="key" data-args="room=2">Bad</span>
+ * </div>
+ */
+.wwx-check > :not(.tint)::before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin: 0 3px 0 -3px;
+    vertical-align: -.15em;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/**
  * Buttons (since v1.7): controls sized like the standard buttons of the visu
  * (EPG bar): padding 4px 10px, radius 6px, 11px, normal weight, height 22px.
  * <button class="wwx-btn">Jetzt</button> or <span class="wwx-btn accent">Spieltag</span>

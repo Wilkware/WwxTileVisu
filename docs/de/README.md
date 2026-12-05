@@ -91,6 +91,13 @@ Bausteine ab v1.10:
   Inhalt, der unter sie rollt, blendet an ihrer Kante weich aus (Verlauf in der Farbe der Zeile, kein Schatten).
 * `wwx-scroll`: Rollbereich für eine Tabelle. Direkt im `<body>` füllt er die restliche Höhe der Kachel, nur die Tabelle rollt, Zeilen darüber und darunter (`wwx-sub`, `wwx-foot`) bleiben stehen.
 
+Bausteine ab v1.11:
+
+* `wwx-form`: Formularzeilen, Beschriftung links wie in den Zeilen der Visu, Bedienelemente rechts; alle Zeilen gleich hoch und gleich weit auseinander: `<div class="wwx-form"><div><span>Etage</span><div class="wwx-pick">…</div></div></div>`.
+  Passen die Elemente nicht neben die Beschriftung, rutschen sie darunter und brechen um, immer rechtsbündig; `fill` an der Zeile setzt sie unter der Beschriftung in gleich breite Spalten über die ganze Breite, alle Zeilen nutzen dieselben Spalten (so viele wie passen, passt sich also selbst an das Gerät an; Spalte mindestens `--wwx-form-min`, Standard 72 px).
+* `wwx-check`: Mehrfachauswahl, Schalter (`wwx-toggle`) in dieser Gruppe zeigen ein Häkchen, wenn sie an sind. Im Unterschied zu `wwx-pick` (genau eins, ohne Häkchen) sieht man so, dass mehrere gehen.
+* Elemente mit `data-refresh` und der Klasse `disabled` rufen den Webhook nicht mehr auf.
+
 Allgemein:
 
 * Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>`.

@@ -55,6 +55,20 @@ Die wichtigste Regel: **Palettenfarben zeigen einen Zustand oder eine Bedeutung,
 
 Links Beschriftung, Suchfeld oder Auswahlgruppe, rechts Knöpfe. Abstand zur Liste 6 px (eingebaut). `wwx-bar sticky` bleibt beim Scrollen oben (für Listen ohne klebenden Tabellenkopf).
 
+Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung eines Geräts): `wwx-form` statt gestapelter Leisten.
+
+```html
+<div class="wwx-form">
+  <div><span>Etage</span><div class="wwx-pick">…</div></div>
+  <div class="fill"><span>Räume</span><div class="wwx-check">…</div></div>
+  <div><span>Befehl</span><div>…Knöpfe…</div></div>
+</div>
+```
+
+* Beschriftung in normaler Größe wie in den Zeilen der Visu, Bedienelemente rechts; alle Zeilen gleich hoch und gleich weit auseinander.
+* Passen die Bedienelemente nicht neben die Beschriftung, rutschen sie darunter und brechen um, immer rechtsbündig (Tablet eine Zeile, Handy zwei).
+* `fill`: für viele Einträge (Räume) gleich breite Spalten unter der Beschriftung über die ganze Breite, die Zeilen stehen bündig untereinander, die Anzahl der Spalten ergibt sich aus der Breite (Handy weniger, Tablet mehr). Breitere Spalten bei langen Beschriftungen über `--wwx-form-min` (Standard 72 px). Gut für ähnlich lange Beschriftungen, zu lange enden mit „…“.
+
 ### 4.2 Knöpfe – `wwx-btn`
 
 ```html
@@ -75,6 +89,8 @@ Links Beschriftung, Suchfeld oder Auswahlgruppe, rechts Knöpfe. Abstand zur Lis
 
 * Allein: `wwx-btn accent` (an) / `wwx-btn accent tint` (aus).
 * In einer Zeile mit Filter-Badges: `<span class="wwx-badge accent wwx-toggle" data-refresh="…">Auto</span>`, aus mit `tint` – gleiche Höhe wie die Badges.
+* **Mehrfachauswahl** (mehrere Schalter einer Gruppe, z. B. Räume): Gruppe mit `wwx-check`, eingeschaltete Schalter zeigen ein Häkchen. Kein Hinweistext „mehrere wählbar“ nötig.
+* Gesperrt (`disabled`) heißt auch: kein Aufruf des Webhooks.
 
 ### 4.4 Reiter (Ansicht umschalten)
 

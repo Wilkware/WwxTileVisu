@@ -55,6 +55,20 @@ The most important rule: **palette colors show a state or a meaning, the accent 
 
 Label, search field or choice group on the left, buttons on the right. Gap to the list 6 px (built in). `wwx-bar sticky` stays at the top while scrolling (for lists without a sticky table header).
 
+Several rows with a caption and controls (settings, controlling a device): `wwx-form` instead of stacked bars.
+
+```html
+<div class="wwx-form">
+  <div><span>Floor</span><div class="wwx-pick">…</div></div>
+  <div class="fill"><span>Rooms</span><div class="wwx-check">…</div></div>
+  <div><span>Command</span><div>…buttons…</div></div>
+</div>
+```
+
+* Caption in normal size like the rows of the visu, controls on the right; all rows have the same height and gap.
+* Controls that do not fit next to the caption move below it and wrap, always right-aligned (one line on a tablet, two on a phone).
+* `fill`: for many entries (rooms) columns of equal width below the caption over the full width, the rows line up, the number of columns follows from the width (fewer on a phone, more on a tablet). Wider columns for long captions via `--wwx-form-min` (default 72 px). Good for captions of similar length, captions that are too long end with "…".
+
 ### 4.2 Buttons – `wwx-btn`
 
 ```html
@@ -75,6 +89,8 @@ Label, search field or choice group on the left, buttons on the right. Gap to th
 
 * Alone: `wwx-btn accent` (on) / `wwx-btn accent tint` (off).
 * In a row with filter badges: `<span class="wwx-badge accent wwx-toggle" data-refresh="…">Auto</span>`, off with `tint` – same height as the badges.
+* **Multiple choice** (several toggles of a group, e.g. rooms): group with `wwx-check`, toggles that are on show a check mark. No hint text "several selectable" needed.
+* Disabled (`disabled`) also means: no call of the webhook.
 
 ### 4.4 Tabs (switch the view)
 

@@ -81,9 +81,10 @@ function wwxBusy(el) {
 // that are allowed for the key (see webhook example in the documentation).
 // Immediate feedback before the redraw: inside a '.wwx-pick' group the clicked
 // badge becomes the selected one (others 'tint'), a '.wwx-toggle' badge flips 'tint'.
+// Elements with the class 'disabled' (since v1.11) do not call the switch.
 document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-refresh]') : null;
-    if (!btn || btn.classList.contains('busy') || btn.classList.contains('wwx-step')) return; // stepper: see below
+    if (!btn || btn.classList.contains('busy') || btn.classList.contains('disabled') || btn.classList.contains('wwx-step')) return; // stepper: see below
     var args = btn.getAttribute('data-args') || '';
     var group = btn.closest('.wwx-pick');
     if (group) {
