@@ -44,7 +44,7 @@ Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red 
 Refresh button (since v1.5):
 
 * `<button type="button" class="wwx-refresh" data-refresh="key"></button>`: small button with a circular arrow (CSS mask, no SVG in the HTML).
-  A click calls `./hook/refresh?key=key` (JSON response `{ok, skipped, message}`); meanwhile the arrow spins (`busy`), on error it turns red (`error`, message as tooltip).
+  A click calls `./hook/refresh?key=key` (JSON response `{ok, skipped, message}`); meanwhile the arrow spins (`busy`, at least one turn), on error it turns red (`error`, message as tooltip).
   The button does not reload the tile itself: the webhook starts the script that rewrites the HTML variable, and the tile shows the new content via the variable update.
   You provide the webhook yourself, see [Set up the webhook](#set-up-the-webhook).
 * `wwx-foot` (footer, stays at the bottom while scrolling): `<div class="wwx-foot"><span class="wwx-time">Updated …</span><button class="wwx-refresh" …></button></div>` – small button right of the timestamp.
