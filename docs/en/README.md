@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.11.20261205-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.12.20261207-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -145,7 +145,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.11.20261205"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.12.20261207"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -229,6 +229,17 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.12.20261207
+
+* _NEW_: Role colors `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` with the classes `is-…` for badges, buttons and the timeline; meanings can be changed without changing the palette
+* _NEW_: Readability: the text on solid badges and buttons follows the color, with `tint` it is mixed from the color and the content color; "increase contrast" via `--wwx-contrast-l`; on accent the "content on accent" of the design if present (rules by bumaas)
+* _NEW_: `wwx.send` for all clicks (default `./hook/refresh`), `wwx.init()` after the content was replaced, `wwx.theme()` and class `wwx-dark`
+* _NEW_: Margin of `body` adjustable via `--wwx-body-margin` (default still 0)
+* _CHG_: When an HTML box reloads, its content stays invisible until `wwx.css` is loaded – no more huge icons and no scrollbar
+* _CHG_: `wwx-spark accent` uses the chart color of the design (`--chart-color`) if present
+* _CHG_: Design guide: meanings through roles instead of colors
+* _CHG_: Demo with role colors and a contrast slider
 
 v1.11.20261205
 

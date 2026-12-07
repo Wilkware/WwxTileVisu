@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.11.20261205-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.12.20261207-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -145,7 +145,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.11.20261205"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.12.20261207"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -229,6 +229,17 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.12.20261207
+
+* _NEW_: Rollenfarben `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` mit den Klassen `is-…` für Badges, Knöpfe und Zeitachse; Bedeutungen lassen sich umstellen, ohne die Palette zu ändern
+* _NEW_: Lesbarkeit: Schrift auf vollen Badges und Knöpfen richtet sich nach der Farbe, bei `tint` gemischt aus Farbe und Schriftfarbe; „Kontrast erhöhen“ über `--wwx-contrast-l`; auf Akzent „Inhalt auf Akzent“ aus dem Design, falls vorhanden (Regeln von bumaas)
+* _NEW_: `wwx.send` für alle Klicks (Standard `./hook/refresh`), `wwx.init()` nach einem Austausch des Inhalts, `wwx.theme()` und Klasse `wwx-dark`
+* _NEW_: Rand von `body` über `--wwx-body-margin` einstellbar (Standard weiter 0)
+* _CHG_: Beim Neuladen einer HTML-Box bleibt der Inhalt unsichtbar, bis `wwx.css` geladen ist – keine riesigen Icons und kein Scrollbalken mehr
+* _CHG_: `wwx-spark accent` nutzt die Diagrammfarbe aus dem Design (`--chart-color`), falls vorhanden
+* _CHG_: Design-Leitfaden: Bedeutungen über Rollen statt Farben
+* _CHG_: Demo mit Rollenfarben und Regler für den Kontrast
 
 v1.11.20261205
 
