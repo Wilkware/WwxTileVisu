@@ -15,25 +15,28 @@ Alle Bausteine sind in [`examples/demo.html`](../../examples/demo.html) zu sehen
 
 ## 2. Farben – Bedeutung oder Bedienung
 
-Die wichtigste Regel: **Palettenfarben zeigen einen Zustand oder eine Bedeutung, die Akzentfarbe zeigt Bedienung.** Ein OK-Zustand ist grün, nicht in Akzentfarbe.
+Die wichtigste Regel: **Rollenfarben zeigen einen Zustand oder eine Bedeutung, die Akzentfarbe zeigt Bedienung.** Ein OK-Zustand ist grün, nicht in Akzentfarbe.
 
-| Rolle | Farbe | Beispiele |
-| ----- | ----- | --------- |
-| Bedienung an / gewählt | Akzent (`accent`) | Schalter an, gewählter Reiter, Stepper-Wert, „Jetzt“ |
-| Bedienung aus / nicht gewählt | Akzent `tint` | Schalter aus, anderer Reiter, Stepper „Aus“ |
-| Fehler | Rot `--wwx-red` | Fehler, Alarm, Sperrung |
-| Warnung | Gelb `--wwx-yellow` | Warnung, Baustelle |
-| Ereignis / dringlicher Hinweis | Orange `--wwx-orange` | Ereignis, „Heute“ |
-| Erfolg / OK | Grün `--wwx-green` | Erfolg, „Alles in Ordnung“ |
-| Info / Aufgabe | Blau `--wwx-blue` | Info, Hinweis, Aufgabe |
-| Neutral | Grau `--wwx-gray` | Benutzer, unbestimmt |
-| „Alle“ in Filtern | Violett `--wwx-violet` | immer violett |
-| Vergangen / unwichtig | ohne Farbe + `wwx-dim` | vorbei, offen |
+| Rolle | Klasse / Variable (ab v1.12) | Standardfarbe | Beispiele |
+| ----- | ---------------------------- | ------------- | --------- |
+| Bedienung an / gewählt | `accent` | Akzent | Schalter an, gewählter Reiter, Stepper-Wert, „Jetzt“ |
+| Bedienung aus / nicht gewählt | `accent tint` | Akzent | Schalter aus, anderer Reiter, Stepper „Aus“ |
+| Fehler | `is-error` / `--wwx-error` | Rot | Fehler, Alarm, Sperrung |
+| Warnung | `is-warning` / `--wwx-warning` | Gelb | Warnung, Baustelle |
+| Ereignis / dringlicher Hinweis | `is-event` / `--wwx-event` | Orange | Ereignis, „Heute“ |
+| Erfolg / OK | `is-ok` / `--wwx-ok` | Grün | Erfolg, „Alles in Ordnung“ |
+| Info / Aufgabe | `is-info` / `--wwx-info` | Blau | Info, Hinweis, Aufgabe |
+| Neutral | `is-neutral` / `--wwx-neutral` | Grau | Benutzer, unbestimmt |
+| „Alle“ in Filtern | `is-all` / `--wwx-all` | Violett | immer „Alle“ |
+| Vergangen / unwichtig | ohne Farbe + `wwx-dim` | – | vorbei, offen |
 
-* **Bedienung mit Bedeutung** darf eine Palettenfarbe tragen (Filter „Fehler“ rot, Gruppe „Fahrzeuge“ grün): gewählt voll, sonst dieselbe Farbe `tint`.
-* `tint` = farbige Schrift auf leicht getöntem Grund. Schrift auf Akzentgrund: `--content-color`, auf Palettengrund: weiß.
+* **Rolle statt Farbe:** Für einen Zustand die Rollen-Klasse nehmen (`is-error`), nicht die Farbe (`red`). Stellt jemand die Bedeutung um, folgt die Kachel. Die Farbklassen (`red`, `green` …) bleiben für freie Gestaltung ohne feste Bedeutung, z. B. den Frostbereich bei `wwx-range` oder „kürzer als üblich“ bei `wwx-timeline`.
+* **Bedienung mit Bedeutung** darf eine Rollenfarbe tragen (Filter „Fehler“ `is-error`, Gruppe „Fahrzeuge“ `is-ok`): gewählt voll, sonst dieselbe Rolle `tint`.
+* `tint` = farbige Schrift auf leicht getöntem Grund.
+* **Schriftfarbe:** Sie richtet sich nach dem Grund. Auf vollen Farben wird sie dunkel oder weiß, je nach Helligkeit der Farbe; auf Akzentgrund gilt „Inhalt auf Akzent“ aus dem Design der Visu (`--on-accent-color`, in der HTML-Box bei neueren Symcon-Versionen), sonst dieselbe Regel. Bei `tint` ist sie aus Farbe und Schriftfarbe gemischt, im dunklen Theme mit mehr Farbe. Eigene Farben brauchen deshalb keine eigene Schriftfarbe.
+* **Kontrast erhöhen:** `<style>:root { --wwx-contrast-l: .6; }</style>` gibt auch Rot, Grün, Blau und Grau dunkle Schrift.
 * Liegt die eigene Akzentfarbe nah an Rot oder Orange, unterscheiden sich Bedienung und Zustand über die Form: Bedienung = Knopf (`wwx-btn`, normal, 22 px hoch), Zustand = Badge (fett, klein).
-* Palettenfarben lassen sich je Kachel oder global anpassen: `<style>:root { --wwx-red: #e53935; }</style>`. Die Akzentfarbe kommt immer aus dem Theme der Visu.
+* **Anpassen:** Eine Bedeutung umstellen über die Rolle, z. B. Ereignis in Türkis: `<style>:root { --wwx-event: #1abc9c; }</style>`. Die Palettenfarben (`--wwx-red` …) nur in der Nuance ändern, nicht im Farbton, sonst steht `red` im HTML und man sieht etwas anderes. Keine Rolle auf die Akzentfarbe legen. Die Akzentfarbe kommt immer aus dem Theme der Visu.
 
 ## 3. Schrift und Texte
 
@@ -78,7 +81,7 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 ```
 
 * Maße der Visu-Knöpfe: Innenabstand 4/10 px, Radius 6 px, 11 px, normal, 22 px hoch.
-* `accent` oder Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus. Ohne Farbe = neutrale Aktion.
+* `accent`, Rolle (`is-…`) oder Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus. Ohne Farbe = neutrale Aktion.
 * `disabled` (Attribut oder Klasse): 30 %, `busy`: läuft, `error`: roter Rahmen + Tooltip.
 * Hover wie beim Aktualisieren-Knopf: alles Klickbare (Knöpfe, Filter- und Aktions-Badges) wird kräftiger hinterlegt (`tint` 22 % statt 16 %, neutral 14 % statt 8 %). Kein Hover bei gewählten (voll gefärbten), gesperrten und laufenden Elementen – auch wenn sie noch klickbar sind (Schalter an, Stepper-Wert).
 * Die Hover-Regel gilt für Bedienelemente (Knöpfe, Badges). Klickbare Tabellenzeilen (aufklappen, öffnen) bekommen keinen Hover, sonst wird eine Liste beim Überfahren unruhig.
@@ -107,8 +110,8 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 <div class="wwx-bar">
   <input class="wwx-search" type="search" data-filter="msg" placeholder="Suchen …">
   <div class="wwx-pick" data-filter="msg">
-    <span class="wwx-badge violet" data-v="">Alle 5</span>
-    <span class="wwx-badge red tint" data-v="1" data-none="Keine Fehler">Fehler 2</span>
+    <span class="wwx-badge is-all" data-v="">Alle 5</span>
+    <span class="wwx-badge is-error tint" data-v="1" data-none="Keine Fehler">Fehler 2</span>
   </div>
 </div>
 <table class="wwx tiles" data-filter-list="msg"> … <tr data-f="1" data-q="Suchtext"> … </table>
@@ -231,7 +234,7 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 
 * Kleiner Verlauf (z. B. die letzten 14 Tage) ohne Achsen. Der Server skaliert die Punkte auf die viewBox 300 × 40, y zwischen 2 und 38, damit die Linie nicht am Rand abgeschnitten wird. Das SVG streckt sich auf die Breite der Kachel.
 * `band` (Sollbereich, grün), `grid` (dünne Linie, z. B. Wochenbeginn) und `line` (Verlauf in Schriftfarbe). Nur die Linie ist Pflicht.
-* `accent` am SVG: Verlauf und Bereich in Akzentfarbe, wie die Diagramme der Visu. Einzeln über `--wwx-spark-line` und `--wwx-spark-band`, z. B. nur die Linie: `style="--wwx-spark-line: var(--accent-color)"`.
+* `accent` am SVG: Verlauf und Bereich in der Farbe der Diagramme der Visu (`--chart-color` aus dem Design, sonst Akzentfarbe). Einzeln über `--wwx-spark-line` und `--wwx-spark-band`, z. B. nur die Linie: `style="--wwx-spark-line: var(--accent-color)"`.
 * Keine Farben im SVG, die kommen aus `wwx.css`. Einzige Ausnahme ist `fill="none"` an der Linie, damit sie ohne geladenes CSS nicht schwarz gefüllt wird.
 
 ### 4.17 Zeitachse – `wwx-timeline`
@@ -251,7 +254,7 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 
 * Zeiträume auf einer gemeinsamen Achse, je Zeile eine Spur: z. B. die Batterien eines Geräts über Jahre oder die Laufzeiten einer Wärmepumpe über einen Tag. Die Lage rechnet der Server in Prozent der Achse um, immer mit `%`: Balken `--wwx-timeline-from` und `--wwx-timeline-to`, Beschriftungen `--wwx-timeline-at`.
 * Raster: `--wwx-timeline-grid` ist der Abstand der senkrechten Linien, die Achse beginnt auf einer Linie. Raster und Beschriftung sind unabhängig. In schmalen Kacheln ist die Spur nur rund 80 px breit, dort höchstens drei kurze Marken setzen (z. B. Raster alle 6 Stunden, Uhrzeiten alle 12).
-* Balken in gedimmter Schriftfarbe. Eine Palettenfarbe nur für einen Zustand oder eine Bedeutung (z. B. grün normal, orange deutlich kürzer als üblich), `accent` wie bei `wwx-spark`, eigene Farbe über `--wwx-timeline-color`. `now`: der Zeitraum läuft noch (schraffiert).
+* Balken in gedimmter Schriftfarbe. Eine Rolle (`is-…`) oder Palettenfarbe nur für einen Zustand oder eine Bedeutung (z. B. `is-ok` normal, orange deutlich kürzer als üblich), `accent` wie bei `wwx-spark`, eigene Farbe über `--wwx-timeline-color`. `now`: der Zeitraum läuft noch (schraffiert).
 * Höhe optional über `--wwx-timeline-size` (z. B. nach Laufzeit), sonst volle Höhe. Jeder Balken ist mindestens 3 px hoch und breit, auch sehr kurze Ereignisse bleiben sichtbar.
 * Hinweis: `data-tip` mit `tabindex="0"` zeigt den Text beim Überfahren und beim Antippen, ohne JavaScript. Er wandert mit der Lage des Balkens, damit er in der Kachel bleibt.
 * In einer Tabelle gehört `th.wwx-timeline-col` an die Spalte der Zeitachse: Sie bekommt 60 % der Breite, sonst nehmen lange Namen den Platz.

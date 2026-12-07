@@ -58,6 +58,8 @@
     <h1>WwxTileVisu – components</h1>
     <label><input type="checkbox" id="demo-light"> light</label>
     <label>accent <input type="color" id="demo-accent" value="#00CDAB"></label>
+    <label title="--wwx-contrast-l: dark text on colors lighter than this (default .72, increased contrast .6)">contrast
+        <input type="range" id="demo-contrast" min="0.5" max="0.85" step="0.01" value="0.72"> <span id="demo-contrast-v">0.72</span></label>
     <label>language
         <select id="demo-lang"><option value="en">en</option><option value="de">de</option></select>
     </label>
@@ -116,6 +118,13 @@
             <span class="wwx-btn green">green</span><span class="wwx-btn green tint">tint</span>
             <span class="wwx-btn blue">blue</span><span class="wwx-btn red tint">red tint</span>
             <span class="wwx-btn violet">violet</span><span class="wwx-btn gray">gray</span>
+        </div>
+        <div class="demo-row">
+            <span class="demo-cap">role colors (meaning) · event mapped to turquoise here: style="--wwx-event: #1abc9c"</span>
+            <span class="wwx-badge is-all">All</span><span class="wwx-badge is-error">Error</span>
+            <span class="wwx-badge is-event" style="--wwx-event: #1abc9c">Event</span><span class="wwx-badge is-warning">Warning</span>
+            <span class="wwx-badge is-info">Info</span><span class="wwx-badge is-ok">OK</span><span class="wwx-badge is-neutral">Neutral</span>
+            <span class="wwx-badge is-error tint">Error</span><span class="wwx-badge is-warning tint">Warning</span><span class="wwx-badge is-ok tint">OK</span>
         </div>
         <div class="demo-row">
             <span class="demo-cap">states</span>
@@ -366,7 +375,7 @@
                     setTimeout(function () {
                         ok(new Response(JSON.stringify({ok: !fail, skipped: false, message: fail ? 'Demo: error state' : 'ok'}),
                             {headers: {'Content-Type': 'application/json'}}));
-                    }, 700);
+                    }, 300);
                 });
             }
             return orig.apply(this, arguments);
@@ -395,6 +404,11 @@
     // 4. demo controls
     document.getElementById('demo-light').addEventListener('change', function (e) {
         document.documentElement.classList.toggle('light', e.target.checked);
+        if (window.wwx) wwx.theme();
+    });
+    document.getElementById('demo-contrast').addEventListener('input', function (e) {
+        document.documentElement.style.setProperty('--wwx-contrast-l', e.target.value);
+        document.getElementById('demo-contrast-v').textContent = Number(e.target.value).toFixed(2);
     });
     document.getElementById('demo-accent').addEventListener('input', function (e) {
         document.documentElement.style.setProperty('--accent-color', e.target.value);

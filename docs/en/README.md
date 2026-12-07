@@ -39,7 +39,7 @@ Table styles (`<table class="wwx ...">`):
 * Column width: `<th class="fit">` makes a column as narrow as its content (fixed width for badges, times etc.)
 
 Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red highlight), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer), `wwx-digits` (digits of equal width without other alignment, e.g. for times, since v1.10),
-`wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (neutral without color) plus `fixed` (same width), `small` (small tag) and `tint` (colored text on a light tint, e.g. for unselected filters: `<span class="wwx-badge red tint">`).
+`wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (neutral without color), since v1.12 also with the roles `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-ok`, `is-neutral`, plus `fixed` (same width), `small` (small tag) and `tint` (colored text on a light tint, e.g. for unselected filters: `<span class="wwx-badge is-error tint">`).
 
 Refresh button (since v1.5):
 
@@ -77,7 +77,7 @@ Components since v1.8:
 * `wwx-range`: bar with a marker for the current value and an optional target range (green), positions in percent via `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
   `warn` colors the marker yellow (value outside the target range), `novalue` hides it, `accent` shows the range in the accent color. Values outside the scale stay at the edge.
   Own colors per element: `--wwx-range-band` (range), `--wwx-range-mark` (marker).
-* `wwx-spark`: small history curve as SVG (`viewBox="0 0 300 40"`, y between 2 and 38) with `band` (target range), `grid` (grid line) and `line` (history in the content color); with `accent` history and range in the accent color like the charts of the visu.
+* `wwx-spark`: small history curve as SVG (`viewBox="0 0 300 40"`, y between 2 and 38) with `band` (target range), `grid` (grid line) and `line` (history in the content color); with `accent` history and range in the color of the visu charts (`--chart-color` of the design, since v1.12; otherwise the accent color).
   Own colors per element: `--wwx-spark-line`, `--wwx-spark-band`, e.g. `style="--wwx-spark-line: var(--accent-color)"`.
 
 Components since v1.9:
@@ -98,12 +98,22 @@ Components since v1.11:
 * `wwx-check`: multiple choice, toggles (`wwx-toggle`) in this group show a check mark when on. Unlike `wwx-pick` (exactly one, no check mark) this shows that several can be selected.
 * Elements with `data-refresh` and the class `disabled` no longer call the webhook.
 
+New in v1.12:
+
+* Role colors: `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` with the classes `is-all` … `is-neutral` for badges, buttons and the timeline. By default they point to the palette colors (error = red …), change them e.g. with `<style>:root { --wwx-event: #1abc9c; }</style>`. The color classes (`red` …) stay unchanged.
+* Readability: the text on solid badges and buttons follows the color (dark on light colors such as yellow and orange), with `tint` it is mixed from the color and the content color. "Increase contrast": `<style>:root { --wwx-contrast-l: .6; }</style>`. Also adjustable: `--wwx-tint-mix` (light, default 45 %) and `--wwx-tint-mix-dark` (dark, default 60 %).
+* `wwx.js` sets `wwx-dark` on `<html>` when the theme is dark (`wwx.theme()` checks again).
+* When an HTML box reloads, its content stays invisible until `wwx.css` is loaded (at most 1.5 s), so icons and buttons no longer jump around unstyled for a moment.
+* `wwx-spark accent` uses `--chart-color` of the visu design, otherwise the accent color as before.
+* Clicks go through `wwx.send(key, args)` (default as before `./hook/refresh`, result `{ok, skipped, message}`), replaceable for other ways. `wwx.init()` applies filters and relative times again after the content was replaced.
+* Margin of `body` via `--wwx-body-margin`, default still 0 (the visu sets the margins of an HTML box outside). A module tile uses it for the margins of Symcon: `:root { --wwx-body-margin: var(--margin-top) var(--margin-side) var(--margin-bottom); }`.
+
 General:
 
-* Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>`.
+* Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>` (shade only; a different hue goes through the role colors).
   The accent color always comes from the TileVisu theme (`--accent-color`).
-* Only `body { margin: 0 }` and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll` sits directly in `<body>`; all components use the prefix `wwx-`.
-* `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, text}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
+* Only the margin of `body` (0, adjustable via `--wwx-body-margin`) and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll` sits directly in `<body>`; all components use the prefix `wwx-`.
+* `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, theme, init, send, text}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
 * Component texts ("Error", "Not reachable", "2 of 5", "5 min ago" …) exist in German and English, chosen by `<html lang>` or the browser language (default English). Override single texts: `<script>wwx.text.of = 'from';</script>`.
 
 ### 2. Requirements

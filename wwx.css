@@ -26,8 +26,29 @@
     --wwx-gray: rgb(153, 154, 156);
 }
 
+/**
+ * Role colors (since v1.12): what a color means, mapped to a palette color by default.
+ * Change the meaning, not the palette: <style>:root { --wwx-event: #1abc9c; }</style>
+ * Classes is-all, is-error, is-event, is-warning, is-info, is-ok, is-neutral on badges,
+ * buttons and timeline bars use the role; the color classes (red, green ...) stay as they are.
+ */
+:root {
+    --wwx-all: var(--wwx-violet);
+    --wwx-error: var(--wwx-red);
+    --wwx-event: var(--wwx-orange);
+    --wwx-warning: var(--wwx-yellow);
+    --wwx-info: var(--wwx-blue);
+    --wwx-ok: var(--wwx-green);
+    --wwx-neutral: var(--wwx-gray);
+}
+
+/**
+ * Body margin (since v1.12): 0 by default, as the visu sets the margins of an HTML box outside the iframe.
+ * A module tile sets its margins via --wwx-body-margin, e.g.
+ * :root { --wwx-body-margin: var(--margin-top) var(--margin-side) var(--margin-bottom); }
+ */
 body {
-    margin: 0px;
+    margin: var(--wwx-body-margin, 0);
 }
 
 /* app-like scrollbar only for google chrome (pc) */
@@ -839,7 +860,7 @@ body:has(> .wwx-scroll) {
     --wwx-tint: var(--wwx-gray);
 }
 
-/* selected / on: full color, white text on palette colors, content color on accent */
+/* selected / on: full color (text color see 'Readability' below) */
 .wwx-btn.accent:not(.tint),
 .wwx-btn.green:not(.tint),
 .wwx-btn.blue:not(.tint),
@@ -860,6 +881,77 @@ body:has(> .wwx-scroll) {
 .wwx-btn.tint {
     color: var(--wwx-tint, var(--content-color));
     background-color: rgb(from var(--wwx-tint, var(--content-color)) r g b / 16%);
+}
+
+/* role classes (since v1.12): same as the color classes, but with the color of the role */
+.wwx-badge.is-all,
+.wwx-btn.is-all {
+    --wwx-tint: var(--wwx-all);
+}
+
+.wwx-badge.is-error,
+.wwx-btn.is-error {
+    --wwx-tint: var(--wwx-error);
+}
+
+.wwx-badge.is-event,
+.wwx-btn.is-event {
+    --wwx-tint: var(--wwx-event);
+}
+
+.wwx-badge.is-warning,
+.wwx-btn.is-warning {
+    --wwx-tint: var(--wwx-warning);
+}
+
+.wwx-badge.is-info,
+.wwx-btn.is-info {
+    --wwx-tint: var(--wwx-info);
+}
+
+.wwx-badge.is-ok,
+.wwx-btn.is-ok {
+    --wwx-tint: var(--wwx-ok);
+}
+
+.wwx-badge.is-neutral,
+.wwx-btn.is-neutral {
+    --wwx-tint: var(--wwx-neutral);
+}
+
+.wwx-badge:is(.is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint),
+.wwx-btn:is(.is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint) {
+    background-color: var(--wwx-tint);
+}
+
+/**
+ * Readability (since v1.12): the text follows the color instead of always being white.
+ * - Full badges and buttons: dark text on light colors, white text on dark ones
+ *   (OKLCH lightness above --wwx-contrast-l, default .72; 'increase contrast' = .6).
+ * - Accent: --on-accent-color of the visu if present (module tiles, HTML boxes in newer Symcon versions),
+ *   otherwise the same rule.
+ * - Tinted ('tint'): text mixed of the color and the content color, --wwx-tint-mix (default 45%)
+ *   on light cards, --wwx-tint-mix-dark (default 60%) on dark cards (class 'wwx-dark' from wwx.js).
+ * Example: <style>:root { --wwx-contrast-l: .6; }</style>
+ */
+.wwx-badge:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint),
+.wwx-btn:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint) {
+    color: oklch(from var(--wwx-tint) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0);
+}
+
+.wwx-badge.accent:not(.tint),
+.wwx-btn.accent:not(.tint) {
+    color: var(--on-accent-color, oklch(from var(--accent-color) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0));
+}
+
+.wwx-badge.tint,
+.wwx-btn.tint {
+    color: color-mix(in srgb, var(--wwx-tint, var(--content-color)) var(--wwx-tint-mix, 45%), var(--content-color));
+}
+
+.wwx-dark .wwx-badge.tint,
+.wwx-dark .wwx-btn.tint {
+    color: color-mix(in srgb, var(--wwx-tint, var(--content-color)) var(--wwx-tint-mix-dark, 60%), var(--content-color));
 }
 
 .wwx-btn:disabled,
@@ -1152,9 +1244,10 @@ body:has(> .wwx-scroll) {
     fill: var(--wwx-spark-band, rgb(from var(--wwx-green) r g b / 25%));
 }
 
+/* accent: like the charts of the visu, --chart-color of the design if present (since v1.12), otherwise the accent color */
 .wwx-spark.accent {
-    --wwx-spark-line: var(--accent-color);
-    --wwx-spark-band: rgb(from var(--accent-color) r g b / 25%);
+    --wwx-spark-line: var(--chart-color, var(--accent-color));
+    --wwx-spark-band: rgb(from var(--chart-color, var(--accent-color)) r g b / 25%);
 }
 
 .wwx-spark .grid {
@@ -1254,6 +1347,41 @@ body:has(> .wwx-scroll) {
     --wwx-timeline-color: var(--wwx-gray);
 }
 
+.wwx-timeline > i.is-all,
+.wwx-timeline-key.is-all {
+    --wwx-timeline-color: var(--wwx-all);
+}
+
+.wwx-timeline > i.is-error,
+.wwx-timeline-key.is-error {
+    --wwx-timeline-color: var(--wwx-error);
+}
+
+.wwx-timeline > i.is-event,
+.wwx-timeline-key.is-event {
+    --wwx-timeline-color: var(--wwx-event);
+}
+
+.wwx-timeline > i.is-warning,
+.wwx-timeline-key.is-warning {
+    --wwx-timeline-color: var(--wwx-warning);
+}
+
+.wwx-timeline > i.is-info,
+.wwx-timeline-key.is-info {
+    --wwx-timeline-color: var(--wwx-info);
+}
+
+.wwx-timeline > i.is-ok,
+.wwx-timeline-key.is-ok {
+    --wwx-timeline-color: var(--wwx-ok);
+}
+
+.wwx-timeline > i.is-neutral,
+.wwx-timeline-key.is-neutral {
+    --wwx-timeline-color: var(--wwx-neutral);
+}
+
 .wwx-timeline > i[data-tip] {
     outline: none;
 }
@@ -1319,11 +1447,11 @@ th.wwx-timeline-col {
  * data-refresh, filter badges) gets a stronger background - except selected (full color),
  * disabled and busy ones.
  */
-.wwx-btn:not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray):not(:disabled, .disabled, .busy):hover {
+.wwx-btn:not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(:disabled, .disabled, .busy):hover {
     background-color: rgb(from var(--content-color) r g b / 14%);
 }
 
-.wwx-badge:is([data-refresh], .wwx-pick[data-filter] [data-v]):not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray):not(.disabled, .busy):hover {
+.wwx-badge:is([data-refresh], .wwx-pick[data-filter] [data-v]):not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.disabled, .busy):hover {
     background-color: rgb(from var(--content-color) r g b / 16%);
 }
 

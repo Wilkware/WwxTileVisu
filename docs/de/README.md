@@ -39,7 +39,7 @@ Tabellenstile (`<table class="wwx ...">`):
 * Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
 
 Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile), `wwx-digits` (Ziffern gleich breit ohne andere Ausrichtung, z. B. für Uhrzeiten, ab v1.10),
-`wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (ohne Farbe neutral) sowie `fixed` (gleiche Breite), `small` (kleines Kennzeichen) und `tint` (farbige Schrift auf leicht getöntem Grund, z. B. für nicht gewählte Filter: `<span class="wwx-badge red tint">`).
+`wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (ohne Farbe neutral), ab v1.12 auch mit den Rollen `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-ok`, `is-neutral`, sowie `fixed` (gleiche Breite), `small` (kleines Kennzeichen) und `tint` (farbige Schrift auf leicht getöntem Grund, z. B. für nicht gewählte Filter: `<span class="wwx-badge is-error tint">`).
 
 Aktualisieren-Knopf (ab v1.5):
 
@@ -77,7 +77,7 @@ Bausteine ab v1.8:
 * `wwx-range`: Balken mit Marke für den aktuellen Wert und optionalem Sollbereich (grün), Lage in Prozent über `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
   `warn` färbt die Marke gelb (Wert außerhalb des Sollbereichs), `novalue` blendet sie aus, `accent` zeigt den Bereich in Akzentfarbe. Werte außerhalb der Skala bleiben am Rand.
   Eigene Farben je Element: `--wwx-range-band` (Bereich), `--wwx-range-mark` (Marke).
-* `wwx-spark`: kleine Verlaufskurve als SVG (`viewBox="0 0 300 40"`, y zwischen 2 und 38), mit `band` (Sollbereich), `grid` (Rasterlinie) und `line` (Verlauf in Schriftfarbe); mit `accent` Verlauf und Bereich in Akzentfarbe wie die Diagramme der Visu.
+* `wwx-spark`: kleine Verlaufskurve als SVG (`viewBox="0 0 300 40"`, y zwischen 2 und 38), mit `band` (Sollbereich), `grid` (Rasterlinie) und `line` (Verlauf in Schriftfarbe); mit `accent` Verlauf und Bereich in der Farbe der Diagramme der Visu (`--chart-color` aus dem Design, ab v1.12; sonst Akzentfarbe).
   Eigene Farben je Element: `--wwx-spark-line`, `--wwx-spark-band`, z. B. `style="--wwx-spark-line: var(--accent-color)"`.
 
 Bausteine ab v1.9:
@@ -98,12 +98,22 @@ Bausteine ab v1.11:
 * `wwx-check`: Mehrfachauswahl, Schalter (`wwx-toggle`) in dieser Gruppe zeigen ein Häkchen, wenn sie an sind. Im Unterschied zu `wwx-pick` (genau eins, ohne Häkchen) sieht man so, dass mehrere gehen.
 * Elemente mit `data-refresh` und der Klasse `disabled` rufen den Webhook nicht mehr auf.
 
+Neu in v1.12:
+
+* Rollenfarben: `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` mit den Klassen `is-all` … `is-neutral` für Badges, Knöpfe und Zeitachse. Standardmäßig zeigen sie auf die Palettenfarben (Fehler = Rot …), umstellen z. B. mit `<style>:root { --wwx-event: #1abc9c; }</style>`. Die Farbklassen (`red` …) bleiben unverändert.
+* Lesbarkeit: Die Schrift auf vollen Badges und Knöpfen richtet sich nach der Farbe (dunkel auf hellen Farben wie Gelb und Orange), bei `tint` ist sie aus Farbe und Schriftfarbe gemischt. „Kontrast erhöhen“: `<style>:root { --wwx-contrast-l: .6; }</style>`. Einstellbar sind auch `--wwx-tint-mix` (hell, Standard 45 %) und `--wwx-tint-mix-dark` (dunkel, Standard 60 %).
+* `wwx.js` setzt `wwx-dark` an `<html>`, wenn das Theme dunkel ist (`wwx.theme()` prüft neu).
+* Beim Neuladen einer HTML-Box bleibt der Inhalt unsichtbar, bis `wwx.css` geladen ist (höchstens 1,5 s). Damit springen Icons und Knöpfe nicht mehr kurz ungestylt durchs Bild.
+* `wwx-spark accent` nutzt `--chart-color` aus dem Design der Visu, sonst wie bisher die Akzentfarbe.
+* Klicks laufen über `wwx.send(key, args)` (Standard wie bisher `./hook/refresh`, Ergebnis `{ok, skipped, message}`), austauschbar für andere Wege. `wwx.init()` wendet Filter und relative Zeiten nach einem Austausch des Inhalts erneut an.
+* Rand von `body` über `--wwx-body-margin`, Standard weiter 0 (die Visu setzt die Ränder einer HTML-Box außerhalb). Eine Modul-Kachel setzt damit die Ränder von Symcon: `:root { --wwx-body-margin: var(--margin-top) var(--margin-side) var(--margin-bottom); }`.
+
 Allgemein:
 
-* Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>`.
+* Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>` (nur die Nuance; einen anderen Farbton bekommt man über die Rollenfarben).
   Die Akzentfarbe kommt immer aus dem Theme der Kachel-Visu (`--accent-color`).
-* Global wirken nur `body { margin: 0 }` und eine schmale Scrollleiste (Chrome am PC), dazu die Höhenaufteilung von `<html>` und `<body>`, wenn ein `wwx-scroll` direkt im `<body>` steht; alle Bausteine tragen das Präfix `wwx-`.
-* `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, text}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
+* Global wirken nur der Rand von `body` (0, einstellbar über `--wwx-body-margin`) und eine schmale Scrollleiste (Chrome am PC), dazu die Höhenaufteilung von `<html>` und `<body>`, wenn ein `wwx-scroll` direkt im `<body>` steht; alle Bausteine tragen das Präfix `wwx-`.
+* `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, theme, init, send, text}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
 * Texte der Bausteine („Fehler“, „Nicht erreichbar“, „2 von 5“, „vor 5 Min.“ …) gibt es auf Deutsch und Englisch, je nach `<html lang>` bzw. Browsersprache (sonst Englisch). Einzelne Texte lassen sich überschreiben: `<script>wwx.text.of = 'aus';</script>`.
 
 ### 2. Voraussetzungen

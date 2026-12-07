@@ -3,7 +3,7 @@
  *
  * Injection script for loading the stylesheet for the Tile Visu, plus small
  * helpers for tiles: refresh/action badges, stepper, browser filter and relative times.
- * Runs in its own scope; public API: window.wwx (filter, times, text) and wwxFilter().
+ * Runs in its own scope; public API: window.wwx (filter, times, theme, init, send, text) and wwxFilter().
  *
  * https://github.com/wilkware/WwxTileVisu
  *
@@ -51,7 +51,51 @@ if (!root.getAttribute('xmlns')) {
     // stylesheet from the same folder as this script (e.g. ./tile/ or ./user/...)
     var base = (document.currentScript && document.currentScript.src) ? document.currentScript.src.split('?')[0].replace(/[^\/]*$/, '') : './tile/';
     link.href = base + 'wwx.css' + (version ? '?' + version : '');
+    // hide the content until wwx.css is loaded (since v1.12), otherwise the tile is drawn
+    // without styles for a moment (huge icons, jumping layout, a wide scrollbar);
+    // never hidden for more than 1.5 s
+    var hide = document.createElement('style');
+    hide.textContent = 'html { overflow: hidden; } body { visibility: hidden; }';
+    document.head.appendChild(hide);
+    var show = function () {
+        if (hide.parentNode) hide.parentNode.removeChild(hide);
+    };
+    link.onload = show;
+    link.onerror = show;
+    setTimeout(show, 1500);
     document.head.appendChild(link);
+}
+
+// Dark theme (since v1.12): class 'wwx-dark' on <html> when the card color of the visu is dark
+// (relative luminance below 0.4); wwx.css uses it for the text of tinted badges and buttons.
+function wwxTheme() {
+    var probe = document.createElement('i');
+    probe.style.display = 'none';
+    probe.style.color = 'var(--card-color, rgb(255, 255, 255))';
+    root.appendChild(probe);
+    var rgb = (getComputedStyle(probe).color.match(/[\d.]+/g) || ['255', '255', '255']).map(Number);
+    root.removeChild(probe);
+    var lin = function (c) { c /= 255; return (c <= 0.04045) ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    var lum = 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+    root.classList.toggle('wwx-dark', lum < 0.4);
+}
+wwxTheme();
+
+// Sending a click (since v1.12): every call of the refresh switch goes through wwx.send(key, args),
+// args is a query string ('filter=1&auto=0'), the result a promise of {ok, skipped, message}.
+// Default: the WebHook ./hook/refresh as before. A module tile or another way of delivery
+// replaces it, e.g. wwx.send = function (key, args) { ... return Promise.resolve({ok: true}); };
+function wwxSendHook(key, args) {
+    return fetch('./hook/refresh?key=' + encodeURIComponent(key || '') + (args ? '&' + args : ''), {cache: 'no-cache'})
+        .then(function (r) { return r.json(); });
+}
+function wwxSend(key, args) {
+    var send = (window.wwx && (typeof window.wwx.send === 'function')) ? window.wwx.send : wwxSendHook;
+    try {
+        return Promise.resolve(send(key, args));
+    } catch (x) {
+        return Promise.reject(x);
+    }
 }
 
 // On the refresh icon 'busy' lasts at least one turn and always ends on a full turn,
@@ -71,7 +115,7 @@ function wwxBusy(el) {
 }
 
 // Refresh button (since v1.5): <button class="wwx-refresh" data-refresh="key"></button>
-// Calls the refresh switch ./hook/refresh?key=... and spins the icon while waiting
+// Calls the refresh switch (wwx.send, default ./hook/refresh?key=...) and spins the icon while waiting
 // (at least one turn, see wwxBusy).
 // The redrawn content arrives via the variable update; errors mark the button red.
 //
@@ -96,12 +140,11 @@ document.addEventListener('click', function (e) {
     }
     btn.classList.remove('error');
     var done = wwxBusy(btn);
-    fetch('./hook/refresh?key=' + encodeURIComponent(btn.getAttribute('data-refresh') || '') + (args ? '&' + args : ''), {cache: 'no-cache'})
-        .then(function (r) { return r.json(); })
+    wwxSend(btn.getAttribute('data-refresh') || '', args)
         .then(function (d) {
-            if (!d.ok) {
+            if (!d || !d.ok) {
                 btn.classList.add('error');
-                btn.title = d.message || T.error;
+                btn.title = (d && d.message) || T.error;
             }
         })
         .catch(function () {
@@ -147,13 +190,11 @@ function wwxStepSend(box) {
     var val = box.querySelector('.wwx-step-value') || box;
     var name = box.getAttribute('data-name') || 'value';
     var done = wwxBusy(val);
-    fetch('./hook/refresh?key=' + encodeURIComponent(box.getAttribute('data-refresh') || '')
-        + '&' + encodeURIComponent(name) + '=' + encodeURIComponent(box.getAttribute('data-value') || ''), {cache: 'no-cache'})
-        .then(function (r) { return r.json(); })
+    wwxSend(box.getAttribute('data-refresh') || '', encodeURIComponent(name) + '=' + encodeURIComponent(box.getAttribute('data-value') || ''))
         .then(function (d) {
-            if (!d.ok) {
+            if (!d || !d.ok) {
                 val.classList.add('error');
-                val.title = d.message || T.error;
+                val.title = (d && d.message) || T.error;
             }
         })
         .catch(function () {
@@ -267,20 +308,18 @@ document.addEventListener('keydown', function (e) {
         wwxFilter(e.target.getAttribute('data-filter'));
     }
 });
-(function () {
-    function init() {
-        var keys = {};
-        document.querySelectorAll('.wwx-pick[data-filter], .wwx-search[data-filter], [data-filter-list]').forEach(function (e) {
-            keys[e.getAttribute('data-filter') || e.getAttribute('data-filter-list')] = true;
-        });
-        Object.keys(keys).forEach(function (k) { wwxFilter(k); });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
-})();
+function wwxFilterAll() {
+    var keys = {};
+    document.querySelectorAll('.wwx-pick[data-filter], .wwx-search[data-filter], [data-filter-list]').forEach(function (e) {
+        keys[e.getAttribute('data-filter') || e.getAttribute('data-filter-list')] = true;
+    });
+    Object.keys(keys).forEach(function (k) { wwxFilter(k); });
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wwxFilterAll);
+} else {
+    wwxFilterAll();
+}
 
 // Relative times (since v1.7): the tile writes a fallback text, wwx.js keeps it current (every minute)
 //   <span data-wwx-since="1764700000">3 Tage 4 Std.</span>      duration since (e.g. uptime)
@@ -329,8 +368,15 @@ if (document.readyState === 'loading') {
 }
 setInterval(wwxTimes, 60000);
 
+// Init (since v1.12): what wwx.js does on load, again after the content of a tile was replaced
+// without reloading the page (e.g. a module tile): apply the filters and update relative times.
+function wwxInit() {
+    wwxFilterAll();
+    wwxTimes();
+}
+
 // public API
 window.wwxFilter = wwxFilter;
-window.wwx = {filter: wwxFilter, times: wwxTimes, text: T};
+window.wwx = {filter: wwxFilter, times: wwxTimes, theme: wwxTheme, init: wwxInit, send: wwxSendHook, text: T};
 
 })();

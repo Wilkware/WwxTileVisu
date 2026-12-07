@@ -15,25 +15,28 @@ All components can be seen in [`examples/demo.html`](../../examples/demo.html). 
 
 ## 2. Colors – meaning or control
 
-The most important rule: **palette colors show a state or a meaning, the accent color shows control.** An OK state is green, not accent.
+The most important rule: **role colors show a state or a meaning, the accent color shows control.** An OK state is green, not accent.
 
-| Role | Color | Examples |
-| ---- | ----- | -------- |
-| Control on / selected | accent (`accent`) | switch on, selected tab, stepper value, "Now" |
-| Control off / not selected | accent `tint` | switch off, other tab, stepper "Off" |
-| Error | red `--wwx-red` | error, alarm, blocked |
-| Warning | yellow `--wwx-yellow` | warning, roadworks |
-| Event / urgent hint | orange `--wwx-orange` | event, "Today" |
-| Success / OK | green `--wwx-green` | success, "All good" |
-| Info / task | blue `--wwx-blue` | info, hint, task |
-| Neutral | gray `--wwx-gray` | user, undetermined |
-| "All" in filters | violet `--wwx-violet` | always violet |
-| Past / unimportant | no color + `wwx-dim` | over, open |
+| Role | Class / variable (since v1.12) | Default color | Examples |
+| ---- | ------------------------------ | ------------- | -------- |
+| Control on / selected | `accent` | accent | switch on, selected tab, stepper value, "Now" |
+| Control off / not selected | `accent tint` | accent | switch off, other tab, stepper "Off" |
+| Error | `is-error` / `--wwx-error` | red | error, alarm, blocked |
+| Warning | `is-warning` / `--wwx-warning` | yellow | warning, roadworks |
+| Event / urgent hint | `is-event` / `--wwx-event` | orange | event, "Today" |
+| Success / OK | `is-ok` / `--wwx-ok` | green | success, "All good" |
+| Info / task | `is-info` / `--wwx-info` | blue | info, hint, task |
+| Neutral | `is-neutral` / `--wwx-neutral` | gray | user, undetermined |
+| "All" in filters | `is-all` / `--wwx-all` | violet | always "All" |
+| Past / unimportant | no color + `wwx-dim` | – | over, open |
 
-* **Control with meaning** may use a palette color (filter "Error" red, group "Vehicles" green): selected solid, otherwise the same color `tint`.
-* `tint` = colored text on a light tint. Text on accent: `--content-color`, on palette colors: white.
+* **Role instead of color:** for a state use the role class (`is-error`), not the color (`red`). If someone changes the meaning, the tile follows. The color classes (`red`, `green` …) stay for free design without a fixed meaning, e.g. the frost zone of `wwx-range` or "shorter than usual" in `wwx-timeline`.
+* **Control with meaning** may use a role color (filter "Error" `is-error`, group "Vehicles" `is-ok`): selected solid, otherwise the same role `tint`.
+* `tint` = colored text on a light tint.
+* **Text color:** it follows the background. On solid colors it is dark or white depending on the lightness of the color; on accent the visu's "content on accent" from the design applies (`--on-accent-color`, in an HTML box with newer Symcon versions), otherwise the same rule. With `tint` it is mixed from the color and the content color, with more color in the dark theme. Own colors therefore need no own text color.
+* **Increase contrast:** `<style>:root { --wwx-contrast-l: .6; }</style>` gives red, green, blue and gray dark text as well.
 * If your accent color is close to red or orange, control and state differ by shape: control = button (`wwx-btn`, normal weight, 22 px high), state = badge (bold, small).
-* Palette colors can be changed per tile or globally: `<style>:root { --wwx-red: #e53935; }</style>`. The accent color always comes from the visu theme.
+* **Customizing:** change a meaning through its role, e.g. events in turquoise: `<style>:root { --wwx-event: #1abc9c; }</style>`. Change palette colors (`--wwx-red` …) only in shade, not in hue, otherwise the HTML says `red` and shows something else. Never map a role to the accent color. The accent color always comes from the visu theme.
 
 ## 3. Font and texts
 
@@ -78,7 +81,7 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 ```
 
 * Size of the visu buttons: padding 4/10 px, radius 6 px, 11 px, normal weight, 22 px high.
-* `accent` or a palette color = selected/on, plus `tint` = not selected/off. Without color = neutral action.
+* `accent`, a role (`is-…`) or a palette color = selected/on, plus `tint` = not selected/off. Without color = neutral action.
 * `disabled` (attribute or class): 30 %, `busy`: running, `error`: red outline + tooltip.
 * Hover like the refresh button: everything clickable (buttons, filter and action badges) gets a stronger background (`tint` 22 % instead of 16 %, neutral 14 % instead of 8 %). No hover on selected (full color), disabled and busy elements – even if they are still clickable (switch on, stepper value).
 * The hover rule applies to controls (buttons, badges). Clickable table rows (expand, open) get no hover, otherwise a list becomes restless when moving the mouse over it.
@@ -107,8 +110,8 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 <div class="wwx-bar">
   <input class="wwx-search" type="search" data-filter="msg" placeholder="Search …">
   <div class="wwx-pick" data-filter="msg">
-    <span class="wwx-badge violet" data-v="">All 5</span>
-    <span class="wwx-badge red tint" data-v="1" data-none="No errors">Error 2</span>
+    <span class="wwx-badge is-all" data-v="">All 5</span>
+    <span class="wwx-badge is-error tint" data-v="1" data-none="No errors">Error 2</span>
   </div>
 </div>
 <table class="wwx tiles" data-filter-list="msg"> … <tr data-f="1" data-q="search text"> … </table>
@@ -230,7 +233,7 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 
 * Small history (e.g. the last 14 days) without axes. The server scales the points to the viewBox 300 × 40 with y between 2 and 38, so the line is not clipped at the edge. The SVG stretches to the width of the tile.
 * `band` (target range, green), `grid` (thin line, e.g. start of a week) and `line` (history in the content color). Only the line is required.
-* `accent` on the SVG: history and range in the accent color, like the charts of the visu. Individually via `--wwx-spark-line` and `--wwx-spark-band`, e.g. only the line: `style="--wwx-spark-line: var(--accent-color)"`.
+* `accent` on the SVG: history and range in the color of the visu charts (`--chart-color` of the design, otherwise the accent color). Individually via `--wwx-spark-line` and `--wwx-spark-band`, e.g. only the line: `style="--wwx-spark-line: var(--accent-color)"`.
 * No colors in the SVG, they come from `wwx.css`. The one exception is `fill="none"` on the line, so it is not filled black when the CSS is not loaded.
 
 ### 4.17 Timeline – `wwx-timeline`
@@ -250,7 +253,7 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 
 * Periods on a shared axis, one track per row: e.g. the batteries of a device over years or the run times of a heat pump over a day. The server converts the position to percent of the axis, always with `%`: bars `--wwx-timeline-from` and `--wwx-timeline-to`, captions `--wwx-timeline-at`.
 * Grid: `--wwx-timeline-grid` is the distance of the vertical lines, the axis starts on a line. Grid and captions are independent. In narrow tiles the track is only about 80 px wide, use at most three short captions there (e.g. grid every 6 hours, times every 12).
-* Bars in the dimmed content color. A palette color only for a state or meaning (e.g. green normal, orange clearly shorter than usual), `accent` as in `wwx-spark`, own color via `--wwx-timeline-color`. `now`: the period is still running (hatched).
+* Bars in the dimmed content color. A role (`is-…`) or palette color only for a state or meaning (e.g. `is-ok` normal, orange clearly shorter than usual), `accent` as in `wwx-spark`, own color via `--wwx-timeline-color`. `now`: the period is still running (hatched).
 * Height optional via `--wwx-timeline-size` (e.g. by run time), otherwise full height. Every bar is at least 3 px high and wide, so very short events stay visible.
 * Hint: `data-tip` with `tabindex="0"` shows the text on hover and on tap, without JavaScript. It moves with the position of the bar so it stays inside the tile.
 * In a table, put `th.wwx-timeline-col` on the column of the timeline: it gets 60 % of the width, otherwise long names take the space.
