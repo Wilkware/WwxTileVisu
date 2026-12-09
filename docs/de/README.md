@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.12.20261207-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.13.20261209-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -100,6 +100,11 @@ Bausteine ab v1.11:
 * `wwx-check`: Mehrfachauswahl, Schalter (`wwx-toggle`) in dieser Gruppe zeigen ein Häkchen, wenn sie an sind. Im Unterschied zu `wwx-pick` (genau eins, ohne Häkchen) sieht man so, dass mehrere gehen.
 * Elemente mit `data-refresh` und der Klasse `disabled` rufen den Webhook nicht mehr auf.
 
+Neu in v1.13:
+
+* `wwx-run`: runder Startknopf wie bei Skripten in der Visu (Wunsch von bumaas). Beim Ausführen dreht sich ein Bogen um den Knopf, mindestens eine Umdrehung.
+* `wwx.version` und `wwx.api`, dazu `@version` im Kopf von `wwx.js` und `wwx.css`. Jedes Release enthält `wwx.js`, `wwx.css` und das Manifest `wwx.json`.
+
 Neu in v1.12:
 
 * Rollenfarben: `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` mit den Klassen `is-all` … `is-neutral` für Badges, Knöpfe und Zeitachse. Standardmäßig zeigen sie auf die Palettenfarben (Fehler = Rot …), umstellen z. B. mit `<style>:root { --wwx-event: #1abc9c; }</style>`. Die Farbklassen (`red` …) bleiben unverändert.
@@ -149,7 +154,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.12.20261207"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.13.20261209"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -233,6 +238,14 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.13.20261209
+
+* _NEW_: Runder Startknopf `wwx-run` wie bei Skripten in der Visu (Play, `stop`, `pause`, eigenes Zeichen über `--wwx-run-icon`); beim Ausführen dreht sich ein Bogen um den Knopf, mindestens eine Umdrehung (Wunsch von bumaas)
+* _NEW_: Version und Schnittstelle abfragbar über `wwx.version` und `wwx.api`, `@version` im Kopf von `wwx.js` und `wwx.css`
+* _NEW_: Jedes GitHub-Release enthält `wwx.js`, `wwx.css` und das Manifest `wwx.json` (Version, API, Prüfsummen) für automatische Aktualisierung
+* _CHG_: Design-Leitfaden: Hauptaktion als runder Startknopf
+* _CHG_: Demo mit Startknopf in der Formular-Kachel
 
 v1.12.20261207
 

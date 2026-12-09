@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.12.20261207-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.13.20261209-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -100,6 +100,11 @@ Components since v1.11:
 * `wwx-check`: multiple choice, toggles (`wwx-toggle`) in this group show a check mark when on. Unlike `wwx-pick` (exactly one, no check mark) this shows that several can be selected.
 * Elements with `data-refresh` and the class `disabled` no longer call the webhook.
 
+New in v1.13:
+
+* `wwx-run`: round start button like for scripts in the visu (requested by bumaas). While running, an arc spins around the button, at least one turn.
+* `wwx.version` and `wwx.api`, plus `@version` in the header of `wwx.js` and `wwx.css`. Every release carries `wwx.js`, `wwx.css` and the manifest `wwx.json`.
+
 New in v1.12:
 
 * Role colors: `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` with the classes `is-all` … `is-neutral` for badges, buttons and the timeline. By default they point to the palette colors (error = red …), change them e.g. with `<style>:root { --wwx-event: #1abc9c; }</style>`. The color classes (`red` …) stay unchanged.
@@ -149,7 +154,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.12.20261207"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.13.20261209"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -233,6 +238,14 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.13.20261209
+
+* _NEW_: Round start button `wwx-run` like for scripts in the visu (play, `stop`, `pause`, own sign via `--wwx-run-icon`); while running, an arc spins around the button, at least one turn (requested by bumaas)
+* _NEW_: Version and interface available via `wwx.version` and `wwx.api`, `@version` in the header of `wwx.js` and `wwx.css`
+* _NEW_: Every GitHub release carries `wwx.js`, `wwx.css` and the manifest `wwx.json` (version, API, checksums) for automatic updates
+* _CHG_: Design guide: main action as round start button
+* _CHG_: Demo with start button in the form tile
 
 v1.12.20261207
 
