@@ -1,0 +1,61 @@
+# Attaches wwx.js, wwx.css and the manifest wwx.json to the GitHub release of a tag.
+# The toolkit reads the manifest from releases/latest/download/wwx.json and loads the
+# files from releases/download/<tag>/ (immutable, checked against sha256 and size).
+name: Release assets
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Run this workflow on a tag (select the tag under 'Use workflow from')."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - name: Build manifest
+        run: |
+          set -euo pipefail
+          js_header=$(grep -m1 -oP '@version\s+\K\S+' wwx.js)
+          css_header=$(grep -m1 -oP '@version\s+\K\S+' wwx.css)
+          version=$(grep -m1 -oP "^var VERSION = '\K[^']+" wwx.js)
+          api=$(grep -m1 -oP '^var API = \K[0-9]+' wwx.js)
+          if [ "$version" != "$js_header" ] || [ "$version" != "$css_header" ]; then
+            echo "::error::Version mismatch: VERSION=$version, wwx.js @version=$js_header, wwx.css @version=$css_header"
+            exit 1
+          fi
+          jq -n \
+            --arg name 'WwxTileVisu' \
+            --arg version "$version" \
+            --argjson api "$api" \
+            --arg tag "${GITHUB_REF_NAME}" \
+            --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg jsHash "$(sha256sum wwx.js | cut -d' ' -f1)" \
+            --argjson jsSize "$(stat -c %s wwx.js)" \
+            --arg cssHash "$(sha256sum wwx.css | cut -d' ' -f1)" \
+            --argjson cssSize "$(stat -c %s wwx.css)" \
+            '{name: $name, version: $version, api: $api, tag: $tag, date: $date,
+              files: {"wwx.js": {size: $jsSize, sha256: $jsHash},
+                      "wwx.css": {size: $cssSize, sha256: $cssHash}}}' > wwx.json
+          cat wwx.json
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          make_latest: true
+          files: |
+            wwx.js
+            wwx.css
+            wwx.json

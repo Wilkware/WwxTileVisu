@@ -56,6 +56,8 @@ Components since v1.7:
 * `wwx-btn`: button in the size of the standard visu buttons (22 px high, 11 px font, normal weight), as `<button>` or `<span>`.
   Color `accent` or a palette color = selected/on, plus `tint` = not selected/off, without color = neutral action.
   States: `disabled` (attribute or class), `busy`, `error`. Hover like the refresh button on all clickable buttons and badges, except selected, disabled and busy ones.
+* `wwx-run`: round start button like for scripts in the visu, with `data-refresh`/`data-args` like all action buttons: `<button class="wwx-run" data-refresh="clean" data-args="start=1" title="Clean"></button>`.
+  Accent color with a play sign by default, `stop` or `pause` for other signs, your own sign via `--wwx-run-icon` (SVG as mask). Colors, roles, `tint` and states as for `wwx-btn`, while `busy` an arc spins around the button where the hover ring is (at least one turn like the refresh button), size via `--wwx-run-size` (default 26 px = height of a form row).
 * `wwx-pick` (choice group, one selected, the others `tint`) and `wwx-toggle` (on = solid, off = `tint`).
 * Action badges and buttons: every element with `data-refresh="key"`, optionally `data-args="filter=1"`, calls `./hook/refresh?key=key&filter=1`.
   Inside a `wwx-pick` group or as `wwx-toggle` the badge shows the choice at once, before the tile is redrawn.
@@ -113,7 +115,9 @@ General:
 * Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>` (shade only; a different hue goes through the role colors).
   The accent color always comes from the TileVisu theme (`--accent-color`).
 * Only the margin of `body` (0, adjustable via `--wwx-body-margin`) and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll` sits directly in `<body>`; all components use the prefix `wwx-`.
-* `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, theme, init, send, text}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
+* `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, theme, init, send, text, version, api}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
+* `wwx.version` is the version of `wwx.js` and `wwx.css` (also `@version` in the header of both files), `wwx.api` the major version of the interface (`wwx`, the `wwx-…` classes, the answer `{ok, skipped, message}`). It only changes on incompatible changes.
+* Every release carries `wwx.js`, `wwx.css` and the manifest `wwx.json` (version, API, checksums) under [Releases](https://github.com/Wilkware/WwxTileVisu/releases).
 * Component texts ("Error", "Not reachable", "2 of 5", "5 min ago" …) exist in German and English, chosen by `<html lang>` or the browser language (default English). Override single texts: `<script>wwx.text.of = 'from';</script>`.
 
 ### 2. Requirements

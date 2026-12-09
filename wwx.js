@@ -3,7 +3,7 @@
  *
  * Injection script for loading the stylesheet for the Tile Visu, plus small
  * helpers for tiles: refresh/action badges, stepper, browser filter and relative times.
- * Runs in its own scope; public API: window.wwx (filter, times, theme, init, send, text) and wwxFilter().
+ * Runs in its own scope; public API: window.wwx (filter, times, theme, init, send, text, version, api) and wwxFilter().
  *
  * https://github.com/wilkware/WwxTileVisu
  *
@@ -12,10 +12,16 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
+ * @version       1.12.20261207
  *
 **/
 
 (function () {
+
+// Version of wwx.js and wwx.css (must match '@version' in both headers) and the major version of the public
+// API (window.wwx, the 'wwx-' classes, the answer {ok, skipped, message}); API only changes on breaking changes.
+var VERSION = '1.12.20261207';
+var API = 1;
 
 // UI texts (German or English by page/browser language), override in a tile e.g.: wwx.text.of = 'aus';
 var TEXTS = {
@@ -98,8 +104,8 @@ function wwxSend(key, args) {
     }
 }
 
-// On the refresh icon 'busy' lasts at least one turn and always ends on a full turn,
-// so a switch that answers within a few milliseconds is still seen to work.
+// On the refresh icon and the start button (wwx-run, since v1.13) 'busy' lasts at least one turn
+// and always ends on a full turn, so a switch that answers within a few milliseconds is still seen to work.
 // Badges, buttons and the stepper value do not spin: 'busy' ends with the answer.
 // On error 'busy' ends at once, the red state is the feedback.
 var WWX_TURN = 1000; // ms, same as the wwx-spin animation in wwx.css
@@ -107,7 +113,7 @@ function wwxBusy(el) {
     var start = Date.now();
     el.classList.add('busy');
     return function () {
-        var spins = el.classList.contains('wwx-refresh') && !el.classList.contains('error');
+        var spins = (el.classList.contains('wwx-refresh') || el.classList.contains('wwx-run')) && !el.classList.contains('error');
         setTimeout(function () {
             el.classList.remove('busy');
         }, spins ? WWX_TURN - (Date.now() - start) % WWX_TURN : 0);
@@ -377,6 +383,7 @@ function wwxInit() {
 
 // public API
 window.wwxFilter = wwxFilter;
-window.wwx = {filter: wwxFilter, times: wwxTimes, theme: wwxTheme, init: wwxInit, send: wwxSendHook, text: T};
+window.wwx = {filter: wwxFilter, times: wwxTimes, theme: wwxTheme, init: wwxInit, send: wwxSendHook, text: T,
+    version: VERSION, api: API};
 
 })();

@@ -56,6 +56,8 @@ Bausteine ab v1.7:
 * `wwx-btn`: Knopf in der Größe der Standard-Knöpfe der Visu (22 px hoch, 11 px Schrift, nicht fett), als `<button>` oder `<span>`.
   Farbe `accent` oder eine Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus, ohne Farbe = neutrale Aktion.
   Zustände: `disabled` (Attribut oder Klasse), `busy`, `error`. Hover wie beim Aktualisieren-Knopf bei allen klickbaren Knöpfen und Badges, außer gewählten, gesperrten und laufenden.
+* `wwx-run`: runder Startknopf wie bei Skripten in der Visu, mit `data-refresh`/`data-args` wie alle Aktionsknöpfe: `<button class="wwx-run" data-refresh="clean" data-args="start=1" title="Reinigen"></button>`.
+  Standard Akzentfarbe mit Play-Zeichen, `stop` bzw. `pause` für andere Zeichen, eigenes Zeichen über `--wwx-run-icon` (SVG als Maske). Farben, Rollen, `tint` und Zustände wie bei `wwx-btn`, bei `busy` dreht sich ein Bogen um den Knopf, dort wo beim Hover der Ring liegt (mindestens eine Umdrehung wie beim Aktualisieren-Knopf), Größe über `--wwx-run-size` (Standard 26 px = Höhe einer Formularzeile).
 * `wwx-pick` (Auswahlgruppe, einer gewählt, die anderen `tint`) und `wwx-toggle` (an = voll, aus = `tint`).
 * Aktions-Badges und -Knöpfe: jedes Element mit `data-refresh="schluessel"`, optional `data-args="filter=1"`, ruft `./hook/refresh?key=schluessel&filter=1` auf.
   In einer `wwx-pick`-Gruppe bzw. als `wwx-toggle` zeigt das Badge die Auswahl sofort an, bevor die Kachel neu gezeichnet wird.
@@ -113,7 +115,9 @@ Allgemein:
 * Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>` (nur die Nuance; einen anderen Farbton bekommt man über die Rollenfarben).
   Die Akzentfarbe kommt immer aus dem Theme der Kachel-Visu (`--accent-color`).
 * Global wirken nur der Rand von `body` (0, einstellbar über `--wwx-body-margin`) und eine schmale Scrollleiste (Chrome am PC), dazu die Höhenaufteilung von `<html>` und `<body>`, wenn ein `wwx-scroll` direkt im `<body>` steht; alle Bausteine tragen das Präfix `wwx-`.
-* `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, theme, init, send, text}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
+* `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, theme, init, send, text, version, api}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
+* `wwx.version` nennt die Version von `wwx.js` und `wwx.css` (steht auch als `@version` im Kopf beider Dateien), `wwx.api` die Hauptversion der Schnittstelle (`wwx`, Klassen `wwx-…`, Antwort `{ok, skipped, message}`). Sie ändert sich nur bei inkompatiblen Änderungen.
+* Zu jedem Release liegen `wwx.js`, `wwx.css` und das Manifest `wwx.json` (Version, API, Prüfsummen) unter [Releases](https://github.com/Wilkware/WwxTileVisu/releases).
 * Texte der Bausteine („Fehler“, „Nicht erreichbar“, „2 von 5“, „vor 5 Min.“ …) gibt es auf Deutsch und Englisch, je nach `<html lang>` bzw. Browsersprache (sonst Englisch). Einzelne Texte lassen sich überschreiben: `<script>wwx.text.of = 'aus';</script>`.
 
 ### 2. Voraussetzungen

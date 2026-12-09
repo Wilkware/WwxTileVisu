@@ -87,6 +87,7 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 * Die Hover-Regel gilt für Bedienelemente (Knöpfe, Badges). Klickbare Tabellenzeilen (aufklappen, öffnen) bekommen keinen Hover, sonst wird eine Liste beim Überfahren unruhig.
 * **Reine Aktionen** (◀ ▶ blättern, − +) bleiben neutral und werden am Ende gesperrt.
 * **Knöpfe mit Zustand** (z. B. „Jetzt“): Zustand erreicht = `accent`, sonst `accent tint`.
+* **Hauptaktion** (z. B. Reinigung starten): runder Startknopf `wwx-run` wie bei Skripten in der Visu, höchstens einer je Kachel. Weitere Befehle (Pause, Stopp …) bleiben `wwx-btn`. Ist der Start noch nicht möglich (z. B. kein Raum gewählt), `disabled`.
 
 ### 4.3 Schalter (an/aus)
 

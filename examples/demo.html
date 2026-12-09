@@ -133,6 +133,15 @@
             <span class="wwx-btn disabled">disabled</span>
         </div>
         <div class="demo-row">
+            <span class="demo-cap">round start button wwx-run (click: spins at least one turn) · stop, pause, color, tint · busy, error, disabled</span>
+            <button type="button" class="wwx-run" data-refresh="run" title="Start"></button>
+            <button type="button" class="wwx-run stop red" title="Stop"></button>
+            <button type="button" class="wwx-run pause tint" title="Pause"></button>
+            <button type="button" class="wwx-run busy" title="busy"></button>
+            <button type="button" class="wwx-run error" title="Error"></button>
+            <button type="button" class="wwx-run" disabled title="disabled"></button>
+        </div>
+        <div class="demo-row">
             <span class="demo-cap">stepper (sent 0.8 s after the last click, value toggles off)</span>
             <span class="wwx-step" data-refresh="demo" data-name="pre" data-values="-1,0,5,10,15,30"
                   data-labels='["Off","Start","5 min","10 min","15 min","30 min"]' data-value="5" data-off="-1" data-on="5">
@@ -353,11 +362,11 @@
             <div><span>Floor</span><div class="wwx-pick"><span class="wwx-btn accent" data-refresh="clean" data-args="floor=0">Ground floor</span><span class="wwx-btn accent tint" data-refresh="clean" data-args="floor=1">Basement</span><span class="wwx-btn accent tint" data-refresh="clean" data-args="floor=2">Attic</span></div></div>
             <div class="fill"><span>Rooms</span><div class="wwx-check"><span class="wwx-btn accent wwx-toggle" data-refresh="clean" data-args="room=0">Kitchen</span><span class="wwx-btn accent wwx-toggle" data-refresh="clean" data-args="room=1">Living</span><span class="wwx-btn accent tint wwx-toggle" data-refresh="clean" data-args="room=2">Bath</span><span class="wwx-btn accent tint wwx-toggle" data-refresh="clean" data-args="room=3">Hall</span><span class="wwx-btn accent tint wwx-toggle" data-refresh="clean" data-args="room=4">Office</span><span class="wwx-btn accent tint wwx-toggle" data-refresh="clean" data-args="room=5">Guest WC</span><span class="wwx-btn accent tint wwx-toggle" data-refresh="clean" data-args="room=6">Bedroom</span></div></div>
             <div><span>Passes</span><div class="wwx-pick"><span class="wwx-btn accent" data-refresh="clean" data-args="passes=0">1×</span><span class="wwx-btn accent tint" data-refresh="clean" data-args="passes=1">2×</span><span class="wwx-btn accent tint" data-refresh="clean" data-args="passes=2">3×</span></div></div>
-            <div><span>Start</span><div><span class="wwx-btn accent disabled" data-refresh="clean" data-args="start=1" title="Select a room first">Clean</span></div></div>
+            <div><span>Start</span><button type="button" class="wwx-run disabled" data-refresh="clean" data-args="start=1" title="Select a room first"></button></div>
             <div><span>Command</span><div><span class="wwx-btn" data-refresh="clean" data-args="cmd=0">Pause</span><span class="wwx-btn" data-refresh="clean" data-args="cmd=1">Stop</span><span class="wwx-btn" data-refresh="clean" data-args="cmd=2">Station</span><span class="wwx-btn" data-refresh="clean" data-args="cmd=3">Find</span></div></div>
             <div><span>Go to</span><div><span class="wwx-btn" data-refresh="clean" data-args="goto=0">Charging station</span><span class="wwx-btn" data-refresh="clean" data-args="goto=1">Driveway</span><span class="wwx-btn" data-refresh="clean" data-args="goto=2">Cellar door</span><span class="wwx-btn" data-refresh="clean" data-args="goto=3">Stairs</span></div></div>
         </div>
-        <div class="demo-cap">Rooms: several can be selected (check mark), fill = columns of equal width, as many as fit. Go to: moves below the caption only when it does not fit. Start is disabled and does not call the switch.</div>
+        <div class="demo-cap">Rooms: several can be selected (check mark), fill = columns of equal width, as many as fit. Go to: moves below the caption only when it does not fit. Start (round start button wwx-run) is disabled and does not call the switch.</div>
     </div>
 
 </div>

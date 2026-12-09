@@ -12,6 +12,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
+ * @version       1.12.20261207
  * 
  */
 
@@ -967,6 +968,157 @@ body:has(> .wwx-scroll) {
 .wwx-btn.error {
     outline: 1px solid var(--wwx-red);
     outline-offset: 1px;
+}
+
+/**
+ * Round start button (since v1.13) like the button of script tiles in the visu.
+ * <button class="wwx-run" data-refresh="key" data-args="start=1" title="Reinigen"></button>
+ * - accent by default, a palette color or a role (is-...) instead, plus 'tint' = off
+ * - icon: play by default, 'stop' or 'pause', or any SVG via --wwx-run-icon (mask, black = visible)
+ * - size: --wwx-run-size (default 26px = height of a form row)
+ * - busy: an arc spins around the button where the hover ring is, at least one turn like the refresh button (see wwx.js)
+ * - disabled (attribute or class): 30 %, error: red outline (wwx.js as for every data-refresh)
+ */
+.wwx-run {
+    --wwx-tint: var(--accent-color);
+    --wwx-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8.5 6v12l9.5-6z'/%3E%3C/svg%3E");
+    flex: none;
+    box-sizing: border-box;
+    width: var(--wwx-run-size, 26px);
+    height: var(--wwx-run-size, 26px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    cursor: pointer;
+    color: var(--on-accent-color, oklch(from var(--wwx-tint) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0));
+    background-color: var(--wwx-tint);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.wwx-run::before {
+    content: '';
+    width: 60%;
+    height: 60%;
+    background-color: currentColor;
+    -webkit-mask: var(--wwx-run-icon) center / contain no-repeat;
+    mask: var(--wwx-run-icon) center / contain no-repeat;
+}
+
+.wwx-run.stop {
+    --wwx-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='1.5'/%3E%3C/svg%3E");
+}
+
+.wwx-run.pause {
+    --wwx-run-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 6.5v11M15 6.5v11'/%3E%3C/svg%3E");
+}
+
+.wwx-run.green {
+    --wwx-tint: var(--wwx-green);
+}
+
+.wwx-run.blue {
+    --wwx-tint: var(--wwx-blue);
+}
+
+.wwx-run.yellow {
+    --wwx-tint: var(--wwx-yellow);
+}
+
+.wwx-run.orange {
+    --wwx-tint: var(--wwx-orange);
+}
+
+.wwx-run.red {
+    --wwx-tint: var(--wwx-red);
+}
+
+.wwx-run.violet {
+    --wwx-tint: var(--wwx-violet);
+}
+
+.wwx-run.gray {
+    --wwx-tint: var(--wwx-gray);
+}
+
+.wwx-run.is-all {
+    --wwx-tint: var(--wwx-all);
+}
+
+.wwx-run.is-error {
+    --wwx-tint: var(--wwx-error);
+}
+
+.wwx-run.is-event {
+    --wwx-tint: var(--wwx-event);
+}
+
+.wwx-run.is-warning {
+    --wwx-tint: var(--wwx-warning);
+}
+
+.wwx-run.is-info {
+    --wwx-tint: var(--wwx-info);
+}
+
+.wwx-run.is-ok {
+    --wwx-tint: var(--wwx-ok);
+}
+
+.wwx-run.is-neutral {
+    --wwx-tint: var(--wwx-neutral);
+}
+
+/* --on-accent-color only fits the accent, other colors follow the readability rule */
+.wwx-run:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral) {
+    color: oklch(from var(--wwx-tint) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0);
+}
+
+.wwx-run.tint {
+    color: color-mix(in srgb, var(--wwx-tint) var(--wwx-tint-mix, 45%), var(--content-color));
+    background-color: rgb(from var(--wwx-tint) r g b / 16%);
+}
+
+.wwx-dark .wwx-run.tint {
+    color: color-mix(in srgb, var(--wwx-tint) var(--wwx-tint-mix-dark, 60%), var(--content-color));
+}
+
+.wwx-run:not(:disabled, .disabled, .busy):hover {
+    box-shadow: 0 0 0 3px rgb(from var(--wwx-tint) r g b / 22%);
+}
+
+.wwx-run:disabled,
+.wwx-run.disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+/* one turn = WWX_TURN in wwx.js */
+.wwx-run.busy {
+    position: relative;
+    cursor: default;
+}
+
+/* arc spinning around the button, on the track of the hover ring */
+.wwx-run.busy::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    box-sizing: border-box;
+    border: 3px solid rgb(from var(--wwx-tint) r g b / 22%);
+    border-top-color: var(--wwx-tint);
+    border-radius: 50%;
+    animation: wwx-spin 1s linear infinite;
+    pointer-events: none;
+}
+
+.wwx-run.error {
+    outline: 1px solid var(--wwx-red);
+    outline-offset: 2px;
 }
 
 

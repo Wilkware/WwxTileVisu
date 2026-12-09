@@ -87,6 +87,7 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 * The hover rule applies to controls (buttons, badges). Clickable table rows (expand, open) get no hover, otherwise a list becomes restless when moving the mouse over it.
 * **Pure actions** (◀ ▶ paging, − +) stay neutral and are disabled at the end.
 * **Buttons with a state** (e.g. "Now"): state reached = `accent`, otherwise `accent tint`.
+* **Main action** (e.g. start cleaning): round start button `wwx-run` like for scripts in the visu, at most one per tile. Further commands (pause, stop …) stay `wwx-btn`. If starting is not possible yet (e.g. no room selected), `disabled`.
 
 ### 4.3 Switches (on/off)
 
