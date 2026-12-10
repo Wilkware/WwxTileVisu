@@ -261,6 +261,62 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * In einer Tabelle gehört `th.wwx-timeline-col` an die Spalte der Zeitachse: Sie bekommt 60 % der Breite, sonst nehmen lange Namen den Platz.
 * Legende: `<span class="wwx-timeline-key green">Laufzeit</span>`, z. B. in der Fußzeile. Farbe und Schraffur getrennt erklären: ein Eintrag je Farbe ohne `now`, dazu einmal `<span class="wwx-timeline-key now">läuft noch</span>`.
 
+### 4.18 Fortschrittsbalken – `wwx-progress`
+
+```html
+<div class="wwx-progress" style="--wwx-progress-value: 98%"><span>Noch 0:01 h</span><b>98 %</b></div>
+```
+
+* Für einen Ablauf mit Ende (Programm einer Waschmaschine, Ladevorgang, Download). Für einen Messwert mit Sollbereich bleibt es bei `wwx-range`.
+* Text im Balken: `<span>` links, `<b>` rechts, beide optional. Die Schrift wechselt an der Füllkante die Farbe, auf der Füllung lesbar zur Füllfarbe, daneben in Schriftfarbe.
+* Füllung in Akzentfarbe (Fortschritt ist Bedienung, kein Zustand). Eine Rolle nur, wenn der Wert etwas bedeutet, z. B. `is-ok` für „fertig“ oder `is-warning` für einen fast leeren Akku. Eigene Farben über `--wwx-progress-fill` und `--wwx-progress-text`.
+* `off`: Gerät ist aus, der Balken wird grau (`--disabled-color` der Visu), der letzte Wert bleibt stehen. `novalue`: kein Wert, Balken leer, Text gedimmt.
+* Der Wert ist eine Prozentangabe mit `%`, Werte außerhalb 0 … 100 % bleiben am Rand.
+
+### 4.19 Gerätebild – `wwx-device`
+
+```html
+<div class="wwx-device off">
+  <img src="/user/waschmaschine.png" alt="">
+  <div> … wwx-form, wwx-progress, wwx-kpi … </div>
+</div>
+```
+
+* Bild links, Inhalt rechts mit einer dünnen Trennlinie. In schmalen Kacheln (unter 280 px) rutscht das Bild über den Inhalt.
+* Der Server wählt das Bild nach dem Status (`src`). `off` zeigt es grau und gedimmt, ein Bild je Gerät reicht dann meist.
+* In einer HTML-Box muss das Bild über eine URL erreichbar sein (z. B. unter `/user/`) oder als Data-URI eingebettet werden.
+* Breite über `--wwx-device-size` (Standard 72 px).
+
+### 4.20 Objekt öffnen – `data-open`
+
+```html
+<script>wwx.objects = {program: 12345};</script>
+<span class="wwx-btn" data-open="program">Schnell/Mix</span>
+```
+
+* Öffnet das Objekt als maximierte Kachel, bei einer Variable mit Auswahl also die Liste wie „Programm wählen“. Der Knopf zeigt den aktuellen Wert.
+* Aufgebaut wie die Klicks: Im HTML stehen Schlüssel, die Zuordnung zur ID liegt dort, wo die Standardumsetzung läuft – bei `data-refresh` im Webhook auf dem Server, bei `data-open` in `wwx.objects` im Browser (`openObject()` ist eine Funktion der Visu). Das Modul schreibt die Zuordnung in `GetVisualizationTile()`, z. B. aus Eigenschaften oder Idents.
+* Eine Zahl ohne Eintrag gilt selbst als ID; Schlüssel sind trotzdem der Normalfall, dann bleibt das HTML gleich, wenn sich nur die Zuordnung ändert.
+* Nur in Modul-Kacheln (HTML-SDK `openObject()`, ab Symcon 8.2), das Objekt muss von der Startkategorie der Visu aus erreichbar sein. Sonst und bei unbekanntem Schlüssel setzt `wwx.js` das Element auf `disabled` mit Hinweis.
+
+### 4.21 Schieberegler – `wwx-slide`
+
+```html
+<div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C">
+  <span class="wwx-btn" data-step="-1">&minus;</span>
+  <input type="range" min="50" max="275" step="5" value="180">
+  <span class="wwx-btn" data-step="1">+</span>
+  <b>180 °C</b>
+</div>
+```
+
+* Für einen Wert aus einem Bereich mit fester Schrittweite (Solltemperatur, Helligkeit, Lautstärke). Für eine kurze Liste einzelner Werte oder Texte („Aus“, „5 min“) bleibt es beim Stepper `wwx-step`.
+* Der Regler rastet auf `step` ein. Beim Ziehen zeigt `<b>` den Wert, gesendet wird erst beim Loslassen – kein Aufruf je Zwischenwert.
+* Viele Stufen auf wenig Breite trifft man mit dem Finger schlecht: dann −/+ daneben für die Feinarbeit (grob ziehen, mit einem Tipp genau). Mit dem Stepper gemeinsam haben sie `data-delay`.
+* `ticks` nur bei wenigen Stufen (bis 40, z. B. Lüfterstufen 0 … 5), sonst bleiben die Marken weg.
+* Füllung in Akzentfarbe (Bedienung); eine Rolle oder Palettenfarbe nur, wenn der Wert etwas bedeutet.
+* In `wwx-form` wächst der Regler in der Zeile mit (höchstens 360 px). Der Wert hat eine feste Breite (`--wwx-slide-value`, Standard 4,5em), damit der Regler beim Ziehen nicht springt.
+
 ## 5. Technik
 
 * Variable mit Darstellung **Webinhalt**, das HTML beginnt mit dem Skript-Tag für `wwx.js` (mit Versionsangabe gegen den Browser-Cache).

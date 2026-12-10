@@ -260,6 +260,62 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * In a table, put `th.wwx-timeline-col` on the column of the timeline: it gets 60 % of the width, otherwise long names take the space.
 * Legend: `<span class="wwx-timeline-key green">Run time</span>`, e.g. in the footer. Explain color and hatching separately: one entry per color without `now`, plus once `<span class="wwx-timeline-key now">still running</span>`.
 
+### 4.18 Progress bar – `wwx-progress`
+
+```html
+<div class="wwx-progress" style="--wwx-progress-value: 98%"><span>0:01 h left</span><b>98 %</b></div>
+```
+
+* For a process with an end (program of a washing machine, charging, download). For a reading with a target range keep `wwx-range`.
+* Text inside the bar: `<span>` on the left, `<b>` on the right, both optional. The text changes its color at the edge of the fill, readable on the fill color, beside it in the content color.
+* Fill in the accent color (progress is operation, not a state). A role only when the value means something, e.g. `is-ok` for "done" or `is-warning` for an almost empty battery. Own colors via `--wwx-progress-fill` and `--wwx-progress-text`.
+* `off`: the device is off, the bar turns gray (`--disabled-color` of the visu), the last value stays. `novalue`: no value, bar empty, text dimmed.
+* The value is a percentage with `%`, values outside 0 … 100 % stay at the edge.
+
+### 4.19 Device picture – `wwx-device`
+
+```html
+<div class="wwx-device off">
+  <img src="/user/washer.png" alt="">
+  <div> … wwx-form, wwx-progress, wwx-kpi … </div>
+</div>
+```
+
+* Picture on the left, content on the right with a thin dividing line. On narrow tiles (below 280 px) the picture moves above the content.
+* The server chooses the picture by the state (`src`). `off` shows it gray and dimmed, so one picture per device is usually enough.
+* In an HTML box the picture must be reachable via a URL (e.g. below `/user/`) or embedded as data URI.
+* Width via `--wwx-device-size` (default 72 px).
+
+### 4.20 Open an object – `data-open`
+
+```html
+<script>wwx.objects = {program: 12345};</script>
+<span class="wwx-btn" data-open="program">Quick/Mix</span>
+```
+
+* Opens the object as maximized tile, for a variable with an enumeration the list like "choose program". The button shows the current value.
+* Built like the clicks: the HTML holds keys, the mapping to the ID lives where the default runs – for `data-refresh` in the webhook on the server, for `data-open` in `wwx.objects` in the browser (`openObject()` is a function of the visu). The module writes the mapping in `GetVisualizationTile()`, e.g. from properties or idents.
+* A number without an entry is taken as the ID itself; keys are still the normal case, then the HTML stays the same when only the mapping changes.
+* Only in module tiles (HTML-SDK `openObject()`, Symcon 8.2 or newer), the object must be reachable from the start category of the visu. Otherwise and with an unknown key `wwx.js` marks the element `disabled` with a hint.
+
+### 4.21 Slider – `wwx-slide`
+
+```html
+<div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C">
+  <span class="wwx-btn" data-step="-1">&minus;</span>
+  <input type="range" min="50" max="275" step="5" value="180">
+  <span class="wwx-btn" data-step="1">+</span>
+  <b>180 °C</b>
+</div>
+```
+
+* For a value from a range with a fixed step (target temperature, brightness, volume). For a short list of single values or texts ("off", "5 min") keep the stepper `wwx-step`.
+* The slider snaps to `step`. While dragging `<b>` shows the value, it is only sent on release – no call per intermediate value.
+* Many steps on little width are hard to hit with a finger: then add −/+ for the fine work (drag roughly, one tap to be exact). They share `data-delay` with the stepper.
+* `ticks` only for a few steps (up to 40, e.g. fan levels 0 … 5), otherwise the marks are left out.
+* Fill in the accent color (operation); a role or palette color only when the value means something.
+* In `wwx-form` the slider grows within the row (at most 360 px). The value has a fixed width (`--wwx-slide-value`, default 4.5em), so the slider does not jump while dragging.
+
 ## 5. Technique
 
 * Variable with the presentation **web content**, the HTML starts with the script tag for `wwx.js` (with a version against the browser cache).

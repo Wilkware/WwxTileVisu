@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.14.20261210"></script>' . $html; -->
-<script src="../wwx.js?v=1.14.20261210"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.15.20261210"></script>' . $html; -->
+<script src="../wwx.js?v=1.15.20261210"></script>
 <!-- Demo only: fonts like in the tile visualization (Poppins, digits 0-9 from Roboto);
      in a tile they come from the visualization itself, nothing is loaded from Google -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -370,6 +370,76 @@
         <div class="demo-cap">Rooms: several can be selected (check mark), fill = columns of equal width, as many as fit. Go to: moves below the caption only when it does not fit. Start (round start button wwx-run) is disabled and does not call the switch.</div>
     </div>
 
+    <!-- 12. Device tile (wish of bumaas) -->
+    <div class="demo-tile">
+        <h2>Device <small>wwx-device · wwx-progress · data-open</small></h2>
+        <div class="wwx-device" id="demo-washer">
+            <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 90'%3E%3Crect x='2' y='2' width='68' height='86' rx='6' fill='%23f2f3f5' stroke='%23c9ccd1' stroke-width='2'/%3E%3Crect x='3' y='3' width='66' height='15' rx='5' fill='%23e3e5e9'/%3E%3Ccircle cx='13' cy='10' r='3' fill='%239aa0a8'/%3E%3Crect x='34' y='7' width='28' height='6' rx='2' fill='%232c3e50'/%3E%3Ccircle cx='36' cy='52' r='24' fill='%23cfd3d9'/%3E%3Ccircle cx='36' cy='52' r='18' fill='%232f4a66'/%3E%3Cpath d='M22 56c6 6 22 6 28 0' fill='none' stroke='%237fb3e0' stroke-width='3'/%3E%3C/svg%3E">
+            <div>
+                <div class="wwx-form">
+                    <div><span>Status</span><span class="wwx-badge" id="demo-washer-state">Running</span></div>
+                    <div><span>Program</span><span class="wwx-btn" data-open="program">Quick/Mix</span></div>
+                    <div><span>Control</span><div class="wwx-pick"><span class="wwx-btn accent" data-refresh="washer" data-args="cmd=0">Start</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="cmd=1">Stop</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="cmd=2">Pause</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="cmd=3">Resume</span></div></div>
+                    <div><span>PV start</span><div class="wwx-pick"><span class="wwx-btn accent" data-refresh="washer" data-args="pv=0">Off</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="pv=1">On</span></div></div>
+                </div>
+                <div class="wwx-progress" id="demo-washer-progress" style="--wwx-progress-value: 62%"><span>0:38 h left</span><b>62 %</b></div>
+                <div class="wwx-kpi" style="--wwx-kpi-min: 80px">
+                    <div><span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16"/><circle cx="14.5" cy="12" r=".8"/></svg>Door</span><b>closed</b></div>
+                    <div><span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Power</span><b>1,950<small> W</small></b></div>
+                    <div><span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-5M3 20h18"/></svg>Energy</span><b>0.42<small> kWh</small></b></div>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row" style="margin-top: 8px"><label class="demo-cap" style="width: auto"><input type="checkbox" id="demo-washer-off"> device off (picture gray, bar gray)</label>
+            <label class="demo-cap" style="width: auto"><input type="checkbox" id="demo-washer-sdk"> simulate module tile (openObject)</label> <span class="demo-cap" style="width: auto" id="demo-washer-log"></span></div>
+        <div class="demo-cap">The server swaps the picture (src) by the state; 'off' grays it out. Program: data-open="program", mapped via wwx.objects = {program: 12345}, opens the variable as list via openObject() &ndash; only in a module tile, otherwise disabled (tick 'simulate module tile').</div>
+    </div>
+
+    <!-- 13. Sliders (wish of bumaas) -->
+    <div class="demo-tile">
+        <h2>Slider <small>wwx-slide</small></h2>
+        <div class="wwx-form">
+            <div><span>Oven</span><div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C">
+                <span class="wwx-btn" data-step="-1">&minus;</span>
+                <input type="range" min="50" max="275" step="5" value="180" aria-label="Oven">
+                <span class="wwx-btn" data-step="1">+</span>
+                <b>180 °C</b>
+            </div></div>
+            <div><span>Fan</span><div class="wwx-slide ticks" data-refresh="fan" data-name="level">
+                <input type="range" min="0" max="5" step="1" value="2" aria-label="Fan">
+                <b style="--wwx-slide-value: 1.5em">2</b>
+            </div></div>
+            <div><span>Setpoint</span><div class="wwx-slide is-warning" data-refresh="heat" data-name="set" data-unit=" °C">
+                <span class="wwx-btn" data-step="-1">&minus;</span>
+                <input type="range" min="15" max="25" step="0.5" value="21.5" aria-label="Setpoint">
+                <span class="wwx-btn" data-step="1">+</span>
+                <b>21.5 °C</b>
+            </div></div>
+            <div><span>Volume</span><div class="wwx-slide" data-refresh="vol" data-name="vol">
+                <input type="range" min="0" max="100" step="10" value="40" aria-label="Volume">
+            </div></div>
+            <div><span>Locked</span><div class="wwx-slide disabled" data-refresh="oven" data-name="temp" data-unit=" °C">
+                <input type="range" min="50" max="275" step="5" value="100" aria-label="Locked">
+                <b>100 °C</b>
+            </div></div>
+        </div>
+        <div class="demo-cap">Snaps to 'step', Fan with 'ticks', Volume without value and &minus;/+. The value follows while dragging and is sent on release; &minus;/+ and the keyboard send 0.8 s after the last change (see console).</div>
+    </div>
+
+    <!-- 14. Progress bars -->
+    <div class="demo-tile">
+        <h2>Progress <small>wwx-progress</small></h2>
+        <div class="wwx-progress" style="--wwx-progress-value: 98%"><span>0:01 h left</span><b>98 %</b></div>
+        <div class="wwx-progress" style="--wwx-progress-value: 50%"><span>Split in the text: fill edge at 50 %</span><b>50 %</b></div>
+        <div class="wwx-progress is-ok" style="--wwx-progress-value: 100%"><span>Done (is-ok)</span><b>100 %</b></div>
+        <div class="wwx-progress yellow" style="--wwx-progress-value: 70%"><span>Yellow: dark text on the fill</span><b>70 %</b></div>
+        <div class="wwx-progress is-warning" style="--wwx-progress-value: 15%"><span>Battery (is-warning)</span><b>15 %</b></div>
+        <div class="wwx-progress off" style="--wwx-progress-value: 40%"><span>Off: gray, value kept</span><b>40 %</b></div>
+        <div class="wwx-progress novalue"><span>No reading (novalue)</span><b>&ndash;</b></div>
+        <div class="wwx-progress" style="--wwx-progress-value: 30%"><span>Text only, no value on the right</span></div>
+        <div class="wwx-progress" style="--wwx-progress-value: 75%; --wwx-progress-fill: var(--wwx-blue); --wwx-progress-text: #fff"><span>Own color</span><b>75 %</b></div>
+    </div>
+
 </div>
 
 <script>
@@ -411,7 +481,24 @@
             document.querySelectorAll('.demo-tab').forEach(function (o) { o.classList.toggle('tint', o !== t); });
         });
     });
-    // 4. demo controls
+    // 4. device tile: switch the device off (in a tile the server renders 'off' by the state)
+    document.getElementById('demo-washer-off').addEventListener('change', function (e) {
+        document.getElementById('demo-washer').classList.toggle('off', e.target.checked);
+        document.getElementById('demo-washer-progress').classList.toggle('off', e.target.checked);
+        document.getElementById('demo-washer-state').textContent = e.target.checked ? 'Off' : 'Running';
+    });
+    // device tile: mapping of the open keys (a module tile writes it in GetVisualizationTile)
+    wwx.objects = {program: 12345};
+    document.getElementById('demo-washer-sdk').addEventListener('change', function (e) {
+        if (e.target.checked) {
+            window.openObject = function (id) { document.getElementById('demo-washer-log').textContent = 'openObject(' + id + ')'; };
+        } else {
+            delete window.openObject;
+            document.getElementById('demo-washer-log').textContent = '';
+        }
+        wwx.init();
+    });
+    // 5. demo controls
     document.getElementById('demo-light').addEventListener('change', function (e) {
         document.documentElement.classList.toggle('light', e.target.checked);
         if (window.wwx) wwx.theme();
