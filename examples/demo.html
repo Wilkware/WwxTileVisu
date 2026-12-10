@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.13.20261209"></script>' . $html; -->
-<script src="../wwx.js?v=1.13.20261209"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.14.20261210"></script>' . $html; -->
+<script src="../wwx.js?v=1.14.20261210"></script>
 <!-- Demo only: fonts like in the tile visualization (Poppins, digits 0-9 from Roboto);
      in a tile they come from the visualization itself, nothing is loaded from Google -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -57,6 +57,7 @@
 <div class="demo-head">
     <h1>WwxTileVisu – components</h1>
     <label><input type="checkbox" id="demo-light"> light</label>
+    <label title="Maps the roles to other colors: error turquoise, ok violet, warning pink. Everything with a meaning must change, the palette color classes must stay."><input type="checkbox" id="demo-roles"> test roles</label>
     <label>accent <input type="color" id="demo-accent" value="#00CDAB"></label>
     <label title="--wwx-contrast-l: dark text on colors lighter than this (default .72, increased contrast .6)">contrast
         <input type="range" id="demo-contrast" min="0.5" max="0.85" step="0.01" value="0.72"> <span id="demo-contrast-v">0.72</span></label>
@@ -75,10 +76,10 @@
             <div class="wwx-bar sticky">
                 <input class="wwx-search" type="search" data-filter="demo" placeholder="Search …">
                 <div class="wwx-pick" data-filter="demo">
-                    <span class="wwx-badge violet" data-v="">All 5</span>
-                    <span class="wwx-badge red tint" data-v="err" data-none="No errors">Error 1</span>
-                    <span class="wwx-badge yellow tint" data-v="warn" data-none="No warnings">Warning 2</span>
-                    <span class="wwx-badge blue tint" data-v="info" data-none="No info">Info 2</span>
+                    <span class="wwx-badge is-all" data-v="">All 5</span>
+                    <span class="wwx-badge is-error tint" data-v="err" data-none="No errors">Error 1</span>
+                    <span class="wwx-badge is-warning tint" data-v="warn" data-none="No warnings">Warning 2</span>
+                    <span class="wwx-badge is-info tint" data-v="info" data-none="No info">Info 2</span>
                 </div>
             </div>
             <table class="wwx tiles wwx-tr3" data-filter-list="demo">
@@ -414,6 +415,14 @@
     document.getElementById('demo-light').addEventListener('change', function (e) {
         document.documentElement.classList.toggle('light', e.target.checked);
         if (window.wwx) wwx.theme();
+    });
+    // test roles: every state follows its role, the color classes (red, green ...) keep the palette color
+    var demoRoles = {'--wwx-error': '#00FBFF', '--wwx-ok': '#8619E6', '--wwx-warning': '#E91E63'};
+    document.getElementById('demo-roles').addEventListener('change', function (e) {
+        Object.keys(demoRoles).forEach(function (k) {
+            if (e.target.checked) document.documentElement.style.setProperty(k, demoRoles[k]);
+            else document.documentElement.style.removeProperty(k);
+        });
     });
     document.getElementById('demo-contrast').addEventListener('input', function (e) {
         document.documentElement.style.setProperty('--wwx-contrast-l', e.target.value);

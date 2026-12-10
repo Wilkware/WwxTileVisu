@@ -12,7 +12,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.13.20261209
+ * @version       1.14.20261210
  * 
  */
 
@@ -32,6 +32,7 @@
  * Change the meaning, not the palette: <style>:root { --wwx-event: #1abc9c; }</style>
  * Classes is-all, is-error, is-event, is-warning, is-info, is-ok, is-neutral on badges,
  * buttons and timeline bars use the role; the color classes (red, green ...) stay as they are.
+ * The error state of refresh button, badge, button and start button uses --wwx-error as well.
  */
 :root {
     --wwx-all: var(--wwx-violet);
@@ -430,7 +431,7 @@ body:has(> .wwx-scroll) {
 
 .wwx-alert {
     font-weight: 600;
-    color: var(--wwx-red);
+    color: var(--wwx-error);
 }
 
 .wwx-note {
@@ -469,14 +470,6 @@ body:has(> .wwx-scroll) {
     padding: 0 5px;
     border-radius: 4px;
     font-size: 9px;
-}
-
-.wwx-badge.green,
-.wwx-badge.blue,
-.wwx-badge.yellow,
-.wwx-badge.orange,
-.wwx-badge.red {
-    color: rgb(255, 255, 255);
 }
 
 .wwx-badge.green {
@@ -560,8 +553,8 @@ body:has(> .wwx-scroll) {
 }
 
 .wwx-refresh.error {
-    color: var(--wwx-red);
-    background-color: color-mix(in srgb, var(--wwx-red) 12%, transparent);
+    color: var(--wwx-error);
+    background-color: color-mix(in srgb, var(--wwx-error) 12%, transparent);
 }
 
 @keyframes wwx-spin {
@@ -605,7 +598,6 @@ body:has(> .wwx-scroll) {
  * - tint: colored text on a light tint of the badge color (e.g. inactive filter)
  */
 .wwx-badge.violet {
-    color: rgb(255, 255, 255);
     background-color: var(--wwx-violet);
 }
 
@@ -644,8 +636,8 @@ body:has(> .wwx-scroll) {
  *
  * <div class="wwx-bar">
  *   <div class="wwx-pick">            radio group: one selected, others 'tint'
- *     <span class="wwx-badge violet" data-refresh="key" data-args="filter=0">Alle</span>
- *     <span class="wwx-badge red tint" data-refresh="key" data-args="filter=1">Fehler</span>
+ *     <span class="wwx-badge is-all" data-refresh="key" data-args="filter=0">Alle</span>
+ *     <span class="wwx-badge is-error tint" data-refresh="key" data-args="filter=1">Fehler</span>
  *   </div>
  *   <div>                             toggles: on = full, off = 'tint'
  *     <span class="wwx-badge blue wwx-toggle" data-refresh="key" data-args="auto=0">Auto</span>
@@ -659,7 +651,6 @@ body:has(> .wwx-scroll) {
 
 /* defined after 'tint', so only when not tinted */
 .wwx-badge.gray:not(.tint) {
-    color: rgb(255, 255, 255);
     background-color: var(--wwx-gray);
 }
 
@@ -685,7 +676,7 @@ body:has(> .wwx-scroll) {
 }
 
 .wwx-badge.error {
-    outline: 1px solid var(--wwx-red);
+    outline: 1px solid var(--wwx-error);
     outline-offset: 1px;
 }
 
@@ -705,7 +696,7 @@ body:has(> .wwx-scroll) {
 }
 
 /**
- * Status hint with a check in a green circle (since v1.7), e.g. instead of an
+ * Status hint with a check in a circle in the ok color (since v1.7, role --wwx-ok since v1.14), e.g. instead of an
  * empty table on status tiles: <div class="wwx-state"><span>Alles in Ordnung</span>
  * <span class="wwx-sub">Keine Meldungen</span></div>
  */
@@ -725,8 +716,10 @@ body:has(> .wwx-scroll) {
     height: 48px;
     margin-bottom: 6px;
     border-radius: 50%;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2358A906' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 24px no-repeat,
-        rgb(88 169 6 / 15%);
+    background-color: var(--wwx-ok);
+    /* check solid, circle as a light tint of the same color (mask layers add up) */
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 24px no-repeat, linear-gradient(rgb(0 0 0 / 15%), rgb(0 0 0 / 15%));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 24px no-repeat, linear-gradient(rgb(0 0 0 / 15%), rgb(0 0 0 / 15%));
 }
 
 /* badges in a bar group centered (a 'fixed' badge has no margin and was stretched, text at the top) */
@@ -807,7 +800,7 @@ body:has(> .wwx-scroll) {
  * (EPG bar): padding 4px 10px, radius 6px, 11px, normal weight, height 22px.
  * <button class="wwx-btn">Jetzt</button> or <span class="wwx-btn accent">Spieltag</span>
  * - accent (or a palette color): selected / on, plus 'tint': not selected / off
- * - disabled (attribute or class): 30 %, busy: 60 %, error: red outline
+ * - disabled (attribute or class): 30 %, busy: 60 %, error: outline in the error color
  */
 .wwx-btn {
     display: inline-block;
@@ -966,7 +959,7 @@ body:has(> .wwx-scroll) {
 }
 
 .wwx-btn.error {
-    outline: 1px solid var(--wwx-red);
+    outline: 1px solid var(--wwx-error);
     outline-offset: 1px;
 }
 
@@ -977,7 +970,7 @@ body:has(> .wwx-scroll) {
  * - icon: play by default, 'stop' or 'pause', or any SVG via --wwx-run-icon (mask, black = visible)
  * - size: --wwx-run-size (default 26px = height of a form row)
  * - busy: an arc spins around the button where the hover ring is, at least one turn like the refresh button (see wwx.js)
- * - disabled (attribute or class): 30 %, error: red outline (wwx.js as for every data-refresh)
+ * - disabled (attribute or class): 30 %, error: outline in the error color (wwx.js as for every data-refresh)
  */
 .wwx-run {
     --wwx-tint: var(--accent-color);
@@ -1117,7 +1110,7 @@ body:has(> .wwx-scroll) {
 }
 
 .wwx-run.error {
-    outline: 1px solid var(--wwx-red);
+    outline: 1px solid var(--wwx-error);
     outline-offset: 2px;
 }
 
@@ -1343,7 +1336,7 @@ body:has(> .wwx-scroll) {
     left: clamp(0%, var(--wwx-range-from, 0%), 100%);
     right: clamp(0%, calc(100% - var(--wwx-range-to, 0%)), 100%);
     border-radius: 4px;
-    background-color: var(--wwx-range-band, rgb(from var(--wwx-green) r g b / 35%));
+    background-color: var(--wwx-range-band, rgb(from var(--wwx-ok) r g b / 35%));
 }
 
 .wwx-range.accent {
@@ -1363,7 +1356,7 @@ body:has(> .wwx-scroll) {
 }
 
 .wwx-range.warn::after {
-    background-color: var(--wwx-yellow);
+    background-color: var(--wwx-warning);
 }
 
 .wwx-range.novalue::after {
@@ -1372,7 +1365,7 @@ body:has(> .wwx-scroll) {
 
 /**
  * Sparkline (since v1.8): small history curve as inline SVG, colors only from here;
- * line in the content color, band green (ok state); 'accent' = line and band in the accent color.
+ * line in the content color, band in the ok color (role --wwx-ok); 'accent' = line and band in the accent color.
  * Own colors per element: --wwx-spark-line, --wwx-spark-band
  * <svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none">
  *   <rect class="band" x="0" y="8" width="300" height="14"/>      target range (optional)
@@ -1393,7 +1386,7 @@ body:has(> .wwx-scroll) {
 }
 
 .wwx-spark .band {
-    fill: var(--wwx-spark-band, rgb(from var(--wwx-green) r g b / 25%));
+    fill: var(--wwx-spark-band, rgb(from var(--wwx-ok) r g b / 25%));
 }
 
 /* accent: like the charts of the visu, --chart-color of the design if present (since v1.12), otherwise the accent color */

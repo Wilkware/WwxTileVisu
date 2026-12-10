@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.13.20261209-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.14.20261210-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -38,13 +38,13 @@ Tabellenstile (`<table class="wwx ...">`):
   Poppins hat keine gleich breiten Ziffern, `tabular-nums` allein wirkt dort nicht. Eine andere Grundschrift lässt sich über `--wwx-font` angeben.
 * Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
 
-Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (rote Hervorhebung), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile), `wwx-digits` (Ziffern gleich breit ohne andere Ausrichtung, z. B. für Uhrzeiten, ab v1.10),
+Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (Hervorhebung in Fehlerfarbe), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile), `wwx-digits` (Ziffern gleich breit ohne andere Ausrichtung, z. B. für Uhrzeiten, ab v1.10),
 `wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (ohne Farbe neutral), ab v1.12 auch mit den Rollen `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-ok`, `is-neutral`, sowie `fixed` (gleiche Breite), `small` (kleines Kennzeichen) und `tint` (farbige Schrift auf leicht getöntem Grund, z. B. für nicht gewählte Filter: `<span class="wwx-badge is-error tint">`).
 
 Aktualisieren-Knopf (ab v1.5):
 
 * `<button type="button" class="wwx-refresh" data-refresh="schluessel"></button>`: kleiner Knopf mit Kreispfeil (CSS-Maske, kein SVG im HTML).
-  Ein Klick ruft `./hook/refresh?key=schluessel` auf (JSON-Antwort `{ok, skipped, message}`); währenddessen dreht sich der Pfeil (`busy`, mindestens eine volle Umdrehung), bei Fehler hält er sofort an und wird rot (`error`, Meldung als Tooltip).
+  Ein Klick ruft `./hook/refresh?key=schluessel` auf (JSON-Antwort `{ok, skipped, message}`); währenddessen dreht sich der Pfeil (`busy`, mindestens eine volle Umdrehung), bei Fehler hält er sofort an und zeigt die Fehlerfarbe (`error`, Rolle `--wwx-error`, Meldung als Tooltip).
   Der Knopf lädt die Kachel nicht selbst neu: Der Webhook startet das Skript, das die HTML-Variable neu schreibt, und die Kachel zeigt den neuen Inhalt über die Variablenänderung.
   Den Webhook stellt man selbst bereit, siehe [Webhook einrichten](#webhook-einrichten).
 * `wwx-foot` (Fußzeile, bleibt beim Scrollen unten stehen): `<div class="wwx-foot"><span class="wwx-time">Stand …</span><button class="wwx-refresh" …></button></div>` – Knopf klein rechts neben dem Stand.
@@ -71,13 +71,13 @@ Bausteine ab v1.7:
   Mindestbreite je Karte über `style="--wwx-kpi-min: 100px"` (Standard 120 px).
 * Relative Zeiten: `<span data-wwx-ago="1764700000">vor 5 Min.</span>`, `data-wwx-until` („in 20 Min.“, „morgen 06:00“) und `data-wwx-since` (Dauer, z. B. Laufzeit „3 Tage 4 Std.“).
   Werte sind Unix-Zeitstempel in Sekunden; die Kachel schreibt einen Ersatztext, `wwx.js` hält ihn jede Minute aktuell.
-* `wwx-state`: Statushinweis mit grünem Haken im Kreis (z. B. „Alles in Ordnung“ statt leerer Tabelle), `wwx-search` (Suchfeld), `wwx-hide`.
+* `wwx-state`: Statushinweis mit Haken im Kreis in OK-Farbe (`--wwx-ok`) (z. B. „Alles in Ordnung“ statt leerer Tabelle), `wwx-search` (Suchfeld), `wwx-hide`.
 
 Bausteine ab v1.8:
 
 * `wwx-label`: Zeile mit Beschriftung links (gedimmt, Zusatz in `<i>`) und Wert `<b>` rechts (Einheit in `<small>` wie bei `wwx-kpi`), z. B. über einem Balken oder einer Kurve.
-* `wwx-range`: Balken mit Marke für den aktuellen Wert und optionalem Sollbereich (grün), Lage in Prozent über `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
-  `warn` färbt die Marke gelb (Wert außerhalb des Sollbereichs), `novalue` blendet sie aus, `accent` zeigt den Bereich in Akzentfarbe. Werte außerhalb der Skala bleiben am Rand.
+* `wwx-range`: Balken mit Marke für den aktuellen Wert und optionalem Sollbereich (OK-Farbe `--wwx-ok`), Lage in Prozent über `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
+  `warn` färbt die Marke in Warnfarbe `--wwx-warning` (Wert außerhalb des Sollbereichs), `novalue` blendet sie aus, `accent` zeigt den Bereich in Akzentfarbe. Werte außerhalb der Skala bleiben am Rand.
   Eigene Farben je Element: `--wwx-range-band` (Bereich), `--wwx-range-mark` (Marke).
 * `wwx-spark`: kleine Verlaufskurve als SVG (`viewBox="0 0 300 40"`, y zwischen 2 und 38), mit `band` (Sollbereich), `grid` (Rasterlinie) und `line` (Verlauf in Schriftfarbe); mit `accent` Verlauf und Bereich in der Farbe der Diagramme der Visu (`--chart-color` aus dem Design, ab v1.12; sonst Akzentfarbe).
   Eigene Farben je Element: `--wwx-spark-line`, `--wwx-spark-band`, z. B. `style="--wwx-spark-line: var(--accent-color)"`.
@@ -99,6 +99,10 @@ Bausteine ab v1.11:
   Passen die Elemente nicht neben die Beschriftung, rutschen sie darunter und brechen um, immer rechtsbündig; `fill` an der Zeile setzt sie unter der Beschriftung in gleich breite Spalten über die ganze Breite, alle Zeilen nutzen dieselben Spalten (so viele wie passen, passt sich also selbst an das Gerät an; Spalte mindestens `--wwx-form-min`, Standard 72 px).
 * `wwx-check`: Mehrfachauswahl, Schalter (`wwx-toggle`) in dieser Gruppe zeigen ein Häkchen, wenn sie an sind. Im Unterschied zu `wwx-pick` (genau eins, ohne Häkchen) sieht man so, dass mehrere gehen.
 * Elemente mit `data-refresh` und der Klasse `disabled` rufen den Webhook nicht mehr auf.
+
+Neu in v1.14:
+
+* Zustände folgen den Rollenfarben: Fehler (`error` an Knöpfen und Badges, `wwx-alert`) in `--wwx-error`, OK (`wwx-state`, Sollbereich von `wwx-range` und `wwx-spark`) in `--wwx-ok`, `wwx-range warn` in `--wwx-warning`.
 
 Neu in v1.13:
 
@@ -154,7 +158,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.13.20261209"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.14.20261210"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -169,7 +173,7 @@ Nur nötig, wenn der Aktualisieren-Knopf `wwx-refresh`, Aktions-Badges/-Knöpfe 
    Nutzt die Kachel `data-args` oder einen Stepper, unter `args` je Parametername die erlaubten Werte angeben.
 2. In der Instanz _WebHook Control_ (Kern Instanzen) einen Hook `/hook/refresh` anlegen und als Ziel dieses Skript wählen. Der Pfad ist in `wwx.js` fest vorgegeben.
 3. Im HTML der Kachel den Knopf mit dem passenden Schlüssel ausgeben, z. B. `<button type="button" class="wwx-refresh" data-refresh="wetter"></button>`
-   oder `<span class="wwx-badge red tint" data-refresh="meldungen" data-args="filter=1">Fehler</span>`.
+   oder `<span class="wwx-badge is-error tint" data-refresh="meldungen" data-args="filter=1">Fehler</span>`.
 
 ```php
 <?php
@@ -224,7 +228,7 @@ Antwort an `wwx.js`:
 
 | Feld      | Bedeutung |
 | --------- | --------- |
-| `ok`      | `false` färbt den Knopf rot, `message` erscheint als Tooltip. |
+| `ok`      | `false` färbt den Knopf in der Fehlerfarbe (`--wwx-error`), `message` erscheint als Tooltip. |
 | `skipped` | `true`, wenn das Skript wegen der Sperrzeit nicht gestartet wurde. Das ist kein Fehler, die Daten sind ja gerade erst frisch (`ok` bleibt `true`). |
 | `message` | Kurzer Text, z. B. für den Tooltip im Fehlerfall. |
 
@@ -238,6 +242,13 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.14.20261210
+
+* _CHG_: Fehlerzustände (`error`) von Aktualisieren-Knopf, Badge, Knopf und Startknopf sowie `wwx-alert` in der Rollenfarbe Fehler (`--wwx-error`)
+* _CHG_: `wwx-state`, Sollbereich von `wwx-range` und `wwx-spark` in der Rollenfarbe OK (`--wwx-ok`), Marke `warn` in der Rollenfarbe Warnung (`--wwx-warning`)
+* _CHG_: Demo mit Schalter zum Testen der Rollenfarben, Filter mit Rollen statt Farben
+* _FIX_: Haken bei `wwx-state` folgt der Farbpalette (war fest im SVG)
 
 v1.13.20261209
 

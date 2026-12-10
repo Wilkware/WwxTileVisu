@@ -42,7 +42,7 @@ The most important rule: **role colors show a state or a meaning, the accent col
 
 * Bars, buttons and badges: **11 px**. Controls never inherit the larger base font of the tile.
 * **Controls are not bold** (like the standard visu buttons). State badges bold, input values bold, search text normal.
-* Sub line: `wwx-sub` (small, dimmed). Times and timestamp: `wwx-time`. Past items: `wwx-dim`. Red highlight: `wwx-alert`.
+* Sub line: `wwx-sub` (small, dimmed). Times and timestamp: `wwx-time`. Past items: `wwx-dim`. Highlight in the error color: `wwx-alert`.
 * Texts from `wwx.js` come from `wwx.text` (de/en by `<html lang>` or browser language) and can be overridden (`wwx.text.of = 'from';`). The tile's own texts are written by the script.
 
 ## 4. Components
@@ -82,7 +82,7 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 
 * Size of the visu buttons: padding 4/10 px, radius 6 px, 11 px, normal weight, 22 px high.
 * `accent`, a role (`is-…`) or a palette color = selected/on, plus `tint` = not selected/off. Without color = neutral action.
-* `disabled` (attribute or class): 30 %, `busy`: running, `error`: red outline + tooltip.
+* `disabled` (attribute or class): 30 %, `busy`: running, `error`: outline in the error color (`--wwx-error`) + tooltip.
 * Hover like the refresh button: everything clickable (buttons, filter and action badges) gets a stronger background (`tint` 22 % instead of 16 %, neutral 14 % instead of 8 %). No hover on selected (full color), disabled and busy elements – even if they are still clickable (switch on, stepper value).
 * The hover rule applies to controls (buttons, badges). Clickable table rows (expand, open) get no hover, otherwise a list becomes restless when moving the mouse over it.
 * **Pure actions** (◀ ▶ paging, − +) stay neutral and are disabled at the end.
@@ -216,7 +216,7 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 ```
 
 * For a measured value with a target range (soil moisture, fertilizer, humidity, state of charge). The server converts value and limits into percent of its scale, always with `%`.
-* The target range is a state and therefore green (`--wwx-green`), the marker uses the content color. `warn`: value outside the target range, marker yellow. Values outside the scale stay at the edge.
+* The target range is a state and therefore in the ok color (`--wwx-ok`), the marker uses the content color. `warn`: value outside the target range, marker in the warning color (`--wwx-warning`). Values outside the scale stay at the edge.
 * `accent`: range in the accent color when it does not show an ok state but e.g. a configured time window or a selected range.
 * Own colors per element via `--wwx-range-band` and `--wwx-range-mark`, e.g. a danger zone (frost, overheating) in red: `style="… --wwx-range-band: rgb(from var(--wwx-red) r g b / 35%)"`. The rules from section 2 still apply.
 * `--wwx-range-from` and `--wwx-range-to` belong together; without both the bar only shows the marker. Without a reading set `novalue`, otherwise the marker sits at 0.
@@ -233,7 +233,7 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 ```
 
 * Small history (e.g. the last 14 days) without axes. The server scales the points to the viewBox 300 × 40 with y between 2 and 38, so the line is not clipped at the edge. The SVG stretches to the width of the tile.
-* `band` (target range, green), `grid` (thin line, e.g. start of a week) and `line` (history in the content color). Only the line is required.
+* `band` (target range in the ok color), `grid` (thin line, e.g. start of a week) and `line` (history in the content color). Only the line is required.
 * `accent` on the SVG: history and range in the color of the visu charts (`--chart-color` of the design, otherwise the accent color). Individually via `--wwx-spark-line` and `--wwx-spark-band`, e.g. only the line: `style="--wwx-spark-line: var(--accent-color)"`.
 * No colors in the SVG, they come from `wwx.css`. The one exception is `fill="none"` on the line, so it is not filled black when the CSS is not loaded.
 

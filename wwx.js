@@ -12,7 +12,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.13.20261209
+ * @version       1.14.20261210
  *
 **/
 
@@ -20,7 +20,7 @@
 
 // Version of wwx.js and wwx.css (must match '@version' in both headers) and the major version of the public
 // API (window.wwx, the 'wwx-' classes, the answer {ok, skipped, message}); API only changes on breaking changes.
-var VERSION = '1.13.20261209';
+var VERSION = '1.14.20261210';
 var API = 1;
 
 // UI texts (German or English by page/browser language), override in a tile e.g.: wwx.text.of = 'aus';
@@ -107,7 +107,7 @@ function wwxSend(key, args) {
 // On the refresh icon and the start button (wwx-run, since v1.13) 'busy' lasts at least one turn
 // and always ends on a full turn, so a switch that answers within a few milliseconds is still seen to work.
 // Badges, buttons and the stepper value do not spin: 'busy' ends with the answer.
-// On error 'busy' ends at once, the red state is the feedback.
+// On error 'busy' ends at once, the error state is the feedback.
 var WWX_TURN = 1000; // ms, same as the wwx-spin animation in wwx.css
 function wwxBusy(el) {
     var start = Date.now();
@@ -123,7 +123,7 @@ function wwxBusy(el) {
 // Refresh button (since v1.5): <button class="wwx-refresh" data-refresh="key"></button>
 // Calls the refresh switch (wwx.send, default ./hook/refresh?key=...) and spins the icon while waiting
 // (at least one turn, see wwxBusy).
-// The redrawn content arrives via the variable update; errors mark the button red.
+// The redrawn content arrives via the variable update; errors mark the button in the error color.
 //
 // Action badges (since v1.7): every element with data-refresh, optional data-args
 //   <span class="wwx-badge red tint" data-refresh="key" data-args="filter=1">Fehler</span>

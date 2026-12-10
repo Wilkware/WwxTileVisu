@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.13.20261209-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.14.20261210-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -38,13 +38,13 @@ Table styles (`<table class="wwx ...">`):
   Poppins has no digits of equal width, `tabular-nums` alone does nothing there. Another base font can be set via `--wwx-font`.
 * Column width: `<th class="fit">` makes a column as narrow as its content (fixed width for badges, times etc.)
 
-Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (red highlight), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer), `wwx-digits` (digits of equal width without other alignment, e.g. for times, since v1.10),
+Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (highlight in the error color), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer), `wwx-digits` (digits of equal width without other alignment, e.g. for times, since v1.10),
 `wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (neutral without color), since v1.12 also with the roles `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-ok`, `is-neutral`, plus `fixed` (same width), `small` (small tag) and `tint` (colored text on a light tint, e.g. for unselected filters: `<span class="wwx-badge is-error tint">`).
 
 Refresh button (since v1.5):
 
 * `<button type="button" class="wwx-refresh" data-refresh="key"></button>`: small button with a circular arrow (CSS mask, no SVG in the HTML).
-  A click calls `./hook/refresh?key=key` (JSON response `{ok, skipped, message}`); meanwhile the arrow spins (`busy`, at least one full turn), on error it stops at once and turns red (`error`, message as tooltip).
+  A click calls `./hook/refresh?key=key` (JSON response `{ok, skipped, message}`); meanwhile the arrow spins (`busy`, at least one full turn), on error it stops at once and shows the error color (`error`, role `--wwx-error`, message as tooltip).
   The button does not reload the tile itself: the webhook starts the script that rewrites the HTML variable, and the tile shows the new content via the variable update.
   You provide the webhook yourself, see [Set up the webhook](#set-up-the-webhook).
 * `wwx-foot` (footer, stays at the bottom while scrolling): `<div class="wwx-foot"><span class="wwx-time">Updated …</span><button class="wwx-refresh" …></button></div>` – small button right of the timestamp.
@@ -71,13 +71,13 @@ Components since v1.7:
   Minimum card width via `style="--wwx-kpi-min: 100px"` (default 120 px).
 * Relative times: `<span data-wwx-ago="1764700000">5 min ago</span>`, `data-wwx-until` ("in 20 min", "tomorrow 06:00") and `data-wwx-since` (duration, e.g. uptime "3 days 4 h").
   Values are unix timestamps in seconds; the tile writes a fallback text, `wwx.js` keeps it current every minute.
-* `wwx-state`: status hint with a green check in a circle (e.g. "All good" instead of an empty table), `wwx-search` (search field), `wwx-hide`.
+* `wwx-state`: status hint with a check in a circle in the ok color (`--wwx-ok`) (e.g. "All good" instead of an empty table), `wwx-search` (search field), `wwx-hide`.
 
 Components since v1.8:
 
 * `wwx-label`: line with a caption on the left (dimmed, addition in `<i>`) and the value `<b>` on the right (unit in `<small>` as in `wwx-kpi`), e.g. above a bar or a curve.
-* `wwx-range`: bar with a marker for the current value and an optional target range (green), positions in percent via `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
-  `warn` colors the marker yellow (value outside the target range), `novalue` hides it, `accent` shows the range in the accent color. Values outside the scale stay at the edge.
+* `wwx-range`: bar with a marker for the current value and an optional target range (ok color `--wwx-ok`), positions in percent via `--wwx-range-from`, `--wwx-range-to`, `--wwx-range-value`.
+  `warn` colors the marker in the warning color `--wwx-warning` (value outside the target range), `novalue` hides it, `accent` shows the range in the accent color. Values outside the scale stay at the edge.
   Own colors per element: `--wwx-range-band` (range), `--wwx-range-mark` (marker).
 * `wwx-spark`: small history curve as SVG (`viewBox="0 0 300 40"`, y between 2 and 38) with `band` (target range), `grid` (grid line) and `line` (history in the content color); with `accent` history and range in the color of the visu charts (`--chart-color` of the design, since v1.12; otherwise the accent color).
   Own colors per element: `--wwx-spark-line`, `--wwx-spark-band`, e.g. `style="--wwx-spark-line: var(--accent-color)"`.
@@ -99,6 +99,10 @@ Components since v1.11:
   Controls that do not fit next to the caption move below it and wrap, always right-aligned; `fill` on the row puts them below the caption into columns of equal width over the full width, all rows use the same columns (as many as fit, so it adapts to the device by itself; column at least `--wwx-form-min`, default 72 px).
 * `wwx-check`: multiple choice, toggles (`wwx-toggle`) in this group show a check mark when on. Unlike `wwx-pick` (exactly one, no check mark) this shows that several can be selected.
 * Elements with `data-refresh` and the class `disabled` no longer call the webhook.
+
+New in v1.14:
+
+* States follow the role colors: error (`error` on buttons and badges, `wwx-alert`) in `--wwx-error`, ok (`wwx-state`, target range of `wwx-range` and `wwx-spark`) in `--wwx-ok`, `wwx-range warn` in `--wwx-warning`.
 
 New in v1.13:
 
@@ -154,7 +158,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.13.20261209"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.14.20261210"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -169,7 +173,7 @@ Only required if you use the refresh button `wwx-refresh`, action badges/buttons
    If the tile uses `data-args` or a stepper, list the allowed values per parameter name under `args`.
 2. In the instance _WebHook Control_ (core instances), add a hook `/hook/refresh` and select this script as target. The path is fixed in `wwx.js`.
 3. Output the button with the matching key in the tile's HTML, e.g. `<button type="button" class="wwx-refresh" data-refresh="weather"></button>`
-   or `<span class="wwx-badge red tint" data-refresh="messages" data-args="filter=1">Error</span>`.
+   or `<span class="wwx-badge is-error tint" data-refresh="messages" data-args="filter=1">Error</span>`.
 
 ```php
 <?php
@@ -224,7 +228,7 @@ Response to `wwx.js`:
 
 | Field     | Meaning |
 | --------- | ------- |
-| `ok`      | `false` turns the button red, `message` is shown as tooltip. |
+| `ok`      | `false` shows the button in the error color (`--wwx-error`), `message` is shown as tooltip. |
 | `skipped` | `true` if the script was not started because of the lock time. This is not an error, the data is fresh anyway (`ok` stays `true`). |
 | `message` | Short text, e.g. for the tooltip on error. |
 
@@ -238,6 +242,13 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.14.20261210
+
+* _CHG_: Error states (`error`) of the refresh button, badge, button and start button as well as `wwx-alert` in the error role color (`--wwx-error`)
+* _CHG_: `wwx-state`, target range of `wwx-range` and `wwx-spark` in the ok role color (`--wwx-ok`), marker `warn` in the warning role color (`--wwx-warning`)
+* _CHG_: Demo with a switch to test the role colors, filters with roles instead of colors
+* _FIX_: Check mark of `wwx-state` follows the color palette (was fixed in the SVG)
 
 v1.13.20261209
 

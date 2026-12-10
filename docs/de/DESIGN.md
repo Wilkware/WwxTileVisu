@@ -42,7 +42,7 @@ Die wichtigste Regel: **Rollenfarben zeigen einen Zustand oder eine Bedeutung, d
 
 * Leisten, Knöpfe und Badges: **11 px**. Bedienelemente erben nie die größere Grundschrift der Kachel.
 * **Bedienelemente nicht fett** (wie die Standard-Knöpfe der Visu). Zustands-Badges fett, Eingabewerte fett, Suchtext normal.
-* Unterzeile: `wwx-sub` (klein, gedimmt). Zeiten und Stand: `wwx-time`. Vergangenes: `wwx-dim`. Rote Hervorhebung: `wwx-alert`.
+* Unterzeile: `wwx-sub` (klein, gedimmt). Zeiten und Stand: `wwx-time`. Vergangenes: `wwx-dim`. Hervorhebung in Fehlerfarbe: `wwx-alert`.
 * Texte aus `wwx.js` kommen aus `wwx.text` (de/en nach `<html lang>` bzw. Browsersprache) und lassen sich überschreiben (`wwx.text.of = 'aus';`). Texte der Kachel selbst schreibt das Skript.
 
 ## 4. Bausteine
@@ -82,7 +82,7 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 
 * Maße der Visu-Knöpfe: Innenabstand 4/10 px, Radius 6 px, 11 px, normal, 22 px hoch.
 * `accent`, Rolle (`is-…`) oder Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus. Ohne Farbe = neutrale Aktion.
-* `disabled` (Attribut oder Klasse): 30 %, `busy`: läuft, `error`: roter Rahmen + Tooltip.
+* `disabled` (Attribut oder Klasse): 30 %, `busy`: läuft, `error`: Rahmen in Fehlerfarbe (`--wwx-error`) + Tooltip.
 * Hover wie beim Aktualisieren-Knopf: alles Klickbare (Knöpfe, Filter- und Aktions-Badges) wird kräftiger hinterlegt (`tint` 22 % statt 16 %, neutral 14 % statt 8 %). Kein Hover bei gewählten (voll gefärbten), gesperrten und laufenden Elementen – auch wenn sie noch klickbar sind (Schalter an, Stepper-Wert).
 * Die Hover-Regel gilt für Bedienelemente (Knöpfe, Badges). Klickbare Tabellenzeilen (aufklappen, öffnen) bekommen keinen Hover, sonst wird eine Liste beim Überfahren unruhig.
 * **Reine Aktionen** (◀ ▶ blättern, − +) bleiben neutral und werden am Ende gesperrt.
@@ -217,7 +217,7 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 ```
 
 * Für einen Messwert mit Sollbereich (Bodenfeuchte, Dünger, Luftfeuchte, Ladestand). Wert und Grenzen rechnet der Server in Prozent seiner Skala um, immer mit `%`.
-* Der Sollbereich ist ein Zustand und deshalb grün (`--wwx-green`), die Marke hat die Schriftfarbe. `warn`: Wert außerhalb des Sollbereichs, Marke gelb. Werte außerhalb der Skala bleiben am Rand stehen.
+* Der Sollbereich ist ein Zustand und deshalb in OK-Farbe (`--wwx-ok`), die Marke hat die Schriftfarbe. `warn`: Wert außerhalb des Sollbereichs, Marke in Warnfarbe (`--wwx-warning`). Werte außerhalb der Skala bleiben am Rand stehen.
 * `accent`: Bereich in Akzentfarbe, wenn er keinen OK-Zustand zeigt, sondern z. B. ein eingestelltes Zeitfenster oder einen gewählten Bereich.
 * Eigene Farben je Element über `--wwx-range-band` und `--wwx-range-mark`, z. B. ein Gefahrenbereich (Frost, Überhitzung) in Rot: `style="… --wwx-range-band: rgb(from var(--wwx-red) r g b / 35%)"`. Die Regeln aus Abschnitt 2 gelten weiter.
 * `--wwx-range-from` und `--wwx-range-to` gehören zusammen; ohne beide zeigt der Balken nur die Marke. Ohne Messwert `novalue` setzen, sonst steht die Marke bei 0.
@@ -234,7 +234,7 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 ```
 
 * Kleiner Verlauf (z. B. die letzten 14 Tage) ohne Achsen. Der Server skaliert die Punkte auf die viewBox 300 × 40, y zwischen 2 und 38, damit die Linie nicht am Rand abgeschnitten wird. Das SVG streckt sich auf die Breite der Kachel.
-* `band` (Sollbereich, grün), `grid` (dünne Linie, z. B. Wochenbeginn) und `line` (Verlauf in Schriftfarbe). Nur die Linie ist Pflicht.
+* `band` (Sollbereich in OK-Farbe), `grid` (dünne Linie, z. B. Wochenbeginn) und `line` (Verlauf in Schriftfarbe). Nur die Linie ist Pflicht.
 * `accent` am SVG: Verlauf und Bereich in der Farbe der Diagramme der Visu (`--chart-color` aus dem Design, sonst Akzentfarbe). Einzeln über `--wwx-spark-line` und `--wwx-spark-band`, z. B. nur die Linie: `style="--wwx-spark-line: var(--accent-color)"`.
 * Keine Farben im SVG, die kommen aus `wwx.css`. Einzige Ausnahme ist `fill="none"` an der Linie, damit sie ohne geladenes CSS nicht schwarz gefüllt wird.
 
