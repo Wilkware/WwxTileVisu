@@ -1,7 +1,7 @@
 # 🎨 WwxTileVisu – Design guide for your own tiles
 
 This guide describes how to build your own HTML tiles (variable with the presentation _web content_) with `wwx.css`/`wwx.js` so that they fit together and look like the standard elements of the tile visualization.
-All components can be seen in [`examples/demo.html`](../../examples/demo.html). Installation and webhook: see [README](README.md).
+All components can be seen in [`examples/demo.html`](../../examples/demo.html). Installation and webhook: see [README](README.md). With the Visu Tile of the VisuToolkit clicks work without a webhook, see [5.1](#51-with-the-visu-tile-visutoolkit).
 
 ## 1. Principles
 
@@ -82,7 +82,7 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 
 * Size of the visu buttons: padding 4/10 px, radius 6 px, 11 px, normal weight, 22 px high.
 * `accent`, a role (`is-…`) or a palette color = selected/on, plus `tint` = not selected/off. Without color = neutral action.
-* `disabled` (attribute or class): 30 %, `busy`: running, `error`: outline in the error color (`--wwx-error`) + tooltip.
+* `disabled` (attribute or class): 30 %, `busy`: running, `error`: outline in the error color (`--wwx-error`) + tooltip. Touch devices have no tooltip, there wwx.js shows the message for a few seconds as a hint (`wwx-hint`) next to the element; a tap anywhere closes it. For errors of your own script: `wwx.hint('Text', element)`.
 * Hover like the refresh button: everything clickable (buttons, filter and action badges) gets a stronger background (`tint` 22 % instead of 16 %, neutral 14 % instead of 8 %). No hover on selected (full color), disabled and busy elements – even if they are still clickable (switch on, stepper value).
 * The hover rule applies to controls (buttons, badges). Clickable table rows (expand, open) get no hover, otherwise a list becomes restless when moving the mouse over it.
 * **Pure actions** (◀ ▶ paging, − +) stay neutral and are disabled at the end.
@@ -316,10 +316,31 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * Fill in the accent color (operation); a role or palette color only when the value means something.
 * In `wwx-form` the slider grows within the row (at most 360 px). The value has a fixed width (`--wwx-slide-value`, default 4.5em), so the slider does not jump while dragging.
 
+### 4.22 Numbers – `data-wwx-number`
+
+```html
+<b><span data-wwx-number="1950.5" data-wwx-digits="1">1,950.5</span><small> W</small></b>
+```
+
+* The server does not know the language of the viewer. Instead of `number_format` with a fixed comma it writes the raw value (dot as decimal separator) and a fallback text; `wwx.js` formats the number in the language of the page or browser, with the matching decimal and thousands separator – like the value of the slider.
+* `data-wwx-digits` sets the fraction digits (optional, otherwise as many as in the raw value).
+* The unit stays outside, e.g. in `<small>`. If the value is not a number, the fallback text stays.
+* Formatted on load and after every exchange of the content (`wwx.init()`), on its own via `wwx.numbers()`.
+
 ## 5. Technique
 
 * Variable with the presentation **web content**, the HTML starts with the script tag for `wwx.js` (with a version against the browser cache).
 * Only write when the HTML has changed – every change redraws the tile on all devices.
 * Clicks that should do something on the server go through the webhook `/hook/refresh` (`data-refresh`, `data-args`, stepper). The webhook only accepts known keys and allowed values and never runs an ID taken from the URL.
-* Whatever works without a server (filtering, searching, updating times) is done by the browser.
+* Whatever works without a server (filtering, searching, updating times, formatting numbers) is done by the browser.
 * Check: light and dark, with your own accent color, a narrow tile (phone) and a wide tile.
+
+### 5.1 With the Visu Tile (VisuToolkit)
+
+The module [VisuToolkit](https://github.com/Wilkware/VisuToolkit) turns the HTML into a module tile. There the technique is:
+
+* `wwx.js` and `wwx.css` come from the instance _Visu Core_, the script tag and copying to `/user` are not needed. Content via `WWXVT_SetContent($tile, $html)` or from an existing HTML variable.
+* Clicks (`data-refresh`, `data-args`, stepper, slider) go through the visualization, secured by its password – **no webhook needed**. They start the target script of the tile with `$_IPS['KEY']` and `$_IPS['ARGS']`.
+* Allowed keys, parameters and values are set in the form of the tile instead of the webhook script; you make up the keys yourself, they only have to match the HTML.
+* `data-open` works, the mapping key → object is set in the form as well.
+* The content is exchanged without reloading. Own JavaScript therefore has to follow a few rules, see [Best Practice](https://github.com/Wilkware/VisuToolkit/blob/main/VisuTile/BEST-PRACTICE.md) (German). Ready-made scripts to start with are set up by "Create script from template" in the tile.

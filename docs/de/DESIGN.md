@@ -1,7 +1,7 @@
 # 🎨 WwxTileVisu – Design-Leitfaden für eigene Kacheln
 
 Dieser Leitfaden beschreibt, wie man mit `wwx.css`/`wwx.js` eigene HTML-Kacheln (Variable mit Darstellung _Webinhalt_) baut, die zusammenpassen und wie die Standard-Elemente der Kachel-Visu aussehen.
-Alle Bausteine sind in [`examples/demo.html`](../../examples/demo.html) zu sehen. Installation und Webhook: siehe [README](README.md).
+Alle Bausteine sind in [`examples/demo.html`](../../examples/demo.html) zu sehen. Installation und Webhook: siehe [README](README.md). Mit der Visu Kachel aus dem VisuToolkit laufen Klicks ohne Webhook, siehe [5.1](#51-mit-der-visu-kachel-visutoolkit).
 
 ## 1. Grundsätze
 
@@ -82,7 +82,7 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 
 * Maße der Visu-Knöpfe: Innenabstand 4/10 px, Radius 6 px, 11 px, normal, 22 px hoch.
 * `accent`, Rolle (`is-…`) oder Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus. Ohne Farbe = neutrale Aktion.
-* `disabled` (Attribut oder Klasse): 30 %, `busy`: läuft, `error`: Rahmen in Fehlerfarbe (`--wwx-error`) + Tooltip.
+* `disabled` (Attribut oder Klasse): 30 %, `busy`: läuft, `error`: Rahmen in Fehlerfarbe (`--wwx-error`) + Tooltip. Auf Touch-Geräten gibt es keinen Tooltip, dort zeigt wwx.js die Meldung einige Sekunden als Hinweis (`wwx-hint`) am Element; ein Tipp irgendwo schließt ihn. Für Fehler des eigenen Skripts: `wwx.hint('Text', element)`.
 * Hover wie beim Aktualisieren-Knopf: alles Klickbare (Knöpfe, Filter- und Aktions-Badges) wird kräftiger hinterlegt (`tint` 22 % statt 16 %, neutral 14 % statt 8 %). Kein Hover bei gewählten (voll gefärbten), gesperrten und laufenden Elementen – auch wenn sie noch klickbar sind (Schalter an, Stepper-Wert).
 * Die Hover-Regel gilt für Bedienelemente (Knöpfe, Badges). Klickbare Tabellenzeilen (aufklappen, öffnen) bekommen keinen Hover, sonst wird eine Liste beim Überfahren unruhig.
 * **Reine Aktionen** (◀ ▶ blättern, − +) bleiben neutral und werden am Ende gesperrt.
@@ -317,10 +317,31 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * Füllung in Akzentfarbe (Bedienung); eine Rolle oder Palettenfarbe nur, wenn der Wert etwas bedeutet.
 * In `wwx-form` wächst der Regler in der Zeile mit (höchstens 360 px). Der Wert hat eine feste Breite (`--wwx-slide-value`, Standard 4,5em), damit der Regler beim Ziehen nicht springt.
 
+### 4.22 Zahlen – `data-wwx-number`
+
+```html
+<b><span data-wwx-number="1950.5" data-wwx-digits="1">1.950,5</span><small> W</small></b>
+```
+
+* Der Server kennt die Sprache des Betrachters nicht. Statt `number_format` mit festem Komma schreibt er den Rohwert (Punkt als Dezimaltrenner) und einen Ersatztext; `wwx.js` formatiert die Zahl in der Sprache der Seite bzw. des Browsers, mit passendem Dezimal- und Tausendertrenner – wie den Wert des Schiebereglers.
+* `data-wwx-digits` legt die Nachkommastellen fest (optional, sonst so viele wie im Rohwert).
+* Die Einheit bleibt außerhalb, z. B. in `<small>`. Ist der Wert keine Zahl, bleibt der Ersatztext stehen.
+* Neu formatiert wird beim Laden und nach jedem Austausch des Inhalts (`wwx.init()`), einzeln über `wwx.numbers()`.
+
 ## 5. Technik
 
 * Variable mit Darstellung **Webinhalt**, das HTML beginnt mit dem Skript-Tag für `wwx.js` (mit Versionsangabe gegen den Browser-Cache).
 * Nur schreiben, wenn sich das HTML geändert hat – jede Änderung zeichnet die Kachel auf allen Geräten neu.
 * Klicks, die etwas auf dem Server tun sollen, laufen über den Webhook `/hook/refresh` (`data-refresh`, `data-args`, Stepper). Der Webhook nimmt nur bekannte Schlüssel und erlaubte Werte an und führt nie eine ID aus der URL aus.
-* Was ohne Server geht (Filtern, Suchen, Zeiten aktualisieren), erledigt der Browser.
+* Was ohne Server geht (Filtern, Suchen, Zeiten aktualisieren, Zahlen formatieren), erledigt der Browser.
 * Prüfen: hell und dunkel, mit der eigenen Akzentfarbe, schmale Kachel (Handy) und breite Kachel.
+
+### 5.1 Mit der Visu Kachel (VisuToolkit)
+
+Das Modul [VisuToolkit](https://github.com/Wilkware/VisuToolkit) macht aus dem HTML eine Modul-Kachel. Dort gilt für die Technik:
+
+* `wwx.js` und `wwx.css` kommen von der Instanz _Visu Core_, das Skript-Tag und das Kopieren nach `/user` entfallen. Inhalt per `WWXVT_SetContent($kachel, $html)` oder aus einer bestehenden HTML-Variable.
+* Klicks (`data-refresh`, `data-args`, Stepper, Schieberegler) laufen über die Visualisierung, abgesichert über deren Passwort – **kein Webhook nötig**. Sie starten das Zielskript der Kachel mit `$_IPS['KEY']` und `$_IPS['ARGS']`.
+* Erlaubte Schlüssel, Parameter und Werte stehen im Formular der Kachel statt im Webhook-Skript; die Schlüssel denkt man sich selbst aus, sie müssen nur zum HTML passen.
+* `data-open` funktioniert, die Zuordnung Schlüssel → Objekt steht ebenfalls im Formular.
+* Der Inhalt wird ohne Neuladen ausgetauscht. Für eigenes JavaScript gelten deshalb ein paar Regeln, siehe [Best Practice](https://github.com/Wilkware/VisuToolkit/blob/main/VisuTile/BEST-PRACTICE.md). Fertige Skripte für den Einstieg legt „Skript aus Vorlage anlegen“ in der Kachel an.

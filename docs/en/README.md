@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.16.20261211-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.17.20261213-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -100,6 +100,12 @@ Components since v1.11:
 * `wwx-check`: multiple choice, toggles (`wwx-toggle`) in this group show a check mark when on. Unlike `wwx-pick` (exactly one, no check mark) this shows that several can be selected.
 * Elements with `data-refresh` and the class `disabled` no longer call the webhook.
 
+New in v1.17 (feedback from bumaas):
+
+* `data-wwx-number`: numbers in the language of the page or browser (decimal and thousands separator), `<span data-wwx-number="1950.5" data-wwx-digits="1">1,950.5</span> W`. Raw value with a dot, `data-wwx-digits` optional (otherwise the digits of the raw value), after replacing the content `wwx.numbers()` or `wwx.init()`.
+* Error hint on touch devices (`wwx-hint`): there is no tooltip there, so a rejected click shows the message for a few seconds next to the element; a tap anywhere closes it. With the mouse the error color and tooltip stay. Own messages: `wwx.hint('Text', element)`.
+* Design guide: section 5.1 about the Visu Tile of the VisuToolkit (clicks without a webhook).
+
 New in v1.16:
 
 * The margins of a module tile (`--wwx-body-margin`) are now the padding of `<html>` (`box-sizing: border-box`) instead of the margin of `<body>`. As in an HTML box, `html, body { height: 100% }` is then the visible height within the margins, not 100% plus the margins. This also applies to `wwx-scroll`, which was too high by the margins in module tiles so far.
@@ -177,7 +183,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.16.20261211"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.17.20261213"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -261,6 +267,12 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.17.20261213
+
+* _NEW_: `data-wwx-number` (optional `data-wwx-digits`) formats numbers according to the language, `wwx.numbers()` for reloaded content
+* _NEW_: Error hint on touch devices (`wwx-hint`): a rejected click shows the message for a few seconds next to the element instead of only in the tooltip, also for `data-open` without a target; `wwx.hint(text, el)` for your own messages
+* _CHG_: Design guide with section 4.22 Numbers and 5.1 Visu Tile (VisuToolkit), example in the demo
 
 v1.16.20261211
 

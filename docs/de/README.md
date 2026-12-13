@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.16.20261211-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.17.20261213-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -100,6 +100,12 @@ Bausteine ab v1.11:
 * `wwx-check`: Mehrfachauswahl, Schalter (`wwx-toggle`) in dieser Gruppe zeigen ein Häkchen, wenn sie an sind. Im Unterschied zu `wwx-pick` (genau eins, ohne Häkchen) sieht man so, dass mehrere gehen.
 * Elemente mit `data-refresh` und der Klasse `disabled` rufen den Webhook nicht mehr auf.
 
+Neu in v1.17 (Rückmeldungen von bumaas):
+
+* `data-wwx-number`: Zahlen passend zur Sprache der Seite bzw. des Browsers (Dezimal- und Tausendertrennzeichen), `<span data-wwx-number="1950.5" data-wwx-digits="1">1.950,5</span> W`. Rohwert mit Punkt, `data-wwx-digits` optional (sonst die Stellen des Rohwerts), nach dem Austausch des Inhalts `wwx.numbers()` bzw. `wwx.init()`.
+* Fehlerhinweis auf Touch-Geräten (`wwx-hint`): Dort gibt es keinen Tooltip, ein abgewiesener Klick zeigt die Meldung deshalb einige Sekunden am Element; ein Tipp irgendwo schließt ihn. Mit der Maus bleibt es bei Fehlerfarbe und Tooltip. Eigene Meldungen: `wwx.hint('Text', element)`.
+* Design-Leitfaden: Abschnitt 5.1 zur Visu Kachel aus dem VisuToolkit (Klicks ohne Webhook).
+
 Neu in v1.16:
 
 * Die Ränder einer Modul-Kachel (`--wwx-body-margin`) sind jetzt der Innenabstand von `<html>` (`box-sizing: border-box`) statt des Rands von `<body>`. Wie in einer HTML-Box ist `html, body { height: 100% }` damit die sichtbare Höhe innerhalb der Ränder, nicht 100 % plus Rand. Das gilt auch für `wwx-scroll`, das in Modul-Kacheln bisher um die Ränder zu hoch war.
@@ -177,7 +183,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.16.20261211"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.17.20261213"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -261,6 +267,12 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.17.20261213
+
+* _NEU_: `data-wwx-number` (optional `data-wwx-digits`) formatiert Zahlen passend zur Sprache, `wwx.numbers()` für nachgeladene Inhalte
+* _NEU_: Fehlerhinweis auf Touch-Geräten (`wwx-hint`): ein abgewiesener Klick zeigt die Meldung einige Sekunden am Element statt nur im Tooltip, auch bei `data-open` ohne Ziel; `wwx.hint(text, el)` für eigene Meldungen
+* _CHG_: Design-Leitfaden mit Abschnitt 4.22 Zahlen und 5.1 Visu Kachel (VisuToolkit), Beispiel in der Demo
 
 v1.16.20261211
 

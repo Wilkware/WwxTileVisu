@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.16.20261211"></script>' . $html; -->
-<script src="../wwx.js?v=1.16.20261211"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.17.20261213"></script>' . $html; -->
+<script src="../wwx.js?v=1.17.20261213"></script>
 <!-- Demo only: fonts like in the tile visualization (Poppins, digits 0-9 from Roboto);
      in a tile they come from the visualization itself, nothing is loaded from Google -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -184,7 +184,7 @@
 
     <!-- 4. Key figures and relative times -->
     <div class="demo-tile">
-        <h2>Key figures <small>wwx-kpi · relative times</small></h2>
+        <h2>Key figures <small>wwx-kpi · relative times · numbers</small></h2>
         <div class="wwx-kpi">
             <div title="Live update 21.10.2026">
                 <span class="wwx-kpi-label"><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7v10l8 4 8-4z"/><path d="M12 12l8-5M12 12v9M12 12 4 7"/></svg>Symcon</span>
@@ -213,6 +213,8 @@
                 <tr><td><code>data-wwx-ago</code></td><td><span id="demo-ago2"></span></td></tr>
                 <tr><td><code>data-wwx-until</code></td><td><span id="demo-until1"></span></td></tr>
                 <tr><td><code>data-wwx-until</code></td><td><span id="demo-until2"></span></td></tr>
+                <tr><td><code>data-wwx-number</code></td><td><span data-wwx-number="1950.5" data-wwx-digits="1">1950.5</span> W</td></tr>
+                <tr><td><code>data-wwx-number</code></td><td><span data-wwx-number="0.85" data-wwx-digits="2">0.85</span> kWh</td></tr>
             </tbody>
         </table>
     </div>
