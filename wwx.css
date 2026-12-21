@@ -12,7 +12,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.17.20261213
+ * @version       1.18.20261221
  * 
  */
 
@@ -444,6 +444,7 @@ body:has(> .wwx-scroll) {
 /**
  * Error hint (since v1.17): created by wwx.js when a click fails on touch (no tooltip there),
  * placed next to the element for a few seconds; own use: wwx.hint('Text', element).
+ * 'ask' (since v1.18): the question of data-confirm, neutral instead of the error color.
  */
 .wwx-hint {
     position: fixed;
@@ -464,6 +465,11 @@ body:has(> .wwx-scroll) {
     transition: opacity .2s, visibility .2s;
 }
 
+.wwx-hint.ask {
+    color: var(--card-color);
+    background-color: var(--content-color);
+}
+
 .wwx-hint.show {
     opacity: 1;
     visibility: visible;
@@ -474,6 +480,15 @@ body:has(> .wwx-scroll) {
     .wwx-hint {
         transition: none;
     }
+}
+
+/**
+ * Confirmation (since v1.18): an element with data-confirm="Question?" waits for a second click,
+ * meanwhile wwx.js marks it 'confirm' and shows the question as hint ('ask').
+ */
+[data-confirm].confirm {
+    outline: 2px solid var(--content-color);
+    outline-offset: 2px;
 }
 
 .wwx-note {
@@ -1461,8 +1476,9 @@ body:has(> .wwx-scroll) {
 
 .wwx-kpi b {
     display: flex;
-    align-items: center;
-    gap: 6px;
+    flex-wrap: wrap; /* badges move to the next line instead of leaving the card (since v1.18) */
+    align-items: baseline; /* unit on the baseline like wwx-label (since v1.18) */
+    gap: 2px 6px;
     font-size: 16px;
     font-weight: 600;
     white-space: nowrap;
@@ -1477,6 +1493,7 @@ body:has(> .wwx-scroll) {
 }
 
 .wwx-kpi b .wwx-badge {
+    align-self: center;
     margin: 0;
 }
 
@@ -1602,15 +1619,22 @@ body:has(> .wwx-scroll) {
  * </svg>
  * The server scales the points to the viewBox, y between 2 and 38 so peaks are not cut off; the SVG stretches
  * to the width of the tile. fill="none" keeps the line from being filled black where wwx.css is not loaded.
+ * Columns (since v1.18), e.g. rain or yield per hour: <rect class="bar" x="100" y="20" width="10" height="20"/>
+ * instead of (or with) the line, the server computes x/y/width/height in the viewBox; same colors as the line.
+ * Below the curve 8px space like wwx-kpi (since v1.18), none as the last element.
  */
 .wwx-spark {
     display: block;
     width: 100%;
     min-width: 40px;
     height: 30px;
-    margin-top: 4px;
+    margin: 4px 0 8px;
     border-radius: 4px;
     background-color: rgb(from var(--content-color) r g b / 5%);
+}
+
+.wwx-spark:last-child {
+    margin-bottom: 0;
 }
 
 .wwx-spark .band {
@@ -1635,6 +1659,90 @@ body:has(> .wwx-scroll) {
     stroke-width: 1.5;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+}
+
+.wwx-spark .bar {
+    fill: var(--wwx-spark-line, var(--content-color));
+}
+
+/**
+ * Direction (since v1.18): arrow turned by --wwx-dir (0deg = up/north, clockwise), e.g. wind or sun position
+ * <i class="wwx-dir from" style="--wwx-dir: 248deg" title="WSW"></i>
+ * from = the value says where it comes from (wind direction): the arrow points the other way, where the wind blows.
+ * ring = arrow in a small circle with a mark at the top (north), size via --wwx-dir-size (default 1em, ring 2em).
+ * Arrow in the content color, accent like wwx-spark, own color via --wwx-dir-color.
+ */
+.wwx-dir {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--wwx-dir-size, 1em);
+    height: var(--wwx-dir-size, 1em);
+    vertical-align: -.15em;
+}
+
+.wwx-dir::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--wwx-dir-color, var(--content-color));
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l7 19-7-4-7 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l7 19-7-4-7 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: rotate(var(--wwx-dir, 0deg));
+    transition: transform .3s;
+}
+
+/* inside wwx-kpi and wwx-label the rules for <i> (sub line, addition) do not apply */
+.wwx-kpi .wwx-dir,
+.wwx-label .wwx-dir {
+    display: inline-block;
+    margin: 0;
+    overflow: visible;
+    font-size: inherit;
+}
+
+.wwx-kpi b .wwx-dir {
+    align-self: center;
+}
+
+.wwx-dir.from::before {
+    transform: rotate(calc(var(--wwx-dir, 0deg) + 180deg));
+}
+
+.wwx-dir.accent {
+    --wwx-dir-color: var(--chart-color, var(--accent-color));
+}
+
+.wwx-dir.ring {
+    width: var(--wwx-dir-size, 2em);
+    height: var(--wwx-dir-size, 2em);
+    vertical-align: middle;
+    border: 1.5px solid rgb(from var(--content-color) r g b / 25%);
+    border-radius: 50%;
+}
+
+.wwx-dir.ring::before {
+    inset: 20%;
+}
+
+/* mark for north at the top of the ring */
+.wwx-dir.ring::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 2px;
+    height: 12%;
+    border-radius: 1px;
+    background-color: rgb(from var(--content-color) r g b / 45%);
+    transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wwx-dir::before {
+        transition: none;
+    }
 }
 /**
  * Timeline (since v1.9): periods on a shared time axis, one track per row
@@ -1958,7 +2066,8 @@ th.wwx-timeline-col {
  * Device (since v1.15): picture of a device on the left, content on the right, a thin line in between
  * <div class="wwx-device"><img src="/user/washer-on.png" alt=""><div> … wwx-form, wwx-progress … </div></div>
  * The server chooses the picture by the state (src), off = device switched off (picture gray and dimmed),
- * so one picture per device is often enough. Width of the picture via --wwx-device-size (default 72px).
+ * so one picture per device is often enough. Width of the picture via --wwx-device-size (default 72px),
+ * highest height via --wwx-device-max (since v1.18, default none) for narrow, tall devices.
  * On narrow tiles (below 280px) the picture moves above the content.
  */
 .wwx-device {
@@ -1974,6 +2083,7 @@ th.wwx-timeline-col {
     flex: 0 0 var(--wwx-device-size, 72px);
     width: var(--wwx-device-size, 72px);
     height: auto;
+    max-height: var(--wwx-device-max, none);
     object-fit: contain;
     transition: filter .3s, opacity .3s;
 }

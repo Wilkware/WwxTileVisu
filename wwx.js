@@ -2,8 +2,8 @@
  * wwx.js
  *
  * Injection script for loading the stylesheet for the Tile Visu, plus small
- * helpers for tiles: refresh/action badges, stepper, slider, open an object, browser filter, relative times, numbers
- * and error hints on touch.
+ * helpers for tiles: refresh/action badges, stepper, slider, open an object, browser filter, relative times, numbers,
+ * error hints on touch and confirmation of clicks.
  * Runs in its own scope; public API: window.wwx (filter, times, numbers, hint, theme, init, send, open, objects, text, version, api) and wwxFilter().
  *
  * https://github.com/wilkware/WwxTileVisu
@@ -13,7 +13,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.17.20261213
+ * @version       1.18.20261221
  *
 **/
 
@@ -21,7 +21,7 @@
 
 // Version of wwx.js and wwx.css (must match '@version' in both headers) and the major version of the public
 // API (window.wwx, the 'wwx-' classes, the answer {ok, skipped, message}); API only changes on breaking changes.
-var VERSION = '1.17.20261213';
+var VERSION = '1.18.20261221';
 var API = 1;
 
 // UI texts (German or English by page/browser language), override in a tile e.g.: wwx.text.of = 'aus';
@@ -115,12 +115,20 @@ document.addEventListener('pointerdown', function (e) {
     wwxPointer = e.pointerType || '';
     var box = document.querySelector('.wwx-hint.show');
     if (box) box.classList.remove('show');
+    // a tap elsewhere cancels a pending confirmation
+    document.querySelectorAll('[data-confirm].confirm').forEach(function (el) {
+        if (!el.contains(e.target)) wwxConfirmEnd(el);
+    });
 }, true);
 function wwxTouch() {
     if (wwxPointer) return wwxPointer !== 'mouse';
     return !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
 }
 function wwxHint(text, el) {
+    wwxHintShow(text, el, false, WWX_HINT);
+}
+// ask = question of data-confirm (neutral colors instead of the error color)
+function wwxHintShow(text, el, ask, ms) {
     if (!text || !document.body) return;
     var box = document.querySelector('.wwx-hint');
     if (!box) {
@@ -130,6 +138,7 @@ function wwxHint(text, el) {
         document.body.appendChild(box);
     }
     box.textContent = text;
+    box.classList.toggle('ask', !!ask);
     box.style.left = '0px';
     box.style.top = '0px';
     box.classList.add('show');
@@ -141,13 +150,40 @@ function wwxHint(text, el) {
     box.style.left = Math.round(x) + 'px';
     box.style.top = Math.round(Math.max(gap, y)) + 'px';
     clearTimeout(box.wwxTimer);
-    box.wwxTimer = setTimeout(function () { box.classList.remove('show'); }, WWX_HINT);
+    box.wwxTimer = setTimeout(function () { box.classList.remove('show'); }, ms);
 }
 // marks an element as failed: error color, message as tooltip and on touch as hint
 function wwxFail(el, text) {
     el.classList.add('error');
     el.title = text;
     if (wwxTouch()) wwxHint(text, el);
+}
+
+// Confirmation (since v1.18): a click with far-reaching consequences only goes out after a second click
+//   <span class="wwx-btn red" data-refresh="water" data-args="stop=1" data-confirm="Wasser absperren?">Absperren</span>
+// The first click shows the question as a hint next to the element and marks it 'confirm', a second click within
+// WWX_CONFIRM ms sends. A tap elsewhere or the time running out cancels. No window.confirm(): the apps and the
+// frame of a tile do not show it reliably. Works on every element with data-refresh (badges, buttons, wwx-run).
+var WWX_CONFIRM = 4000; // ms
+function wwxConfirmEnd(el) {
+    clearTimeout(el.wwxConfirm);
+    el.classList.remove('confirm');
+    var box = document.querySelector('.wwx-hint.ask.show');
+    if (box) box.classList.remove('show');
+}
+// true = go on (no question or second click), false = question shown, wait for the second click
+function wwxConfirm(el) {
+    var text = el.getAttribute('data-confirm');
+    if (!text) return true;
+    if (el.classList.contains('confirm')) {
+        wwxConfirmEnd(el);
+        return true;
+    }
+    el.classList.add('confirm');
+    wwxHintShow(text, el, true, WWX_CONFIRM);
+    clearTimeout(el.wwxConfirm);
+    el.wwxConfirm = setTimeout(function () { wwxConfirmEnd(el); }, WWX_CONFIRM);
+    return false;
 }
 
 // On the refresh icon and the start button (wwx-run, since v1.13) 'busy' lasts at least one turn
@@ -178,9 +214,11 @@ function wwxBusy(el) {
 // Immediate feedback before the redraw: inside a '.wwx-pick' group the clicked
 // badge becomes the selected one (others 'tint'), a '.wwx-toggle' badge flips 'tint'.
 // Elements with the class 'disabled' (since v1.11) do not call the switch.
+// data-confirm="Question?" (since v1.18) asks first, see wwxConfirm.
 document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-refresh]') : null;
     if (!btn || btn.classList.contains('busy') || btn.classList.contains('disabled') || btn.classList.contains('wwx-step') || btn.classList.contains('wwx-slide')) return; // stepper, slider: see below
+    if (!wwxConfirm(btn)) return;
     var args = btn.getAttribute('data-args') || '';
     var group = btn.closest('.wwx-pick');
     if (group) {

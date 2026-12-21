@@ -169,7 +169,7 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 ```
 
 * Für Übersichts-Kacheln (System, Integrität, Zähler). Beschriftung oben (Großbuchstaben, gedimmt) mit Linien-Symbol 24×24 – `stroke` wird in Akzentfarbe gezeichnet, keine Füllung.
-* Wert `<b>`: `<small>` hängt direkt am Wert (Einheit, „/ 45“), Badges halten Abstand. Unterzeile `<i>` optional.
+* Wert `<b>`: `<small>` hängt direkt am Wert (Einheit, „/ 45“) und steht wie bei `wwx-label` auf der Grundlinie (ab v1.18), Badges halten Abstand, bleiben mittig und rutschen in schmalen Karten in die nächste Zeile. Unterzeile `<i>` optional.
 * Mindestbreite je Karte: `style="--wwx-kpi-min: 100px"` (Standard 120 px), das Raster bricht selbst um.
 
 ### 4.11 Leer-Zustände
@@ -235,6 +235,8 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 
 * Kleiner Verlauf (z. B. die letzten 14 Tage) ohne Achsen. Der Server skaliert die Punkte auf die viewBox 300 × 40, y zwischen 2 und 38, damit die Linie nicht am Rand abgeschnitten wird. Das SVG streckt sich auf die Breite der Kachel.
 * `band` (Sollbereich in OK-Farbe), `grid` (dünne Linie, z. B. Wochenbeginn) und `line` (Verlauf in Schriftfarbe). Nur die Linie ist Pflicht.
+* Säulen statt Linie (ab v1.18), z. B. Regen, Verbrauch oder PV-Ertrag je Stunde: `<rect class="bar" x="…" y="…" width="9" height="…"/>` je Wert, Lage und Größe rechnet der Server in der viewBox aus (Boden bei y = 40, kleine Lücke zwischen den Säulen; bei 24 Stunden z. B. je 12,5 breit mit 9 Säule). Farben wie die Linie, `accent` empfiehlt sich. Leere Werte einfach weglassen.
+* Unter der Kurve folgt ein Abstand von 8 px wie bei `wwx-kpi` (ab v1.18), als letztes Element entfällt er.
 * `accent` am SVG: Verlauf und Bereich in der Farbe der Diagramme der Visu (`--chart-color` aus dem Design, sonst Akzentfarbe). Einzeln über `--wwx-spark-line` und `--wwx-spark-band`, z. B. nur die Linie: `style="--wwx-spark-line: var(--accent-color)"`.
 * Keine Farben im SVG, die kommen aus `wwx.css`. Einzige Ausnahme ist `fill="none"` an der Linie, damit sie ohne geladenes CSS nicht schwarz gefüllt wird.
 
@@ -285,7 +287,7 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * Bild links, Inhalt rechts mit einer dünnen Trennlinie. In schmalen Kacheln (unter 280 px) rutscht das Bild über den Inhalt.
 * Der Server wählt das Bild nach dem Status (`src`). `off` zeigt es grau und gedimmt, ein Bild je Gerät reicht dann meist.
 * In einer HTML-Box muss das Bild über eine URL erreichbar sein (z. B. unter `/user/`) oder als Data-URI eingebettet werden.
-* Breite über `--wwx-device-size` (Standard 72 px).
+* Breite über `--wwx-device-size` (Standard 72 px). Für schmale, hohe Geräte (Enthärtungsanlage, Kühlschrank) begrenzt `--wwx-device-max` die Höhe (ab v1.18, Standard ohne Grenze), z. B. `style="--wwx-device-max: 160px"`; das Bild bleibt unverzerrt und wird schmaler.
 
 ### 4.20 Objekt öffnen – `data-open`
 
@@ -327,6 +329,29 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * `data-wwx-digits` legt die Nachkommastellen fest (optional, sonst so viele wie im Rohwert).
 * Die Einheit bleibt außerhalb, z. B. in `<small>`. Ist der Wert keine Zahl, bleibt der Ersatztext stehen.
 * Neu formatiert wird beim Laden und nach jedem Austausch des Inhalts (`wwx.init()`), einzeln über `wwx.numbers()`.
+
+### 4.23 Richtung – `wwx-dir`
+
+```html
+<b>0,3<small> m/s</small><i class="wwx-dir from" style="--wwx-dir: 248deg" title="WSW"></i></b>
+<i class="wwx-dir ring accent" style="--wwx-dir: 135deg" title="Sonne 135°"></i>
+```
+
+* Kleiner Pfeil, gedreht über `--wwx-dir` (`0deg` = oben/Norden, im Uhrzeigersinn), z. B. für Windrichtung oder Sonnenstand. Nur CSS, der Server schreibt den Winkel.
+* `from`: Der Winkel sagt, woher etwas kommt – so wird die Windrichtung angegeben (248° = Wind aus WSW). Der Pfeil zeigt dann in die Gegenrichtung, also wohin der Wind weht. Für den Sonnenstand (Azimut) ohne `from`.
+* Ohne Klasse in Zeilenhöhe (1em), passt neben einen Wert in `wwx-kpi`, `wwx-label` oder eine Tabellenzelle. `ring` zeigt ihn in einem kleinen Kreis mit einer Marke oben für Norden (2em); Himmelsrichtungen als Text bleiben bei der Kachel (Sprache), z. B. in der Unterzeile oder im `title`.
+* Pfeil in Schriftfarbe, `accent` wie bei `wwx-spark`, eigene Farbe über `--wwx-dir-color`, Größe über `--wwx-dir-size`.
+
+### 4.24 Rückfrage – `data-confirm`
+
+```html
+<span class="wwx-btn red" data-refresh="water" data-args="stop=1" data-confirm="Wasser absperren?">Absperren</span>
+```
+
+* Für Klicks mit Folgen (Wasser absperren, Alarm scharf schalten, Neustart). Der erste Klick zeigt die Frage als Hinweis am Element und hebt es mit einem Rahmen hervor, erst ein zweiter Klick innerhalb von 4 s sendet. Ein Tipp woanders oder Ablauf der Zeit bricht ab.
+* Geht an jedem Element mit `data-refresh` (Badge, Knopf, `wwx-run`, Aktualisieren-Knopf), nicht an Stepper und Schieberegler.
+* Bewusst kein Browser-Dialog (`confirm()`): Den zeigen die Apps und der Rahmen der Kachel nicht zuverlässig an.
+* Sparsam einsetzen – was man leicht zurückschalten kann, braucht keine Rückfrage.
 
 ## 5. Technik
 

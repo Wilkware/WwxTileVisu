@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.17.20261213-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.18.20261221-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -100,40 +100,6 @@ Components since v1.11:
 * `wwx-check`: multiple choice, toggles (`wwx-toggle`) in this group show a check mark when on. Unlike `wwx-pick` (exactly one, no check mark) this shows that several can be selected.
 * Elements with `data-refresh` and the class `disabled` no longer call the webhook.
 
-New in v1.17 (feedback from bumaas):
-
-* `data-wwx-number`: numbers in the language of the page or browser (decimal and thousands separator), `<span data-wwx-number="1950.5" data-wwx-digits="1">1,950.5</span> W`. Raw value with a dot, `data-wwx-digits` optional (otherwise the digits of the raw value), after replacing the content `wwx.numbers()` or `wwx.init()`.
-* Error hint on touch devices (`wwx-hint`): there is no tooltip there, so a rejected click shows the message for a few seconds next to the element; a tap anywhere closes it. With the mouse the error color and tooltip stay. Own messages: `wwx.hint('Text', element)`.
-* Design guide: section 5.1 about the Visu Tile of the VisuToolkit (clicks without a webhook).
-
-New in v1.16:
-
-* The margins of a module tile (`--wwx-body-margin`) are now the padding of `<html>` (`box-sizing: border-box`) instead of the margin of `<body>`. As in an HTML box, `html, body { height: 100% }` is then the visible height within the margins, not 100% plus the margins. This also applies to `wwx-scroll`, which was too high by the margins in module tiles so far.
-  Not covered: `position: absolute` without a positioned ancestor and `vh`/`vw` still refer to the whole tile without margins. Remedy in the content, e.g. `body { position: relative; min-height: 100%; }` or `%` instead of `vh`.
-
-New in v1.15 (wish of bumaas):
-
-* `wwx-progress`: progress bar with the text inside, `<div class="wwx-progress" style="--wwx-progress-value: 98%"><span>0:01 h left</span><b>98 %</b></div>`.
-  The text changes its color at the edge of the fill and stays readable on both sides. Fill in the accent color, a palette color or a role (`is-ok` …), `off` = device off (gray, `--disabled-color` of the visu), `novalue` = no reading.
-  Own colors per element: `--wwx-progress-fill` (fill), `--wwx-progress-text` (text on the fill).
-* `wwx-device`: device picture on the left, content on the right with a dividing line: `<div class="wwx-device"><img src="…" alt=""><div>…</div></div>`. The server chooses the picture by the state, `off` shows it gray and dimmed. Width via `--wwx-device-size` (default 72 px), on narrow tiles (below 280 px) the picture moves above the content.
-* `data-open="key"`: a click opens the object as maximized tile, e.g. a variable with an enumeration as list ("choose program"). Built like the clicks: `data-open` → `wwx.open(key)`, the default looks the key up in `wwx.objects` (`<script>wwx.objects = {program: 12345};</script>`) and calls `openObject(id)` of the HTML-SDK.
-  A number without an entry is taken as the ID itself (short form). `openObject()` only exists in module tiles (Symcon 8.2 or newer); without it (e.g. in an HTML box) or with an unknown key `wwx.js` marks the element `disabled` with a hint. If the mapping changes, replace `wwx.objects` and call `wwx.init()`. Replaceable like `wwx.send` via `wwx.open = function (key) { … }`.
-
-* `wwx-slide`: slider that snaps to steps (native `<input type="range">` with `step`), e.g. the target temperature of an oven (wish of bumaas):
-  `<div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C"><span class="wwx-btn" data-step="-1">&minus;</span><input type="range" min="50" max="275" step="5" value="180"><span class="wwx-btn" data-step="1">+</span><b>180 °C</b></div>`.
-  While dragging only the value `<b>` and the fill change, `data-name=value` is sent via `wwx.send` on release; −/+ and the keyboard send like the stepper `data-delay` ms (default 800) after the last change. −/+ (fine steps) and `<b>` are optional, an unchanged value is not sent.
-  `ticks` shows a mark per step (up to 40 steps), color like `wwx-progress` (accent, palette color, role, own via `--wwx-slide-fill`), states `disabled`, `busy`, `error` on the box.
-
-New in v1.14:
-
-* States follow the role colors: error (`error` on buttons and badges, `wwx-alert`) in `--wwx-error`, ok (`wwx-state`, target range of `wwx-range` and `wwx-spark`) in `--wwx-ok`, `wwx-range warn` in `--wwx-warning`.
-
-New in v1.13:
-
-* `wwx-run`: round start button like for scripts in the visu (requested by bumaas). While running, an arc spins around the button, at least one turn.
-* `wwx.version` and `wwx.api`, plus `@version` in the header of `wwx.js` and `wwx.css`. Every release carries `wwx.js`, `wwx.css` and the manifest `wwx.json`.
-
 New in v1.12:
 
 * Role colors: `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` with the classes `is-all` … `is-neutral` for badges, buttons and the timeline. By default they point to the palette colors (error = red …), change them e.g. with `<style>:root { --wwx-event: #1abc9c; }</style>`. The color classes (`red` …) stay unchanged.
@@ -143,6 +109,47 @@ New in v1.12:
 * `wwx-spark accent` uses `--chart-color` of the visu design, otherwise the accent color as before.
 * Clicks go through `wwx.send(key, args)` (default as before `./hook/refresh`, result `{ok, skipped, message}`), replaceable for other ways. `wwx.init()` applies filters and relative times again after the content was replaced.
 * Margin of `body` via `--wwx-body-margin`, default still 0 (the visu sets the margins of an HTML box outside). A module tile uses it for the margins of Symcon: `:root { --wwx-body-margin: var(--margin-top) var(--margin-side) var(--margin-bottom); }`.
+
+New in v1.13:
+
+* `wwx-run`: round start button like for scripts in the visu (requested by bumaas). While running, an arc spins around the button, at least one turn.
+* `wwx.version` and `wwx.api`, plus `@version` in the header of `wwx.js` and `wwx.css`. Every release carries `wwx.js`, `wwx.css` and the manifest `wwx.json`.
+
+New in v1.14:
+
+* States follow the role colors: error (`error` on buttons and badges, `wwx-alert`) in `--wwx-error`, ok (`wwx-state`, target range of `wwx-range` and `wwx-spark`) in `--wwx-ok`, `wwx-range warn` in `--wwx-warning`.
+
+New in v1.15 (wish of bumaas):
+
+* `wwx-progress`: progress bar with the text inside, `<div class="wwx-progress" style="--wwx-progress-value: 98%"><span>0:01 h left</span><b>98 %</b></div>`.
+  The text changes its color at the edge of the fill and stays readable on both sides. Fill in the accent color, a palette color or a role (`is-ok` …), `off` = device off (gray, `--disabled-color` of the visu), `novalue` = no reading.
+  Own colors per element: `--wwx-progress-fill` (fill), `--wwx-progress-text` (text on the fill).
+* `wwx-device`: device picture on the left, content on the right with a dividing line: `<div class="wwx-device"><img src="…" alt=""><div>…</div></div>`. The server chooses the picture by the state, `off` shows it gray and dimmed. Width via `--wwx-device-size` (default 72 px), on narrow tiles (below 280 px) the picture moves above the content.
+* `data-open="key"`: a click opens the object as maximized tile, e.g. a variable with an enumeration as list ("choose program"). Built like the clicks: `data-open` → `wwx.open(key)`, the default looks the key up in `wwx.objects` (`<script>wwx.objects = {program: 12345};</script>`) and calls `openObject(id)` of the HTML-SDK.
+  A number without an entry is taken as the ID itself (short form). `openObject()` only exists in module tiles (Symcon 8.2 or newer); without it (e.g. in an HTML box) or with an unknown key `wwx.js` marks the element `disabled` with a hint. If the mapping changes, replace `wwx.objects` and call `wwx.init()`. Replaceable like `wwx.send` via `wwx.open = function (key) { … }`.
+* `wwx-slide`: slider that snaps to steps (native `<input type="range">` with `step`), e.g. the target temperature of an oven (wish of bumaas):
+  `<div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C"><span class="wwx-btn" data-step="-1">&minus;</span><input type="range" min="50" max="275" step="5" value="180"><span class="wwx-btn" data-step="1">+</span><b>180 °C</b></div>`.
+  While dragging only the value `<b>` and the fill change, `data-name=value` is sent via `wwx.send` on release; −/+ and the keyboard send like the stepper `data-delay` ms (default 800) after the last change. −/+ (fine steps) and `<b>` are optional, an unchanged value is not sent.
+  `ticks` shows a mark per step (up to 40 steps), color like `wwx-progress` (accent, palette color, role, own via `--wwx-slide-fill`), states `disabled`, `busy`, `error` on the box.
+
+New in v1.16:
+
+* The margins of a module tile (`--wwx-body-margin`) are now the padding of `<html>` (`box-sizing: border-box`) instead of the margin of `<body>`. As in an HTML box, `html, body { height: 100% }` is then the visible height within the margins, not 100% plus the margins. This also applies to `wwx-scroll`, which was too high by the margins in module tiles so far.
+  Not covered: `position: absolute` without a positioned ancestor and `vh`/`vw` still refer to the whole tile without margins. Remedy in the content, e.g. `body { position: relative; min-height: 100%; }` or `%` instead of `vh`.
+
+New in v1.17 (feedback from bumaas):
+
+* `data-wwx-number`: numbers in the language of the page or browser (decimal and thousands separator), `<span data-wwx-number="1950.5" data-wwx-digits="1">1,950.5</span> W`. Raw value with a dot, `data-wwx-digits` optional (otherwise the digits of the raw value), after replacing the content `wwx.numbers()` or `wwx.init()`.
+* Error hint on touch devices (`wwx-hint`): there is no tooltip there, so a rejected click shows the message for a few seconds next to the element; a tap anywhere closes it. With the mouse the error color and tooltip stay. Own messages: `wwx.hint('Text', element)`.
+* Design guide: section 5.1 about the Visu Tile of the VisuToolkit (clicks without a webhook).
+
+New in v1.18 (feedback from bumaas):
+
+* `wwx-dir`: direction arrow turned by `--wwx-dir` (e.g. `248deg`), for wind direction or sun position. `from` turns it by 180° (wind direction = where it comes from), `ring` with a circle and a north mark, `accent`, own color via `--wwx-dir-color`, size via `--wwx-dir-size`.
+* `wwx-spark` with columns: `<rect class="bar" …>` instead of or next to the line, e.g. rain or PV yield per hour; colors like the line.
+* `data-confirm="Shut off the water?"`: confirmation before clicks with consequences on elements with `data-refresh`. The first click shows the question next to the element, a second one within 4 s sends.
+* `--wwx-device-max`: highest height for the picture of `wwx-device` (narrow, tall devices).
+* `wwx-spark` keeps 8 px space below (like `wwx-kpi`), in `wwx-kpi` the unit sits on the baseline like in `wwx-label`.
 
 General:
 
@@ -183,7 +190,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.17.20261213"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.18.20261221"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -267,6 +274,16 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.18.20261221
+
+* _NEW_: Direction arrow `wwx-dir` (`--wwx-dir`, `from`, `ring`, `accent`) for wind direction and sun position (wish of bumaas)
+* _NEW_: Columns in `wwx-spark` (`rect.bar`), e.g. rain per hour (wish of bumaas)
+* _NEW_: Confirmation `data-confirm` before clicks with consequences, a second click within 4 s sends (wish of bumaas)
+* _NEW_: Highest height for the device picture via `--wwx-device-max` (wish of bumaas)
+* _CHG_: Unit in `wwx-kpi` on the baseline like in `wwx-label`, badges stay centered and move to the next line in narrow cards instead of leaving the card
+* _FIX_: Space below `wwx-spark` was missing, a following `wwx-kpi` touched the curve
+* _CHG_: Design guide with section 4.23 Direction and 4.24 Confirmation, weather tile in the demo
 
 v1.17.20261213
 

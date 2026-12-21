@@ -169,7 +169,7 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 ```
 
 * For overview tiles (system, integrity, counters). Label on top (upper case, dimmed) with a 24×24 line icon – the `stroke` is drawn in the accent color, no fill.
-* Value `<b>`: `<small>` sticks to the value (unit, "/ 45"), badges keep their gap. Sub line `<i>` optional.
+* Value `<b>`: `<small>` sticks to the value (unit, "/ 45") and sits on the baseline like in `wwx-label` (since v1.18), badges keep their gap, stay centered and move to the next line in narrow cards. Sub line `<i>` optional.
 * Minimum card width: `style="--wwx-kpi-min: 100px"` (default 120 px), the grid wraps by itself.
 
 ### 4.11 Empty states
@@ -234,6 +234,8 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 
 * Small history (e.g. the last 14 days) without axes. The server scales the points to the viewBox 300 × 40 with y between 2 and 38, so the line is not clipped at the edge. The SVG stretches to the width of the tile.
 * `band` (target range in the ok color), `grid` (thin line, e.g. start of a week) and `line` (history in the content color). Only the line is required.
+* Columns instead of the line (since v1.18), e.g. rain, consumption or PV yield per hour: one `<rect class="bar" x="…" y="…" width="9" height="…"/>` per value, the server computes position and size in the viewBox (bottom at y = 40, a small gap between the columns; for 24 hours e.g. 12.5 wide each with a 9 wide column). Colors like the line, `accent` is recommended. Simply leave out empty values.
+* Below the curve follows a gap of 8 px like below `wwx-kpi` (since v1.18), none as the last element.
 * `accent` on the SVG: history and range in the color of the visu charts (`--chart-color` of the design, otherwise the accent color). Individually via `--wwx-spark-line` and `--wwx-spark-band`, e.g. only the line: `style="--wwx-spark-line: var(--accent-color)"`.
 * No colors in the SVG, they come from `wwx.css`. The one exception is `fill="none"` on the line, so it is not filled black when the CSS is not loaded.
 
@@ -284,7 +286,7 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * Picture on the left, content on the right with a thin dividing line. On narrow tiles (below 280 px) the picture moves above the content.
 * The server chooses the picture by the state (`src`). `off` shows it gray and dimmed, so one picture per device is usually enough.
 * In an HTML box the picture must be reachable via a URL (e.g. below `/user/`) or embedded as data URI.
-* Width via `--wwx-device-size` (default 72 px).
+* Width via `--wwx-device-size` (default 72 px). For narrow, tall devices (water softener, fridge) `--wwx-device-max` limits the height (since v1.18, default no limit), e.g. `style="--wwx-device-max: 160px"`; the picture keeps its proportions and gets narrower.
 
 ### 4.20 Open an object – `data-open`
 
@@ -326,6 +328,29 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * `data-wwx-digits` sets the fraction digits (optional, otherwise as many as in the raw value).
 * The unit stays outside, e.g. in `<small>`. If the value is not a number, the fallback text stays.
 * Formatted on load and after every exchange of the content (`wwx.init()`), on its own via `wwx.numbers()`.
+
+### 4.23 Direction – `wwx-dir`
+
+```html
+<b>0.3<small> m/s</small><i class="wwx-dir from" style="--wwx-dir: 248deg" title="WSW"></i></b>
+<i class="wwx-dir ring accent" style="--wwx-dir: 135deg" title="Sun 135°"></i>
+```
+
+* Small arrow turned by `--wwx-dir` (`0deg` = up/north, clockwise), e.g. for wind direction or sun position. CSS only, the server writes the angle.
+* `from`: the angle says where something comes from – that is how wind direction is given (248° = wind from WSW). The arrow then points the other way, where the wind blows. For the sun position (azimuth) without `from`.
+* Without a class it has the line height (1em) and fits next to a value in `wwx-kpi`, `wwx-label` or a table cell. `ring` shows it in a small circle with a mark at the top for north (2em); compass points as text stay with the tile (language), e.g. in the sub line or the `title`.
+* Arrow in the content color, `accent` like `wwx-spark`, own color via `--wwx-dir-color`, size via `--wwx-dir-size`.
+
+### 4.24 Confirmation – `data-confirm`
+
+```html
+<span class="wwx-btn red" data-refresh="water" data-args="stop=1" data-confirm="Shut off the water?">Shut off</span>
+```
+
+* For clicks with consequences (shut off the water, arm the alarm, restart). The first click shows the question as a hint next to the element and highlights it with an outline, only a second click within 4 s sends. A tap elsewhere or the time running out cancels.
+* Works on every element with `data-refresh` (badge, button, `wwx-run`, refresh button), not on the stepper and the slider.
+* Deliberately no browser dialog (`confirm()`): the apps and the frame of a tile do not show it reliably.
+* Use it sparingly – what can easily be switched back needs no question.
 
 ## 5. Technique
 

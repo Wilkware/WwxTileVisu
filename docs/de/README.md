@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.17.20261213-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.18.20261221-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -100,40 +100,6 @@ Bausteine ab v1.11:
 * `wwx-check`: Mehrfachauswahl, Schalter (`wwx-toggle`) in dieser Gruppe zeigen ein Häkchen, wenn sie an sind. Im Unterschied zu `wwx-pick` (genau eins, ohne Häkchen) sieht man so, dass mehrere gehen.
 * Elemente mit `data-refresh` und der Klasse `disabled` rufen den Webhook nicht mehr auf.
 
-Neu in v1.17 (Rückmeldungen von bumaas):
-
-* `data-wwx-number`: Zahlen passend zur Sprache der Seite bzw. des Browsers (Dezimal- und Tausendertrennzeichen), `<span data-wwx-number="1950.5" data-wwx-digits="1">1.950,5</span> W`. Rohwert mit Punkt, `data-wwx-digits` optional (sonst die Stellen des Rohwerts), nach dem Austausch des Inhalts `wwx.numbers()` bzw. `wwx.init()`.
-* Fehlerhinweis auf Touch-Geräten (`wwx-hint`): Dort gibt es keinen Tooltip, ein abgewiesener Klick zeigt die Meldung deshalb einige Sekunden am Element; ein Tipp irgendwo schließt ihn. Mit der Maus bleibt es bei Fehlerfarbe und Tooltip. Eigene Meldungen: `wwx.hint('Text', element)`.
-* Design-Leitfaden: Abschnitt 5.1 zur Visu Kachel aus dem VisuToolkit (Klicks ohne Webhook).
-
-Neu in v1.16:
-
-* Die Ränder einer Modul-Kachel (`--wwx-body-margin`) sind jetzt der Innenabstand von `<html>` (`box-sizing: border-box`) statt des Rands von `<body>`. Wie in einer HTML-Box ist `html, body { height: 100% }` damit die sichtbare Höhe innerhalb der Ränder, nicht 100 % plus Rand. Das gilt auch für `wwx-scroll`, das in Modul-Kacheln bisher um die Ränder zu hoch war.
-  Nicht abgedeckt: `position: absolute` ohne positionierten Vorfahren sowie `vh`/`vw` beziehen sich weiter auf die ganze Kachel ohne Ränder. Abhilfe im Inhalt, z. B. `body { position: relative; min-height: 100%; }` bzw. `%` statt `vh`.
-
-Neu in v1.15 (Wunsch von bumaas):
-
-* `wwx-progress`: Fortschrittsbalken mit Text im Balken, `<div class="wwx-progress" style="--wwx-progress-value: 98%"><span>Noch 0:01 h</span><b>98 %</b></div>`.
-  Die Schrift wechselt an der Füllkante die Farbe und bleibt auf beiden Seiten lesbar. Füllung in Akzentfarbe, Palettenfarbe oder Rolle (`is-ok` …), `off` = Gerät aus (grau, `--disabled-color` der Visu), `novalue` = kein Messwert.
-  Eigene Farben je Element: `--wwx-progress-fill` (Füllung), `--wwx-progress-text` (Schrift auf der Füllung).
-* `wwx-device`: Gerätebild links, Inhalt rechts mit Trennlinie: `<div class="wwx-device"><img src="…" alt=""><div>…</div></div>`. Das Bild wählt der Server nach dem Status, `off` zeigt es grau und gedimmt. Breite über `--wwx-device-size` (Standard 72 px), in schmalen Kacheln (unter 280 px) rutscht das Bild über den Inhalt.
-* `data-open="schluessel"`: Ein Klick öffnet das Objekt als maximierte Kachel, z. B. eine Variable mit Auswahl als Liste („Programm wählen“). Aufgebaut wie die Klicks: `data-open` → `wwx.open(key)`, die Standardumsetzung schlägt den Schlüssel in `wwx.objects` nach (`<script>wwx.objects = {program: 12345};</script>`) und ruft `openObject(id)` des HTML-SDK.
-  Eine Zahl ohne Eintrag gilt selbst als ID (Kurzform). `openObject()` gibt es nur in Modul-Kacheln (ab Symcon 8.2); ohne sie (z. B. in einer HTML-Box) oder bei unbekanntem Schlüssel setzt `wwx.js` das Element auf `disabled` mit Hinweis. Ändert sich die Zuordnung, `wwx.objects` ersetzen und `wwx.init()` aufrufen. Austauschbar wie `wwx.send` über `wwx.open = function (key) { … }`.
-
-* `wwx-slide`: Schieberegler, der auf Stufen einrastet (natives `<input type="range">` mit `step`), z. B. die Solltemperatur eines Backofens (Wunsch von bumaas):
-  `<div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C"><span class="wwx-btn" data-step="-1">&minus;</span><input type="range" min="50" max="275" step="5" value="180"><span class="wwx-btn" data-step="1">+</span><b>180 °C</b></div>`.
-  Beim Ziehen ändern sich nur Wert `<b>` und Füllung, gesendet wird `data-name=Wert` über `wwx.send` beim Loslassen; −/+ und Tastatur senden wie der Stepper `data-delay` ms (Standard 800) nach der letzten Änderung. −/+ (Feinschritte) und `<b>` sind optional, ein unveränderter Wert wird nicht gesendet.
-  `ticks` zeigt eine Marke je Stufe (bis 40 Stufen), Farbe wie bei `wwx-progress` (Akzent, Palettenfarbe, Rolle, eigene über `--wwx-slide-fill`), Zustände `disabled`, `busy`, `error` an der Box.
-
-Neu in v1.14:
-
-* Zustände folgen den Rollenfarben: Fehler (`error` an Knöpfen und Badges, `wwx-alert`) in `--wwx-error`, OK (`wwx-state`, Sollbereich von `wwx-range` und `wwx-spark`) in `--wwx-ok`, `wwx-range warn` in `--wwx-warning`.
-
-Neu in v1.13:
-
-* `wwx-run`: runder Startknopf wie bei Skripten in der Visu (Wunsch von bumaas). Beim Ausführen dreht sich ein Bogen um den Knopf, mindestens eine Umdrehung.
-* `wwx.version` und `wwx.api`, dazu `@version` im Kopf von `wwx.js` und `wwx.css`. Jedes Release enthält `wwx.js`, `wwx.css` und das Manifest `wwx.json`.
-
 Neu in v1.12:
 
 * Rollenfarben: `--wwx-all`, `--wwx-error`, `--wwx-event`, `--wwx-warning`, `--wwx-info`, `--wwx-ok`, `--wwx-neutral` mit den Klassen `is-all` … `is-neutral` für Badges, Knöpfe und Zeitachse. Standardmäßig zeigen sie auf die Palettenfarben (Fehler = Rot …), umstellen z. B. mit `<style>:root { --wwx-event: #1abc9c; }</style>`. Die Farbklassen (`red` …) bleiben unverändert.
@@ -143,6 +109,47 @@ Neu in v1.12:
 * `wwx-spark accent` nutzt `--chart-color` aus dem Design der Visu, sonst wie bisher die Akzentfarbe.
 * Klicks laufen über `wwx.send(key, args)` (Standard wie bisher `./hook/refresh`, Ergebnis `{ok, skipped, message}`), austauschbar für andere Wege. `wwx.init()` wendet Filter und relative Zeiten nach einem Austausch des Inhalts erneut an.
 * Rand von `body` über `--wwx-body-margin`, Standard weiter 0 (die Visu setzt die Ränder einer HTML-Box außerhalb). Eine Modul-Kachel setzt damit die Ränder von Symcon: `:root { --wwx-body-margin: var(--margin-top) var(--margin-side) var(--margin-bottom); }`.
+
+Neu in v1.13:
+
+* `wwx-run`: runder Startknopf wie bei Skripten in der Visu (Wunsch von bumaas). Beim Ausführen dreht sich ein Bogen um den Knopf, mindestens eine Umdrehung.
+* `wwx.version` und `wwx.api`, dazu `@version` im Kopf von `wwx.js` und `wwx.css`. Jedes Release enthält `wwx.js`, `wwx.css` und das Manifest `wwx.json`.
+
+Neu in v1.14:
+
+* Zustände folgen den Rollenfarben: Fehler (`error` an Knöpfen und Badges, `wwx-alert`) in `--wwx-error`, OK (`wwx-state`, Sollbereich von `wwx-range` und `wwx-spark`) in `--wwx-ok`, `wwx-range warn` in `--wwx-warning`.
+
+Neu in v1.15 (Wunsch von bumaas):
+
+* `wwx-progress`: Fortschrittsbalken mit Text im Balken, `<div class="wwx-progress" style="--wwx-progress-value: 98%"><span>Noch 0:01 h</span><b>98 %</b></div>`.
+  Die Schrift wechselt an der Füllkante die Farbe und bleibt auf beiden Seiten lesbar. Füllung in Akzentfarbe, Palettenfarbe oder Rolle (`is-ok` …), `off` = Gerät aus (grau, `--disabled-color` der Visu), `novalue` = kein Messwert.
+  Eigene Farben je Element: `--wwx-progress-fill` (Füllung), `--wwx-progress-text` (Schrift auf der Füllung).
+* `wwx-device`: Gerätebild links, Inhalt rechts mit Trennlinie: `<div class="wwx-device"><img src="…" alt=""><div>…</div></div>`. Das Bild wählt der Server nach dem Status, `off` zeigt es grau und gedimmt. Breite über `--wwx-device-size` (Standard 72 px), in schmalen Kacheln (unter 280 px) rutscht das Bild über den Inhalt.
+* `data-open="schluessel"`: Ein Klick öffnet das Objekt als maximierte Kachel, z. B. eine Variable mit Auswahl als Liste („Programm wählen“). Aufgebaut wie die Klicks: `data-open` → `wwx.open(key)`, die Standardumsetzung schlägt den Schlüssel in `wwx.objects` nach (`<script>wwx.objects = {program: 12345};</script>`) und ruft `openObject(id)` des HTML-SDK.
+  Eine Zahl ohne Eintrag gilt selbst als ID (Kurzform). `openObject()` gibt es nur in Modul-Kacheln (ab Symcon 8.2); ohne sie (z. B. in einer HTML-Box) oder bei unbekanntem Schlüssel setzt `wwx.js` das Element auf `disabled` mit Hinweis. Ändert sich die Zuordnung, `wwx.objects` ersetzen und `wwx.init()` aufrufen. Austauschbar wie `wwx.send` über `wwx.open = function (key) { … }`.
+* `wwx-slide`: Schieberegler, der auf Stufen einrastet (natives `<input type="range">` mit `step`), z. B. die Solltemperatur eines Backofens (Wunsch von bumaas):
+  `<div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C"><span class="wwx-btn" data-step="-1">&minus;</span><input type="range" min="50" max="275" step="5" value="180"><span class="wwx-btn" data-step="1">+</span><b>180 °C</b></div>`.
+  Beim Ziehen ändern sich nur Wert `<b>` und Füllung, gesendet wird `data-name=Wert` über `wwx.send` beim Loslassen; −/+ und Tastatur senden wie der Stepper `data-delay` ms (Standard 800) nach der letzten Änderung. −/+ (Feinschritte) und `<b>` sind optional, ein unveränderter Wert wird nicht gesendet.
+  `ticks` zeigt eine Marke je Stufe (bis 40 Stufen), Farbe wie bei `wwx-progress` (Akzent, Palettenfarbe, Rolle, eigene über `--wwx-slide-fill`), Zustände `disabled`, `busy`, `error` an der Box.
+
+Neu in v1.16:
+
+* Die Ränder einer Modul-Kachel (`--wwx-body-margin`) sind jetzt der Innenabstand von `<html>` (`box-sizing: border-box`) statt des Rands von `<body>`. Wie in einer HTML-Box ist `html, body { height: 100% }` damit die sichtbare Höhe innerhalb der Ränder, nicht 100 % plus Rand. Das gilt auch für `wwx-scroll`, das in Modul-Kacheln bisher um die Ränder zu hoch war.
+  Nicht abgedeckt: `position: absolute` ohne positionierten Vorfahren sowie `vh`/`vw` beziehen sich weiter auf die ganze Kachel ohne Ränder. Abhilfe im Inhalt, z. B. `body { position: relative; min-height: 100%; }` bzw. `%` statt `vh`.
+
+Neu in v1.17 (Rückmeldungen von bumaas):
+
+* `data-wwx-number`: Zahlen passend zur Sprache der Seite bzw. des Browsers (Dezimal- und Tausendertrennzeichen), `<span data-wwx-number="1950.5" data-wwx-digits="1">1.950,5</span> W`. Rohwert mit Punkt, `data-wwx-digits` optional (sonst die Stellen des Rohwerts), nach dem Austausch des Inhalts `wwx.numbers()` bzw. `wwx.init()`.
+* Fehlerhinweis auf Touch-Geräten (`wwx-hint`): Dort gibt es keinen Tooltip, ein abgewiesener Klick zeigt die Meldung deshalb einige Sekunden am Element; ein Tipp irgendwo schließt ihn. Mit der Maus bleibt es bei Fehlerfarbe und Tooltip. Eigene Meldungen: `wwx.hint('Text', element)`.
+* Design-Leitfaden: Abschnitt 5.1 zur Visu Kachel aus dem VisuToolkit (Klicks ohne Webhook).
+
+Neu in v1.18 (Rückmeldungen von bumaas):
+
+* `wwx-dir`: Richtungspfeil, gedreht über `--wwx-dir` (z. B. `248deg`), für Windrichtung oder Sonnenstand. `from` dreht ihn um 180° (Windrichtung = woher), `ring` mit Kreis und Nordmarke, `accent`, eigene Farbe über `--wwx-dir-color`, Größe über `--wwx-dir-size`.
+* `wwx-spark` mit Säulen: `<rect class="bar" …>` statt bzw. neben der Linie, z. B. Regen oder PV-Ertrag je Stunde; Farben wie die Linie.
+* `data-confirm="Wasser absperren?"`: Rückfrage vor folgenreichen Klicks an Elementen mit `data-refresh`. Der erste Klick zeigt die Frage am Element, ein zweiter innerhalb von 4 s sendet.
+* `--wwx-device-max`: Höchsthöhe für das Bild von `wwx-device` (schmale, hohe Geräte).
+* `wwx-spark` hält unten 8 px Abstand (wie `wwx-kpi`), in `wwx-kpi` steht die Einheit wie bei `wwx-label` auf der Grundlinie.
 
 Allgemein:
 
@@ -183,7 +190,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.17.20261213"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.18.20261221"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -267,6 +274,16 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.18.20261221
+
+* _NEU_: Richtungspfeil `wwx-dir` (`--wwx-dir`, `from`, `ring`, `accent`) für Windrichtung und Sonnenstand (Wunsch von bumaas)
+* _NEU_: Säulen in `wwx-spark` (`rect.bar`), z. B. Regen je Stunde (Wunsch von bumaas)
+* _NEU_: Rückfrage `data-confirm` vor folgenreichen Klicks, zweiter Klick innerhalb von 4 s sendet (Wunsch von bumaas)
+* _NEU_: Höchsthöhe für das Gerätebild über `--wwx-device-max` (Wunsch von bumaas)
+* _CHG_: Einheit in `wwx-kpi` auf der Grundlinie wie bei `wwx-label`, Badges bleiben mittig und rutschen in schmalen Karten in die nächste Zeile, statt über den Rand zu ragen
+* _FIX_: Unter `wwx-spark` fehlte der Abstand, ein folgendes `wwx-kpi` stieß an die Kurve
+* _CHG_: Design-Leitfaden mit Abschnitt 4.23 Richtung und 4.24 Rückfrage, Wetter-Kachel in der Demo
 
 v1.17.20261213
 

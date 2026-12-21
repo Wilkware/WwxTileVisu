@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.17.20261213"></script>' . $html; -->
-<script src="../wwx.js?v=1.17.20261213"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.18.20261221"></script>' . $html; -->
+<script src="../wwx.js?v=1.18.20261221"></script>
 <!-- Demo only: fonts like in the tile visualization (Poppins, digits 0-9 from Roboto);
      in a tile they come from the visualization itself, nothing is loaded from Google -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -256,6 +256,37 @@
         <svg class="wwx-spark" viewBox="0 0 300 40" preserveAspectRatio="none" style="--wwx-spark-line: var(--accent-color)">
             <polyline class="line" fill="none" points="0,20 60,22 120,26 180,24 240,16 300,18"/>
         </svg>
+    </div>
+
+    <!-- 6b. Weather station: columns, direction, units on the baseline (feedback of bumaas) -->
+    <div class="demo-tile">
+        <h2>Weather <small>wwx-spark bars · wwx-dir · data-confirm</small></h2>
+        <div class="wwx-label"><span>Temperature <i>stable</i></span><b>7.8<small> °C</small></b></div>
+        <svg class="wwx-spark accent" viewBox="0 0 300 40" preserveAspectRatio="none">
+            <line class="grid" x1="150" y1="0" x2="150" y2="40"/>
+            <polyline class="line" fill="none" points="0,14 30,13 60,18 90,19 120,22 150,26 180,20 210,12 240,10 270,13 300,15"/>
+        </svg>
+        <div class="wwx-kpi" style="--wwx-kpi-min: 100px">
+            <div><span class="wwx-kpi-label">Humidity</span><b>90<small> %</small></b><i>7.4 g/m³</i></div>
+            <div><span class="wwx-kpi-label">Wind</span><b>0.3<small> m/s</small><i class="wwx-dir from" style="--wwx-dir: 248deg" title="WSW"></i></b><i>WSW, gusts 0.5</i></div>
+            <div><span class="wwx-kpi-label">Pressure</span><b>1012<small> mbar</small></b><i>stable, +0.4 in 3 h</i></div>
+        </div>
+        <div class="wwx-label"><span>Rain <i>per hour, 24 h</i></span><b>2.8<small> mm</small></b></div>
+        <svg class="wwx-spark accent" viewBox="0 0 300 40" preserveAspectRatio="none">
+            <line class="grid" x1="150" y1="0" x2="150" y2="40"/>
+            <rect class="bar" x="126.75" y="32.8" width="9" height="7.2"/><rect class="bar" x="139.25" y="22" width="9" height="18"/><rect class="bar" x="151.75" y="4" width="9" height="36"/><rect class="bar" x="164.25" y="14.8" width="9" height="25.2"/><rect class="bar" x="176.75" y="29.2" width="9" height="10.8"/><rect class="bar" x="239.25" y="36.4" width="9" height="3.6"/>
+        </svg>
+        <div class="demo-row">
+            <span class="demo-cap">wwx-dir ring: wind from WSW (from), sun azimuth 135° (accent), own size</span>
+            <i class="wwx-dir ring from" style="--wwx-dir: 248deg" title="Wind from WSW"></i>
+            <i class="wwx-dir ring accent" style="--wwx-dir: 135deg" title="Sun 135°"></i>
+            <i class="wwx-dir ring" style="--wwx-dir: 0deg; --wwx-dir-size: 48px" title="North"></i>
+        </div>
+        <div class="demo-row">
+            <span class="demo-cap">data-confirm: first click asks, second click within 4 s sends</span>
+            <span class="wwx-btn red" data-refresh="water" data-args="stop=1" data-confirm="Shut off the water?">Shut off</span>
+            <button type="button" class="wwx-run stop red" data-refresh="water" data-args="stop=1" data-confirm="Shut off the water?" title="Shut off"></button>
+        </div>
     </div>
 
     <!-- 7. Timeline -->
