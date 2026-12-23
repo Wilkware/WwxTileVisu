@@ -12,11 +12,11 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.18.20261221
+ * @version       1.19.20261223
  * 
  */
 
-/* palette colors, overridable per tile, e.g. <style>:root { --wwx-red: #e53935; }</style> (since v1.7) */
+/* palette colors, overridable per tile, e.g. <style>:root { --wwx-red: #e53935; }</style> (since v1.7, brown since v1.19) */
 :root {
     --wwx-green: rgb(88, 169, 6);
     --wwx-blue: rgb(17, 160, 243);
@@ -25,21 +25,24 @@
     --wwx-red: rgb(243, 90, 44);
     --wwx-violet: rgb(134, 25, 230);
     --wwx-gray: rgb(153, 154, 156);
+    --wwx-brown: rgb(167, 84, 6);
 }
 
 /**
  * Role colors (since v1.12): what a color means, mapped to a palette color by default.
  * Change the meaning, not the palette: <style>:root { --wwx-event: #1abc9c; }</style>
- * Classes is-all, is-error, is-event, is-warning, is-info, is-ok, is-neutral on badges,
+ * Classes is-all, is-error, is-event, is-warning, is-info, is-task, is-ok, is-neutral on badges,
  * buttons and timeline bars use the role; the color classes (red, green ...) stay as they are.
  * The error state of refresh button, badge, button and start button uses --wwx-error as well.
+ * Since v1.19: task = something has to be done (blue), info is green instead of blue.
  */
 :root {
     --wwx-all: var(--wwx-violet);
     --wwx-error: var(--wwx-red);
     --wwx-event: var(--wwx-orange);
     --wwx-warning: var(--wwx-yellow);
-    --wwx-info: var(--wwx-blue);
+    --wwx-info: var(--wwx-green);
+    --wwx-task: var(--wwx-blue);
     --wwx-ok: var(--wwx-green);
     --wwx-neutral: var(--wwx-gray);
 }
@@ -549,6 +552,10 @@ body:has(> .wwx-scroll) {
     background-color: var(--wwx-red);
 }
 
+.wwx-badge.brown {
+    background-color: var(--wwx-brown);
+}
+
 /**
  * Refresh button and header line (since v1.5)
  *
@@ -680,6 +687,10 @@ body:has(> .wwx-scroll) {
 
 .wwx-badge.violet {
     --wwx-tint: var(--wwx-violet);
+}
+
+.wwx-badge.brown {
+    --wwx-tint: var(--wwx-brown);
 }
 
 .wwx-badge.tint {
@@ -911,6 +922,10 @@ body:has(> .wwx-scroll) {
     --wwx-tint: var(--wwx-gray);
 }
 
+.wwx-btn.brown {
+    --wwx-tint: var(--wwx-brown);
+}
+
 /* selected / on: full color (text color see 'Readability' below) */
 .wwx-btn.accent:not(.tint),
 .wwx-btn.green:not(.tint),
@@ -919,7 +934,8 @@ body:has(> .wwx-scroll) {
 .wwx-btn.orange:not(.tint),
 .wwx-btn.red:not(.tint),
 .wwx-btn.violet:not(.tint),
-.wwx-btn.gray:not(.tint) {
+.wwx-btn.gray:not(.tint),
+.wwx-btn.brown:not(.tint) {
     color: rgb(255, 255, 255);
     background-color: var(--wwx-tint);
 }
@@ -960,6 +976,11 @@ body:has(> .wwx-scroll) {
     --wwx-tint: var(--wwx-info);
 }
 
+.wwx-badge.is-task,
+.wwx-btn.is-task {
+    --wwx-tint: var(--wwx-task);
+}
+
 .wwx-badge.is-ok,
 .wwx-btn.is-ok {
     --wwx-tint: var(--wwx-ok);
@@ -970,8 +991,8 @@ body:has(> .wwx-scroll) {
     --wwx-tint: var(--wwx-neutral);
 }
 
-.wwx-badge:is(.is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint),
-.wwx-btn:is(.is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint) {
+.wwx-badge:is(.is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral):not(.tint),
+.wwx-btn:is(.is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral):not(.tint) {
     background-color: var(--wwx-tint);
 }
 
@@ -985,8 +1006,8 @@ body:has(> .wwx-scroll) {
  *   on light cards, --wwx-tint-mix-dark (default 60%) on dark cards (class 'wwx-dark' from wwx.js).
  * Example: <style>:root { --wwx-contrast-l: .6; }</style>
  */
-.wwx-badge:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint),
-.wwx-btn:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.tint) {
+.wwx-badge:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .brown, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral):not(.tint),
+.wwx-btn:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .brown, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral):not(.tint) {
     color: oklch(from var(--wwx-tint) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0);
 }
 
@@ -1095,6 +1116,10 @@ body:has(> .wwx-scroll) {
     --wwx-tint: var(--wwx-gray);
 }
 
+.wwx-run.brown {
+    --wwx-tint: var(--wwx-brown);
+}
+
 .wwx-run.is-all {
     --wwx-tint: var(--wwx-all);
 }
@@ -1115,6 +1140,10 @@ body:has(> .wwx-scroll) {
     --wwx-tint: var(--wwx-info);
 }
 
+.wwx-run.is-task {
+    --wwx-tint: var(--wwx-task);
+}
+
 .wwx-run.is-ok {
     --wwx-tint: var(--wwx-ok);
 }
@@ -1124,7 +1153,7 @@ body:has(> .wwx-scroll) {
 }
 
 /* --on-accent-color only fits the accent, other colors follow the readability rule */
-.wwx-run:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral) {
+.wwx-run:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .brown, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral) {
     color: oklch(from var(--wwx-tint) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0);
 }
 
@@ -1249,6 +1278,10 @@ body:has(> .wwx-scroll) {
     --wwx-slide-fill: var(--wwx-gray);
 }
 
+.wwx-slide.brown {
+    --wwx-slide-fill: var(--wwx-brown);
+}
+
 .wwx-slide.is-all {
     --wwx-slide-fill: var(--wwx-all);
 }
@@ -1267,6 +1300,10 @@ body:has(> .wwx-scroll) {
 
 .wwx-slide.is-info {
     --wwx-slide-fill: var(--wwx-info);
+}
+
+.wwx-slide.is-task {
+    --wwx-slide-fill: var(--wwx-task);
 }
 
 .wwx-slide.is-ok {
@@ -1828,6 +1865,11 @@ body:has(> .wwx-scroll) {
     --wwx-timeline-color: var(--wwx-gray);
 }
 
+.wwx-timeline > i.brown,
+.wwx-timeline-key.brown {
+    --wwx-timeline-color: var(--wwx-brown);
+}
+
 .wwx-timeline > i.is-all,
 .wwx-timeline-key.is-all {
     --wwx-timeline-color: var(--wwx-all);
@@ -1851,6 +1893,11 @@ body:has(> .wwx-scroll) {
 .wwx-timeline > i.is-info,
 .wwx-timeline-key.is-info {
     --wwx-timeline-color: var(--wwx-info);
+}
+
+.wwx-timeline > i.is-task,
+.wwx-timeline-key.is-task {
+    --wwx-timeline-color: var(--wwx-task);
 }
 
 .wwx-timeline > i.is-ok,
@@ -1978,6 +2025,10 @@ th.wwx-timeline-col {
     --wwx-progress-fill: var(--wwx-gray);
 }
 
+.wwx-progress.brown {
+    --wwx-progress-fill: var(--wwx-brown);
+}
+
 .wwx-progress.is-all {
     --wwx-progress-fill: var(--wwx-all);
 }
@@ -1998,6 +2049,10 @@ th.wwx-timeline-col {
     --wwx-progress-fill: var(--wwx-info);
 }
 
+.wwx-progress.is-task {
+    --wwx-progress-fill: var(--wwx-task);
+}
+
 .wwx-progress.is-ok {
     --wwx-progress-fill: var(--wwx-ok);
 }
@@ -2007,7 +2062,7 @@ th.wwx-timeline-col {
 }
 
 /* text on a palette or role color: dark on light colors, white on dark ones (see 'Readability') */
-.wwx-progress:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral) {
+.wwx-progress:is(.green, .blue, .yellow, .orange, .red, .violet, .gray, .brown, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral) {
     --wwx-progress-text: oklch(from var(--wwx-progress-fill) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0);
 }
 
@@ -2114,11 +2169,11 @@ th.wwx-timeline-col {
  * data-refresh, filter badges) gets a stronger background - except selected (full color),
  * disabled and busy ones.
  */
-.wwx-btn:not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(:disabled, .disabled, .busy):hover {
+.wwx-btn:not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray, .brown, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral):not(:disabled, .disabled, .busy):hover {
     background-color: rgb(from var(--content-color) r g b / 14%);
 }
 
-.wwx-badge:is([data-refresh], .wwx-pick[data-filter] [data-v]):not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-ok, .is-neutral):not(.disabled, .busy):hover {
+.wwx-badge:is([data-refresh], .wwx-pick[data-filter] [data-v]):not(.accent, .green, .blue, .yellow, .orange, .red, .violet, .gray, .brown, .is-all, .is-error, .is-event, .is-warning, .is-info, .is-task, .is-ok, .is-neutral):not(.disabled, .busy):hover {
     background-color: rgb(from var(--content-color) r g b / 16%);
 }
 

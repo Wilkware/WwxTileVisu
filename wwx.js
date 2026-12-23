@@ -13,7 +13,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.18.20261221
+ * @version       1.19.20261223
  *
 **/
 
@@ -21,7 +21,7 @@
 
 // Version of wwx.js and wwx.css (must match '@version' in both headers) and the major version of the public
 // API (window.wwx, the 'wwx-' classes, the answer {ok, skipped, message}); API only changes on breaking changes.
-var VERSION = '1.18.20261221';
+var VERSION = '1.19.20261223';
 var API = 1;
 
 // UI texts (German or English by page/browser language), override in a tile e.g.: wwx.text.of = 'aus';

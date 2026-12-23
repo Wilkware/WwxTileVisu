@@ -25,12 +25,15 @@ The most important rule: **role colors show a state or a meaning, the accent col
 | Warning | `is-warning` / `--wwx-warning` | yellow | warning, roadworks |
 | Event / urgent hint | `is-event` / `--wwx-event` | orange | event, "Today" |
 | Success / OK | `is-ok` / `--wwx-ok` | green | success, "All good" |
-| Info / task | `is-info` / `--wwx-info` | blue | info, hint, task |
+| Task (since v1.19) | `is-task` / `--wwx-task` | blue | something has to be done: change the filter, put out the bin |
+| Info | `is-info` / `--wwx-info` | green (blue up to v1.18) | message that needs no action: hint, update available |
 | Neutral | `is-neutral` / `--wwx-neutral` | gray | user, undetermined |
 | "All" in filters | `is-all` / `--wwx-all` | violet | always "All" |
 | Past / unimportant | no color + `wwx-dim` | – | over, open |
 
 * **Role instead of color:** for a state use the role class (`is-error`), not the color (`red`). If someone changes the meaning, the tile follows. The color classes (`red`, `green` …) stay for free design without a fixed meaning, e.g. the frost zone of `wwx-range` or "shorter than usual" in `wwx-timeline`.
+* **Info or OK:** both are green, but they mean different things. Info is a message (something to know), OK a checked state (check mark, target range, "done", "All good"). If someone has to act, it is a task (`is-task`). Choose the role by its meaning, then the tile still fits when someone changes a color.
+* **Palette:** green, blue, yellow, orange, red, violet, gray and brown (`brown`, since v1.19, without a fixed role). Turquoise is deliberately not a palette color, it is the default accent color of Symcon.
 * **Control with meaning** may use a role color (filter "Error" `is-error`, group "Vehicles" `is-ok`): selected solid, otherwise the same role `tint`.
 * `tint` = colored text on a light tint.
 * **Text color:** it follows the background. On solid colors it is dark or white depending on the lightness of the color; on accent the visu's "content on accent" from the design applies (`--on-accent-color`, in an HTML box with newer Symcon versions), otherwise the same rule. With `tint` it is mixed from the color and the content color, with more color in the dark theme. Own colors therefore need no own text color.

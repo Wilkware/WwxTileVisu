@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.18.20261221-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.19.20261223-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -39,7 +39,7 @@ Tabellenstile (`<table class="wwx ...">`):
 * Spaltenbreite: `<th class="fit">` macht eine Spalte so schmal wie ihr Inhalt (feste Breite für Badges, Zeiten usw.)
 
 Hilfsklassen: `wwx-sub` (Unterzeile), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (Hervorhebung in Fehlerfarbe), `wwx-note` (Hinweis bei leerer Tabelle), `wwx-time` (Stand/Fußzeile), `wwx-digits` (Ziffern gleich breit ohne andere Ausrichtung, z. B. für Uhrzeiten, ab v1.10),
-`wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (ohne Farbe neutral), ab v1.12 auch mit den Rollen `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-ok`, `is-neutral`, sowie `fixed` (gleiche Breite), `small` (kleines Kennzeichen) und `tint` (farbige Schrift auf leicht getöntem Grund, z. B. für nicht gewählte Filter: `<span class="wwx-badge is-error tint">`).
+`wwx-badge` mit `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `brown`, `accent` (ohne Farbe neutral), ab v1.12 auch mit den Rollen `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-task`, `is-ok`, `is-neutral`, sowie `fixed` (gleiche Breite), `small` (kleines Kennzeichen) und `tint` (farbige Schrift auf leicht getöntem Grund, z. B. für nicht gewählte Filter: `<span class="wwx-badge is-error tint">`).
 
 Aktualisieren-Knopf (ab v1.5):
 
@@ -151,9 +151,16 @@ Neu in v1.18 (Rückmeldungen von bumaas):
 * `--wwx-device-max`: Höchsthöhe für das Bild von `wwx-device` (schmale, hohe Geräte).
 * `wwx-spark` hält unten 8 px Abstand (wie `wwx-kpi`), in `wwx-kpi` steht die Einheit wie bei `wwx-label` auf der Grundlinie.
 
+Neu in v1.19 (gleiche Bedeutungen wie im Meldungsmanager):
+
+* **Verhaltensänderung: Alles mit `is-info` bzw. `--wwx-info` ist jetzt grün statt blau** (Badges, Knöpfe, Startknöpfe, Regler, Zeitachse, Fortschrittsbalken). Die Farbklasse `blue` bleibt blau.
+  Zurück zu Blau: `<style>:root { --wwx-info: var(--wwx-blue); }</style>`. Wer bisher eine Aufgabe mit `is-info` gezeigt hat, nimmt jetzt `is-task`.
+* Rolle Aufgabe `is-task` / `--wwx-task` (Blau): etwas muss erledigt werden. Info (Grün) ist eine Mitteilung ohne Handlungsbedarf, OK (`is-ok`, ebenfalls Grün) ein geprüfter Zustand (Haken, Sollbereich, „fertig“).
+* Palettenfarbe Braun `--wwx-brown` mit der Klasse `brown` für Badges, Knöpfe, Startknöpfe, Regler, Zeitachse und Fortschrittsbalken, ohne feste Rolle.
+
 Allgemein:
 
-* Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, z. B. `<style>:root { --wwx-red: #e53935; }</style>` (nur die Nuance; einen anderen Farbton bekommt man über die Rollenfarben).
+* Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, `--wwx-brown`, z. B. `<style>:root { --wwx-red: #e53935; }</style>` (nur die Nuance; einen anderen Farbton bekommt man über die Rollenfarben).
   Die Akzentfarbe kommt immer aus dem Theme der Kachel-Visu (`--accent-color`).
 * Global wirken nur die Ränder der Kachel (Innenabstand von `<html>`, 0, einstellbar über `--wwx-body-margin`) und eine schmale Scrollleiste (Chrome am PC), dazu die Höhenaufteilung von `<html>` und `<body>`, wenn ein `wwx-scroll` direkt im `<body>` steht; alle Bausteine tragen das Präfix `wwx-`.
 * `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, theme, init, send, text, version, api}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
@@ -190,7 +197,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.18.20261221"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.19.20261223"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -274,6 +281,13 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.19.20261223
+
+* _NEU_: Rolle Aufgabe `is-task` / `--wwx-task` (Blau) für „etwas muss erledigt werden“
+* _NEU_: Palettenfarbe Braun `--wwx-brown` mit der Klasse `brown` (Badge, Knopf, Startknopf, Regler, Zeitachse, Fortschrittsbalken)
+* _CHG_: **Info (`is-info`, `--wwx-info`) ist grün statt blau** – bestehende Kacheln mit `is-info` werden grün, alte Farbe über `--wwx-info: var(--wwx-blue)`
+* _CHG_: Design-Leitfaden mit Rolle Aufgabe und der Abgrenzung Info/OK, Demo mit Braun, Aufgabe und Meldungsliste über Rollen
 
 v1.18.20261221
 

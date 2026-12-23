@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.18.20261221-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.19.20261223-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -39,7 +39,7 @@ Table styles (`<table class="wwx ...">`):
 * Column width: `<th class="fit">` makes a column as narrow as its content (fixed width for badges, times etc.)
 
 Helper classes: `wwx-sub` (sub line), `wwx-dim`, `wwx-nowrap`, `wwx-alert` (highlight in the error color), `wwx-note` (hint for empty tables), `wwx-time` (timestamp/footer), `wwx-digits` (digits of equal width without other alignment, e.g. for times, since v1.10),
-`wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `accent` (neutral without color), since v1.12 also with the roles `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-ok`, `is-neutral`, plus `fixed` (same width), `small` (small tag) and `tint` (colored text on a light tint, e.g. for unselected filters: `<span class="wwx-badge is-error tint">`).
+`wwx-badge` with `green`, `blue`, `yellow`, `orange`, `red`, `violet`, `gray`, `brown`, `accent` (neutral without color), since v1.12 also with the roles `is-all`, `is-error`, `is-event`, `is-warning`, `is-info`, `is-task`, `is-ok`, `is-neutral`, plus `fixed` (same width), `small` (small tag) and `tint` (colored text on a light tint, e.g. for unselected filters: `<span class="wwx-badge is-error tint">`).
 
 Refresh button (since v1.5):
 
@@ -151,9 +151,16 @@ New in v1.18 (feedback from bumaas):
 * `--wwx-device-max`: highest height for the picture of `wwx-device` (narrow, tall devices).
 * `wwx-spark` keeps 8 px space below (like `wwx-kpi`), in `wwx-kpi` the unit sits on the baseline like in `wwx-label`.
 
+New in v1.19 (same meanings as in the Message Manager):
+
+* **Change in behavior: everything with `is-info` or `--wwx-info` is now green instead of blue** (badges, buttons, start buttons, sliders, timeline, progress bars). The color class `blue` stays blue.
+  Back to blue: `<style>:root { --wwx-info: var(--wwx-blue); }</style>`. If you used `is-info` for a task so far, use `is-task` now.
+* Role task `is-task` / `--wwx-task` (blue): something has to be done. Info (green) is a message that needs no action, OK (`is-ok`, green as well) a checked state (check mark, target range, "done").
+* Palette color brown `--wwx-brown` with the class `brown` for badges, buttons, start buttons, sliders, timeline and progress bars, without a fixed role.
+
 General:
 
-* Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, e.g. `<style>:root { --wwx-red: #e53935; }</style>` (shade only; a different hue goes through the role colors).
+* Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, `--wwx-brown`, e.g. `<style>:root { --wwx-red: #e53935; }</style>` (shade only; a different hue goes through the role colors).
   The accent color always comes from the TileVisu theme (`--accent-color`).
 * Only the tile margins (padding of `<html>`, 0, adjustable via `--wwx-body-margin`) and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll` sits directly in `<body>`; all components use the prefix `wwx-`.
 * `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, theme, init, send, text, version, api}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
@@ -190,7 +197,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.18.20261221"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.19.20261223"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -274,6 +281,13 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.19.20261223
+
+* _NEW_: Role task `is-task` / `--wwx-task` (blue) for "something has to be done"
+* _NEW_: Palette color brown `--wwx-brown` with the class `brown` (badge, button, start button, slider, timeline, progress bar)
+* _CHG_: **Info (`is-info`, `--wwx-info`) is green instead of blue** – existing tiles with `is-info` turn green, old color via `--wwx-info: var(--wwx-blue)`
+* _CHG_: Design guide with the role task and when to use info or OK, demo with brown, task and the message list using roles
 
 v1.18.20261221
 

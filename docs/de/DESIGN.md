@@ -25,12 +25,15 @@ Die wichtigste Regel: **Rollenfarben zeigen einen Zustand oder eine Bedeutung, d
 | Warnung | `is-warning` / `--wwx-warning` | Gelb | Warnung, Baustelle |
 | Ereignis / dringlicher Hinweis | `is-event` / `--wwx-event` | Orange | Ereignis, „Heute“ |
 | Erfolg / OK | `is-ok` / `--wwx-ok` | Grün | Erfolg, „Alles in Ordnung“ |
-| Info / Aufgabe | `is-info` / `--wwx-info` | Blau | Info, Hinweis, Aufgabe |
+| Aufgabe (ab v1.19) | `is-task` / `--wwx-task` | Blau | etwas muss erledigt werden: Filter wechseln, Müll rausstellen |
+| Info | `is-info` / `--wwx-info` | Grün (bis v1.18 Blau) | Mitteilung ohne Handlungsbedarf: Hinweis, Update verfügbar |
 | Neutral | `is-neutral` / `--wwx-neutral` | Grau | Benutzer, unbestimmt |
 | „Alle“ in Filtern | `is-all` / `--wwx-all` | Violett | immer „Alle“ |
 | Vergangen / unwichtig | ohne Farbe + `wwx-dim` | – | vorbei, offen |
 
 * **Rolle statt Farbe:** Für einen Zustand die Rollen-Klasse nehmen (`is-error`), nicht die Farbe (`red`). Stellt jemand die Bedeutung um, folgt die Kachel. Die Farbklassen (`red`, `green` …) bleiben für freie Gestaltung ohne feste Bedeutung, z. B. den Frostbereich bei `wwx-range` oder „kürzer als üblich“ bei `wwx-timeline`.
+* **Info oder OK:** Beide sind grün, gemeint ist aber Verschiedenes. Info ist eine Mitteilung (es gibt etwas zu wissen), OK ein geprüfter Zustand (Haken, Sollbereich, „fertig“, „Alles in Ordnung“). Muss jemand etwas tun, ist es eine Aufgabe (`is-task`). Die Rolle nach der Bedeutung wählen, dann passt die Kachel auch, wenn jemand eine Farbe umstellt.
+* **Palette:** Grün, Blau, Gelb, Orange, Rot, Violett, Grau und Braun (`brown`, ab v1.19, ohne feste Rolle). Türkis ist bewusst keine Palettenfarbe, es ist die Standard-Akzentfarbe von Symcon.
 * **Bedienung mit Bedeutung** darf eine Rollenfarbe tragen (Filter „Fehler“ `is-error`, Gruppe „Fahrzeuge“ `is-ok`): gewählt voll, sonst dieselbe Rolle `tint`.
 * `tint` = farbige Schrift auf leicht getöntem Grund.
 * **Schriftfarbe:** Sie richtet sich nach dem Grund. Auf vollen Farben wird sie dunkel oder weiß, je nach Helligkeit der Farbe; auf Akzentgrund gilt „Inhalt auf Akzent“ aus dem Design der Visu (`--on-accent-color`, in der HTML-Box bei neueren Symcon-Versionen), sonst dieselbe Regel. Bei `tint` ist sie aus Farbe und Schriftfarbe gemischt, im dunklen Theme mit mehr Farbe. Eigene Farben brauchen deshalb keine eigene Schriftfarbe.
