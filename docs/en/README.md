@@ -151,7 +151,7 @@ New in v1.18 (feedback from bumaas):
 * `--wwx-device-max`: highest height for the picture of `wwx-device` (narrow, tall devices).
 * `wwx-spark` keeps 8 px space below (like `wwx-kpi`), in `wwx-kpi` the unit sits on the baseline like in `wwx-label`.
 
-New in v1.19 (same meanings as in the Message Manager):
+New in v1.19:
 
 * **Change in behavior: everything with `is-info` or `--wwx-info` is now green instead of blue** (badges, buttons, start buttons, sliders, timeline, progress bars). The color class `blue` stays blue.
   Back to blue: `<style>:root { --wwx-info: var(--wwx-blue); }</style>`. If you used `is-info` for a task so far, use `is-task` now.

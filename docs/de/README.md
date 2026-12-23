@@ -151,7 +151,7 @@ Neu in v1.18 (Rückmeldungen von bumaas):
 * `--wwx-device-max`: Höchsthöhe für das Bild von `wwx-device` (schmale, hohe Geräte).
 * `wwx-spark` hält unten 8 px Abstand (wie `wwx-kpi`), in `wwx-kpi` steht die Einheit wie bei `wwx-label` auf der Grundlinie.
 
-Neu in v1.19 (gleiche Bedeutungen wie im Meldungsmanager):
+Neu in v1.19:
 
 * **Verhaltensänderung: Alles mit `is-info` bzw. `--wwx-info` ist jetzt grün statt blau** (Badges, Knöpfe, Startknöpfe, Regler, Zeitachse, Fortschrittsbalken). Die Farbklasse `blue` bleibt blau.
   Zurück zu Blau: `<style>:root { --wwx-info: var(--wwx-blue); }</style>`. Wer bisher eine Aufgabe mit `is-info` gezeigt hat, nimmt jetzt `is-task`.
