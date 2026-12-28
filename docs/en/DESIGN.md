@@ -27,7 +27,7 @@ The most important rule: **role colors show a state or a meaning, the accent col
 | Success / OK | `is-ok` / `--wwx-ok` | green | success, "All good" |
 | Task (since v1.19) | `is-task` / `--wwx-task` | blue | something has to be done: change the filter, put out the bin |
 | Info | `is-info` / `--wwx-info` | green (blue up to v1.18) | message that needs no action: hint, update available |
-| Neutral | `is-neutral` / `--wwx-neutral` | gray | user, undetermined |
+| Neutral | `is-neutral` / `--wwx-neutral` | gray | waiting, user, undetermined |
 | "All" in filters | `is-all` / `--wwx-all` | violet | always "All" |
 | Past / unimportant | no color + `wwx-dim` | – | over, open |
 
@@ -40,6 +40,24 @@ The most important rule: **role colors show a state or a meaning, the accent col
 * **Increase contrast:** `<style>:root { --wwx-contrast-l: .6; }</style>` gives red, green, blue and gray dark text as well.
 * If your accent color is close to red or orange, control and state differ by shape: control = button (`wwx-btn`, normal weight, 22 px high), state = badge (bold, small).
 * **Customizing:** change a meaning through its role, e.g. events in turquoise: `<style>:root { --wwx-event: #1abc9c; }</style>`. Change palette colors (`--wwx-red` …) only in shade, not in hue, otherwise the HTML says `red` and shows something else. Never map a role to the accent color. The accent color always comes from the visu theme.
+
+### 2.1 State of a device (since v1.20)
+
+Which role a device gets in its state badge (`wwx-badge`):
+
+| State of the device | Role | Example |
+| ------------------- | ---- | ------- |
+| running, charging | `is-info` | "Running" |
+| done, everything is fine (also continuous operation) | `is-ok` | "Done" |
+| done, still has to be unloaded | `is-task` | "Done" |
+| paused | `is-warning` | "Paused" |
+| waits for somebody to act | `is-task` | "Action needed" |
+| fault | `is-error` | "Fault" |
+| delayed start, waits for power, no connection | `is-neutral` | "Waiting" |
+| ready, off, standby | no badge, only text | "Ready" |
+
+* "Running" and "Done" are both green, the text makes the difference. If somebody has to do something, it is always `is-task`.
+* No `accent tint` for a state: it means "control off" and looks like a switch.
 
 ## 3. Font and texts
 
@@ -173,6 +191,8 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 
 * For overview tiles (system, integrity, counters). Label on top (upper case, dimmed) with a 24×24 line icon – the `stroke` is drawn in the accent color, no fill.
 * Value `<b>`: `<small>` sticks to the value (unit, "/ 45") and sits on the baseline like in `wwx-label` (since v1.18), badges keep their gap, stay centered and move to the next line in narrow cards. Sub line `<i>` optional.
+* Without a badge the unit always stays next to the value (since v1.20). If values are too long for the card, increase the minimum width.
+* For whole sections with controls use `wwx-section` (4.27), not `wwx-kpi`.
 * Minimum card width: `style="--wwx-kpi-min: 100px"` (default 120 px), the grid wraps by itself.
 
 ### 4.11 Empty states
@@ -350,10 +370,45 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 <span class="wwx-btn red" data-refresh="water" data-args="stop=1" data-confirm="Shut off the water?">Shut off</span>
 ```
 
-* For clicks with consequences (shut off the water, arm the alarm, restart). The first click shows the question as a hint next to the element and highlights it with an outline, only a second click within 4 s sends. A tap elsewhere or the time running out cancels.
+* For clicks with consequences (shut off the water, arm the alarm, restart). The first click shows the question as a hint next to the element and highlights it with an outline, only a second click within 4 s sends. A tap elsewhere or the time running out cancels. A double click does not confirm: clicks less than 0.5 s apart only ask again (since v1.20).
 * Works on every element with `data-refresh` (badge, button, `wwx-run`, refresh button), not on the stepper and the slider.
 * Deliberately no browser dialog (`confirm()`): the apps and the frame of a tile do not show it reliably.
 * Use it sparingly – what can easily be switched back needs no question.
+
+### 4.25 More content below (since v1.20)
+
+* If the content does not fit into the tile, `wwx.js` shows a small arrow at the lower edge like the lists of Symcon. It disappears at the end of the content. The HTML needs nothing for it.
+* It works for the whole tile and for tables in `wwx-scroll` and does not catch clicks.
+* No arrow if only a few pixels are missing or if the tile switches scrolling off itself (`overflow: hidden`).
+* Switch off: `<style>:root { --wwx-more: none; }</style>`
+
+### 4.26 Choice from a list – `<select>` (since v1.20)
+
+```html
+<select class="wwx-btn" data-refresh="oven" data-name="program">
+  <option value="0">Hot air</option>
+  <option value="1" selected>Pizza</option>
+</select>
+```
+
+* For longer lists, e.g. the programs of an oven. For two to five options `wwx-pick` is better, it shows all of them at a glance.
+* On a PC with Chrome or Edge (version 135 or later) the list appears in the colors of the visu. It stays inside the tile and scrolls if there is not enough space. Otherwise the browser or the phone draws its own list with a fixed highlight color (e.g. blue). The chosen entry is marked. The tile outputs the current value with `selected`.
+* `data-name=value` is sent right after the choice, with the keyboard 0.8 s after the last change like the stepper (`data-delay`). If it fails, the old value returns, outlined in the error color.
+* Disabled: `disabled` (attribute or class). `data-confirm` has no effect here.
+* In an HTML box new content closes an open list. The Visu Tile (VisuToolkit since v1.4) waits until the list is closed.
+
+### 4.27 Section – `wwx-section` (since v1.20)
+
+```html
+<div class="wwx-section">
+  <div class="wwx-section-head"><span>Lights</span><span class="wwx-btn" data-refresh="light" data-args="all=0">All off</span></div>
+  … wwx-form, wwx-slide, wwx-kpi, wwx-progress …
+</div>
+```
+
+* Groups controls and values in a box over the full width, e.g. per device or topic. Sections always stand one below the other.
+* The head is optional: the caption on the left (`<span>` without a class), a button, badge or value on the right.
+* Single numbers stay in `wwx-kpi`, which can also be placed inside a section.
 
 ## 5. Technique
 

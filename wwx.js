@@ -2,8 +2,8 @@
  * wwx.js
  *
  * Injection script for loading the stylesheet for the Tile Visu, plus small
- * helpers for tiles: refresh/action badges, stepper, slider, open an object, browser filter, relative times, numbers,
- * error hints on touch and confirmation of clicks.
+ * helpers for tiles: refresh/action badges, stepper, slider, choice, open an object, browser filter, relative times, numbers,
+ * error hints on touch, confirmation of clicks and an arrow for more content below.
  * Runs in its own scope; public API: window.wwx (filter, times, numbers, hint, theme, init, send, open, objects, text, version, api) and wwxFilter().
  *
  * https://github.com/wilkware/WwxTileVisu
@@ -13,7 +13,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.19.20261223
+ * @version       1.20.20261228
  *
 **/
 
@@ -21,7 +21,7 @@
 
 // Version of wwx.js and wwx.css (must match '@version' in both headers) and the major version of the public
 // API (window.wwx, the 'wwx-' classes, the answer {ok, skipped, message}); API only changes on breaking changes.
-var VERSION = '1.19.20261223';
+var VERSION = '1.20.20261228';
 var API = 1;
 
 // UI texts (German or English by page/browser language), override in a tile e.g.: wwx.text.of = 'aus';
@@ -66,6 +66,7 @@ if (!root.getAttribute('xmlns')) {
     document.head.appendChild(hide);
     var show = function () {
         if (hide.parentNode) hide.parentNode.removeChild(hide);
+        wwxMoreSoon();
     };
     link.onload = show;
     link.onerror = show;
@@ -124,6 +125,11 @@ function wwxTouch() {
     if (wwxPointer) return wwxPointer !== 'mouse';
     return !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
 }
+// Element that scrolls the page, its client size is that of the tile: <html>, or <body> without a doctype (as in the
+// tile visualization), where the client height of <html> is that of the content
+function wwxPage() {
+    return document.scrollingElement || root;
+}
 function wwxHint(text, el) {
     wwxHintShow(text, el, false, WWX_HINT);
 }
@@ -142,7 +148,7 @@ function wwxHintShow(text, el, ask, ms) {
     box.style.left = '0px';
     box.style.top = '0px';
     box.classList.add('show');
-    var w = root.clientWidth, h = root.clientHeight, gap = 6;
+    var w = wwxPage().clientWidth, h = wwxPage().clientHeight, gap = 6;
     var b = box.getBoundingClientRect();
     var r = (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : {left: 0, right: w, top: h, bottom: h};
     var x = Math.max(gap, Math.min(w - b.width - gap, (r.left + r.right - b.width) / 2));
@@ -154,17 +160,29 @@ function wwxHintShow(text, el, ask, ms) {
 }
 // marks an element as failed: error color, message as tooltip and on touch as hint
 function wwxFail(el, text) {
+    wwxFailEnd(el);
+    el.wwxFailed = {title: el.getAttribute('title'), text: text};
     el.classList.add('error');
     el.title = text;
     if (wwxTouch()) wwxHint(text, el);
+}
+// ends the error state before the next try, the element gets its own tooltip back (since v1.20)
+function wwxFailEnd(el) {
+    var failed = el.wwxFailed;
+    el.classList.remove('error');
+    el.wwxFailed = null;
+    if (!failed || (el.title !== failed.text)) return; // a new tooltip of the tile stays
+    if (failed.title === null) el.removeAttribute('title'); else el.title = failed.title;
 }
 
 // Confirmation (since v1.18): a click with far-reaching consequences only goes out after a second click
 //   <span class="wwx-btn red" data-refresh="water" data-args="stop=1" data-confirm="Wasser absperren?">Absperren</span>
 // The first click shows the question as a hint next to the element and marks it 'confirm', a second click within
-// WWX_CONFIRM ms sends. A tap elsewhere or the time running out cancels. No window.confirm(): the apps and the
+// WWX_CONFIRM ms sends. A click within WWX_CONFIRM_MIN ms (double click, key held down) does not confirm but asks
+// again (since v1.20). A tap elsewhere or the time running out cancels. No window.confirm(): the apps and the
 // frame of a tile do not show it reliably. Works on every element with data-refresh (badges, buttons, wwx-run).
 var WWX_CONFIRM = 4000; // ms
+var WWX_CONFIRM_MIN = 500; // ms
 function wwxConfirmEnd(el) {
     clearTimeout(el.wwxConfirm);
     el.classList.remove('confirm');
@@ -175,10 +193,12 @@ function wwxConfirmEnd(el) {
 function wwxConfirm(el) {
     var text = el.getAttribute('data-confirm');
     if (!text) return true;
-    if (el.classList.contains('confirm')) {
+    var now = Date.now();
+    if (el.classList.contains('confirm') && (now - el.wwxAsked >= WWX_CONFIRM_MIN)) {
         wwxConfirmEnd(el);
         return true;
     }
+    el.wwxAsked = now;
     el.classList.add('confirm');
     wwxHintShow(text, el, true, WWX_CONFIRM);
     clearTimeout(el.wwxConfirm);
@@ -217,7 +237,7 @@ function wwxBusy(el) {
 // data-confirm="Question?" (since v1.18) asks first, see wwxConfirm.
 document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-refresh]') : null;
-    if (!btn || btn.classList.contains('busy') || btn.classList.contains('disabled') || btn.classList.contains('wwx-step') || btn.classList.contains('wwx-slide')) return; // stepper, slider: see below
+    if (!btn || btn.classList.contains('busy') || btn.classList.contains('disabled') || btn.classList.contains('wwx-step') || btn.classList.contains('wwx-slide') || btn.tagName === 'SELECT') return; // stepper, slider, choice: see below
     if (!wwxConfirm(btn)) return;
     var args = btn.getAttribute('data-args') || '';
     var group = btn.closest('.wwx-pick');
@@ -228,7 +248,7 @@ document.addEventListener('click', function (e) {
     } else if (btn.classList.contains('wwx-toggle')) {
         btn.classList.toggle('tint');
     }
-    btn.classList.remove('error');
+    wwxFailEnd(btn);
     var done = wwxBusy(btn);
     wwxSend(btn.getAttribute('data-refresh') || '', args)
         .then(function (d) {
@@ -264,7 +284,7 @@ function wwxStepRender(box, value) {
     if (val) {
         val.textContent = (labels[i] !== undefined) ? labels[i] : value;
         val.classList.toggle('tint', value === box.getAttribute('data-off'));
-        val.classList.remove('error');
+        wwxFailEnd(val);
     }
     box.querySelectorAll('[data-step]').forEach(function (b) {
         var s = parseInt(b.getAttribute('data-step'), 10) || 0;
@@ -423,6 +443,61 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wwxSlideAll);
 } else {
     wwxSlideAll();
+}
+
+// Choice (since v1.20): native select for a longer list, e.g. the programs of an oven
+//   <select class="wwx-btn" data-refresh="oven" data-name="program">
+//     <option value="0">Heißluft</option><option value="1" selected>Pizzastufe</option>
+//   </select>
+// The chosen value is sent (wwx.send(key, '<data-name>=<value>')) at once, with the keyboard data-delay ms (default
+// 800) after the last change, as every arrow key changes the value. If it fails, the last value returns.
+function wwxSelectSend(sel) {
+    sel.wwxPending = false;
+    var value = sel.value;
+    if (value === sel.wwxSent) return;
+    var fail = function (text) {
+        if (sel.value === value) sel.value = sel.wwxSent;
+        wwxFail(sel, text);
+    };
+    wwxFailEnd(sel);
+    var done = wwxBusy(sel);
+    wwxSend(sel.getAttribute('data-refresh') || '', encodeURIComponent(sel.getAttribute('data-name') || 'value') + '=' + encodeURIComponent(value))
+        .then(function (d) {
+            if (!d || !d.ok) fail((d && d.message) || T.error); else sel.wwxSent = value;
+        })
+        .catch(function () {
+            fail(T.offline);
+        })
+        .finally(done);
+}
+// the value from the server counts as sent, unless a change is still waiting
+function wwxSelectAll() {
+    document.querySelectorAll('select[data-refresh]').forEach(function (sel) {
+        if (!sel.wwxPending && !sel.classList.contains('busy')) sel.wwxSent = sel.value;
+        // the class also locks the keyboard; without the class only undo what wwx.js set itself
+        if (sel.classList.contains('disabled')) {
+            if (!sel.disabled) sel.disabled = sel.wwxLocked = true;
+        } else if (sel.wwxLocked) {
+            sel.disabled = sel.wwxLocked = false;
+        }
+    });
+}
+['pointerdown', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+        if (e.target.matches && e.target.matches('select[data-refresh]')) e.target.wwxKey = (type === 'keydown');
+    }, true);
+});
+document.addEventListener('change', function (e) {
+    var sel = e.target;
+    if (!sel.matches || !sel.matches('select[data-refresh]')) return;
+    clearTimeout(sel.wwxTimer);
+    sel.wwxPending = true;
+    sel.wwxTimer = setTimeout(function () { wwxSelectSend(sel); }, sel.wwxKey ? (parseInt(sel.getAttribute('data-delay') || '800', 10) || 0) : 0);
+});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wwxSelectAll);
+} else {
+    wwxSelectAll();
 }
 
 // Open an object (since v1.15): opens a variable, instance or category of the visu as maximized tile,
@@ -656,15 +731,85 @@ if (document.readyState === 'loading') {
     wwxNumbers();
 }
 
+// More content below (since v1.20): a small arrow at the lower edge while the tile or a scroll pane (wwx-scroll)
+// can be scrolled further down, like the lists of Symcon. It is only a sign: clicks go through to the content.
+// Off per tile: <style>:root { --wwx-more: none; }</style>
+// The arrow is a child of <html>, not of <body>: exchanging the content does not remove it and rules like
+// ':last-child' still match the last element of the content.
+var WWX_MORE = 8; // px that may be missing without an arrow, e.g. the gap below an inline SVG
+var wwxMoreBox = null, wwxMoreWaiting = false;
+function wwxMoreRest(el) {
+    return el.scrollHeight - el.clientHeight - el.scrollTop;
+}
+// lower edge and center of the area with more content below, null = everything is visible
+function wwxMoreArea() {
+    var fixed = [root, document.body].some(function (el) { return /hidden|clip/.test(getComputedStyle(el).overflowY); });
+    var page = wwxPage();
+    // the lower margin of the tile is no content
+    if (!fixed && wwxMoreRest(page) - (parseFloat(getComputedStyle(root).paddingBottom) || 0) > WWX_MORE) {
+        return {x: page.clientWidth / 2, y: page.clientHeight};
+    }
+    var area = null;
+    document.querySelectorAll('.wwx-scroll').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (!area && r.height > 0 && r.bottom <= page.clientHeight + 1 && wwxMoreRest(el) > WWX_MORE) {
+            area = {x: r.left + el.clientLeft + el.clientWidth / 2, y: r.top + el.clientTop + el.clientHeight};
+        }
+    });
+    return area;
+}
+function wwxMore() {
+    if (!document.body) return;
+    var area = wwxMoreArea();
+    if (!wwxMoreBox) {
+        if (!area) return;
+        wwxMoreBox = document.createElement('div');
+        wwxMoreBox.className = 'wwx-more';
+        wwxMoreBox.setAttribute('aria-hidden', 'true');
+        root.appendChild(wwxMoreBox);
+    }
+    if (area) {
+        wwxMoreBox.style.left = Math.round(area.x) + 'px';
+        wwxMoreBox.style.top = Math.round(area.y) + 'px';
+    }
+    wwxMoreBox.classList.toggle('show', !!area);
+}
+// at most once per frame
+function wwxMoreSoon() {
+    if (wwxMoreWaiting) return;
+    wwxMoreWaiting = true;
+    requestAnimationFrame(function () {
+        wwxMoreWaiting = false;
+        wwxMore();
+    });
+}
+function wwxMoreStart() {
+    // everything that changes the height: content, filters, folded parts, size of the tile, images
+    new MutationObserver(wwxMoreSoon).observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open']});
+    if (window.ResizeObserver) new ResizeObserver(wwxMoreSoon).observe(document.body);
+    window.addEventListener('resize', wwxMoreSoon);
+    document.addEventListener('scroll', wwxMoreSoon, {capture: true, passive: true});
+    document.addEventListener('load', wwxMoreSoon, true);
+    wwxMoreSoon();
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wwxMoreStart);
+} else {
+    wwxMoreStart();
+}
+
 // Init (since v1.12): what wwx.js does on load, again after the content of a tile was replaced
 // without reloading the page (e.g. a module tile): apply the filters, update relative times,
-// mark 'data-open' elements and draw the sliders (both since v1.15), format numbers (since v1.17).
+// mark 'data-open' elements and draw the sliders (both since v1.15), format numbers (since v1.17),
+// check for more content below and take over the values of choices (both since v1.20).
 function wwxInit() {
     wwxFilterAll();
     wwxTimes();
     wwxNumbers();
     wwxOpenState();
     wwxSlideAll();
+    wwxSelectAll();
+    wwxMoreSoon();
 }
 
 // public API

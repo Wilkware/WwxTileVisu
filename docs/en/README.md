@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.19.20261223-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.20.20261228-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -158,6 +158,15 @@ New in v1.19:
 * Role task `is-task` / `--wwx-task` (blue): something has to be done. Info (green) is a message that needs no action, OK (`is-ok`, green as well) a checked state (check mark, target range, "done").
 * Palette color brown `--wwx-brown` with the class `brown` for badges, buttons, start buttons, sliders, timeline and progress bars, without a fixed role.
 
+New in v1.20:
+
+* `<select class="wwx-btn" data-refresh="…" data-name="…">`: choice from a longer list right in the tile. The value is sent right after the choice, on an error the old value returns.
+* `wwx-section`: box over the full width for a section, with an optional head `wwx-section-head` (caption on the left, button on the right).
+* Arrow at the lower edge if the content does not fit into the tile or into `wwx-scroll`. Switch off: `<style>:root { --wwx-more: none; }</style>`.
+* `data-confirm`: a double click no longer confirms, the two clicks must be at least 0.5 s apart.
+* `wwx-kpi`: the unit stays next to the value in narrow cards as well, only cards with a badge wrap. Components inside a card (e.g. `wwx-slide`) keep their normal look.
+* Design guide: which role a device state gets (section 2.1).
+
 General:
 
 * Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, `--wwx-brown`, e.g. `<style>:root { --wwx-red: #e53935; }</style>` (shade only; a different hue goes through the role colors).
@@ -197,7 +206,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.19.20261223"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.20.20261228"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -281,6 +290,17 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.20.20261228
+
+* _NEW_: Choice from a list with `<select class="wwx-btn" data-refresh data-name>`
+* _NEW_: Section `wwx-section` with an optional head `wwx-section-head`
+* _NEW_: Arrow at the lower edge if the content does not fit into the tile or into `wwx-scroll` (switch off with `--wwx-more: none`)
+* _FIX_: A double click confirmed the question of `data-confirm` at once
+* _FIX_: After an error the message stayed as tooltip, even if the next try succeeded
+* _FIX_: In narrow `wwx-kpi` cards the unit moved below the number
+* _FIX_: `wwx-kpi` changed components inside a card, e.g. the value of `wwx-slide`; the rules now only apply to `<b>` and `<i>` directly in the card
+* _CHG_: Design guide with device states (2.1) and the sections 4.25 to 4.27, demo with choice and section
 
 v1.19.20261223
 

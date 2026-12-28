@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.19.20261223"></script>' . $html; -->
-<script src="../wwx.js?v=1.19.20261223"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.20.20261228"></script>' . $html; -->
+<script src="../wwx.js?v=1.20.20261228"></script>
 <!-- Demo only: fonts like in the tile visualization (Poppins, digits 0-9 from Roboto);
      in a tile they come from the visualization itself, nothing is loaded from Google -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -413,7 +413,7 @@
             <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 90'%3E%3Crect x='2' y='2' width='68' height='86' rx='6' fill='%23f2f3f5' stroke='%23c9ccd1' stroke-width='2'/%3E%3Crect x='3' y='3' width='66' height='15' rx='5' fill='%23e3e5e9'/%3E%3Ccircle cx='13' cy='10' r='3' fill='%239aa0a8'/%3E%3Crect x='34' y='7' width='28' height='6' rx='2' fill='%232c3e50'/%3E%3Ccircle cx='36' cy='52' r='24' fill='%23cfd3d9'/%3E%3Ccircle cx='36' cy='52' r='18' fill='%232f4a66'/%3E%3Cpath d='M22 56c6 6 22 6 28 0' fill='none' stroke='%237fb3e0' stroke-width='3'/%3E%3C/svg%3E">
             <div>
                 <div class="wwx-form">
-                    <div><span>Status</span><span class="wwx-badge" id="demo-washer-state">Running</span></div>
+                    <div><span>Status</span><span class="wwx-badge is-info" id="demo-washer-state">Running</span></div>
                     <div><span>Program</span><span class="wwx-btn" data-open="program">Quick/Mix</span></div>
                     <div><span>Control</span><div class="wwx-pick"><span class="wwx-btn accent" data-refresh="washer" data-args="cmd=0">Start</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="cmd=1">Stop</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="cmd=2">Pause</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="cmd=3">Resume</span></div></div>
                     <div><span>PV start</span><div class="wwx-pick"><span class="wwx-btn accent" data-refresh="washer" data-args="pv=0">Off</span><span class="wwx-btn accent tint" data-refresh="washer" data-args="pv=1">On</span></div></div>
@@ -477,6 +477,23 @@
         <div class="wwx-progress" style="--wwx-progress-value: 75%; --wwx-progress-fill: var(--wwx-blue); --wwx-progress-text: #fff"><span>Own color</span><b>75 %</b></div>
     </div>
 
+
+    <!-- Sections and choice (wishes from the forum) -->
+    <div class="demo-tile">
+        <h2>Sections <small>wwx-section · select.wwx-btn</small></h2>
+        <div class="wwx-section">
+            <div class="wwx-section-head"><span>Oven</span><span class="wwx-btn" data-refresh="oven" data-args="off=1">Off</span></div>
+            <div class="wwx-form">
+                <div><span>Program</span><select class="wwx-btn" data-refresh="oven" data-name="program"><option value="0">Hot air</option><option value="1" selected>Pizza</option><option value="2">Grill</option><option value="3">Top and bottom heat</option><option value="4">Defrost</option></select></div>
+            </div>
+        </div>
+        <div class="wwx-section">
+            <div class="wwx-form">
+                <div><span>Temperature</span><div class="wwx-slide" data-refresh="oven" data-name="temp" data-unit=" °C"><span class="wwx-btn" data-step="-1">&minus;</span><input type="range" min="50" max="275" step="5" value="180"><span class="wwx-btn" data-step="1">+</span><b>180 °C</b></div></div>
+            </div>
+        </div>
+        <div class="demo-cap">A section takes the full width, its head is optional. The choice is a native select and sends at once.</div>
+    </div>
 </div>
 
 <script>
@@ -523,6 +540,7 @@
         document.getElementById('demo-washer').classList.toggle('off', e.target.checked);
         document.getElementById('demo-washer-progress').classList.toggle('off', e.target.checked);
         document.getElementById('demo-washer-state').textContent = e.target.checked ? 'Off' : 'Running';
+        document.getElementById('demo-washer-state').className = e.target.checked ? '' : 'wwx-badge is-info'; // off: only text
     });
     // device tile: mapping of the open keys (a module tile writes it in GetVisualizationTile)
     wwx.objects = {program: 12345};

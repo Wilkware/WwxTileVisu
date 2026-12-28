@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.19.20261223-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.20.20261228-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -158,6 +158,15 @@ Neu in v1.19:
 * Rolle Aufgabe `is-task` / `--wwx-task` (Blau): etwas muss erledigt werden. Info (Grün) ist eine Mitteilung ohne Handlungsbedarf, OK (`is-ok`, ebenfalls Grün) ein geprüfter Zustand (Haken, Sollbereich, „fertig“).
 * Palettenfarbe Braun `--wwx-brown` mit der Klasse `brown` für Badges, Knöpfe, Startknöpfe, Regler, Zeitachse und Fortschrittsbalken, ohne feste Rolle.
 
+Neu in v1.20:
+
+* `<select class="wwx-btn" data-refresh="…" data-name="…">`: Auswahl aus einer längeren Liste direkt in der Kachel. Gesendet wird sofort nach der Auswahl, bei einem Fehler kommt der alte Wert zurück.
+* `wwx-section`: Kasten über die volle Breite für einen Abschnitt, mit optionaler Kopfzeile `wwx-section-head` (Beschriftung links, Knopf rechts).
+* Pfeil am unteren Rand, wenn der Inhalt nicht in die Kachel oder in `wwx-scroll` passt. Abschalten: `<style>:root { --wwx-more: none; }</style>`.
+* `data-confirm`: Ein Doppelklick bestätigt nicht mehr, die beiden Klicks müssen mindestens 0,5 s auseinander liegen.
+* `wwx-kpi`: Die Einheit bleibt auch in schmalen Karten neben dem Wert, nur Karten mit Badge brechen um. Bausteine innerhalb einer Karte (z. B. `wwx-slide`) behalten ihr normales Aussehen.
+* Design-Leitfaden: welche Rolle ein Gerätezustand bekommt (Abschnitt 2.1).
+
 Allgemein:
 
 * Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, `--wwx-brown`, z. B. `<style>:root { --wwx-red: #e53935; }</style>` (nur die Nuance; einen anderen Farbton bekommt man über die Rollenfarben).
@@ -197,7 +206,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.19.20261223"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.20.20261228"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -281,6 +290,17 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.20.20261228
+
+* _NEU_: Auswahl aus einer Liste mit `<select class="wwx-btn" data-refresh data-name>`
+* _NEU_: Abschnitt `wwx-section` mit optionaler Kopfzeile `wwx-section-head`
+* _NEU_: Pfeil am unteren Rand, wenn der Inhalt nicht in die Kachel oder in `wwx-scroll` passt (abschalten mit `--wwx-more: none`)
+* _FIX_: Ein Doppelklick bestätigte die Rückfrage von `data-confirm` sofort
+* _FIX_: Nach einem Fehler blieb der Fehlertext als Tooltip stehen, auch wenn der nächste Versuch klappte
+* _FIX_: In schmalen `wwx-kpi`-Karten rutschte die Einheit unter die Zahl
+* _FIX_: `wwx-kpi` veränderte Bausteine innerhalb einer Karte, z. B. den Wert von `wwx-slide`; die Regeln gelten nur noch für `<b>` und `<i>` direkt in der Karte
+* _CHG_: Design-Leitfaden mit Gerätezuständen (2.1) und den Abschnitten 4.25 bis 4.27, Demo mit Auswahl und Abschnitt
 
 v1.19.20261223
 

@@ -12,7 +12,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.19.20261223
+ * @version       1.20.20261228
  * 
  */
 
@@ -492,6 +492,50 @@ body:has(> .wwx-scroll) {
 [data-confirm].confirm {
     outline: 2px solid var(--content-color);
     outline-offset: 2px;
+}
+
+/**
+ * More content below (since v1.20): arrow at the lower edge of the tile or of a scroll pane (wwx-scroll), created
+ * and placed by wwx.js (left/top = center of the lower edge). Off: <style>:root { --wwx-more: none; }</style>
+ */
+.wwx-more {
+    display: var(--wwx-more, block);
+    position: fixed;
+    z-index: 5; /* above sticky heads, below the hint */
+    box-sizing: border-box;
+    width: 26px;
+    height: 14px;
+    margin: -15px 0 0 -13px;
+    border-radius: 7px;
+    background-color: rgb(from var(--card-color) r g b / 80%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s, visibility .2s;
+}
+
+.wwx-more::before {
+    content: '';
+    position: absolute;
+    left: 9.5px;
+    top: 1px;
+    box-sizing: border-box;
+    width: 7px; /* size and color like the arrow in the lists of Symcon */
+    height: 7px;
+    border: solid rgb(from var(--content-color) r g b / 80%);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.wwx-more.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wwx-more {
+        transition: none;
+    }
 }
 
 .wwx-note {
@@ -1042,6 +1086,86 @@ body:has(> .wwx-scroll) {
 }
 
 /**
+ * Choice (since v1.20): a native select that looks like a button, for longer lists
+ * <select class="wwx-btn" data-refresh="oven" data-name="program"><option value="0" selected>Heißluft</option>…</select>
+ * The list itself is drawn by the browser or the phone; states as for every button.
+ */
+select.wwx-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    max-width: 100%;
+    padding-right: 22px;
+    text-align: left;
+    text-overflow: ellipsis;
+    background-image: linear-gradient(45deg, transparent 50%, currentcolor 50%), linear-gradient(-45deg, transparent 50%, currentcolor 50%);
+    background-position: right 12px center, right 8px center;
+    background-size: 4px 4px;
+    background-repeat: no-repeat;
+}
+
+select.wwx-btn option {
+    color: var(--content-color);
+    background-color: var(--card-color);
+}
+
+/* With a mouse the browser draws the open list in the design of the visu (Chrome and Edge from 135), otherwise its own list */
+@supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+        select.wwx-btn,
+        select.wwx-btn::picker(select) {
+            appearance: base-select;
+        }
+
+        select.wwx-btn {
+            min-height: 0;
+        }
+
+        select.wwx-btn::picker-icon {
+            display: none;
+        }
+
+        select.wwx-btn::picker(select) {
+            box-sizing: border-box;
+            margin: 2px 0;
+            padding: 3px;
+            border: 1px solid rgb(from var(--content-color) r g b / 20%);
+            border-radius: 8px;
+            color: var(--content-color);
+            background-color: var(--card-color);
+            box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+            scrollbar-width: thin;
+            scrollbar-color: rgb(from var(--content-color) r g b / 30%) transparent;
+        }
+
+        select.wwx-btn option {
+            min-height: 0;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background-color: transparent;
+        }
+
+        select.wwx-btn option::checkmark {
+            display: none;
+        }
+
+        select.wwx-btn option:checked {
+            background-color: rgb(from var(--accent-color) r g b / 25%);
+        }
+
+        select.wwx-btn option:is(:hover, :focus-visible) {
+            outline: none;
+            color: var(--on-accent-color, oklch(from var(--accent-color) clamp(.25, (var(--wwx-contrast-l, .72) - l) * 1000, 1) 0 0));
+            background-color: var(--accent-color);
+        }
+
+        select.wwx-btn option:disabled {
+            color: rgb(from var(--content-color) r g b / 40%);
+            background-color: transparent;
+        }
+    }
+}
+
+/**
  * Round start button (since v1.13) like the button of script tiles in the visu.
  * <button class="wwx-run" data-refresh="key" data-args="start=1" title="Reinigen"></button>
  * - accent by default, a palette color or a role (is-...) instead, plus 'tint' = off
@@ -1248,6 +1372,11 @@ body:has(> .wwx-scroll) {
     flex-wrap: nowrap;
     gap: 6px;
     max-width: 360px;
+}
+
+/* a narrow card is smaller than the slider alone (since v1.20) */
+.wwx-kpi > div > .wwx-slide {
+    min-width: 0;
 }
 
 .wwx-slide.green {
@@ -1511,9 +1640,9 @@ body:has(> .wwx-scroll) {
     stroke-linejoin: round;
 }
 
-.wwx-kpi b {
+/* only the value and the sub line of the card itself (since v1.20), not those of components inside a card, e.g. the value of wwx-slide */
+.wwx-kpi > div > b {
     display: flex;
-    flex-wrap: wrap; /* badges move to the next line instead of leaving the card (since v1.18) */
     align-items: baseline; /* unit on the baseline like wwx-label (since v1.18) */
     gap: 2px 6px;
     font-size: 16px;
@@ -1521,7 +1650,12 @@ body:has(> .wwx-scroll) {
     white-space: nowrap;
 }
 
-.wwx-kpi b small {
+/* badges move to the next line instead of leaving the card (since v1.18), without a badge the unit stays next to the value (since v1.20) */
+.wwx-kpi > div > b:has(.wwx-badge) {
+    flex-wrap: wrap;
+}
+
+.wwx-kpi > div > b small {
     margin-left: -6px; /* unit/total sticks to the value, badges keep the gap */
     white-space: pre; /* keeps a leading space, e.g. ' + 12' */
     font-size: 11px;
@@ -1529,12 +1663,12 @@ body:has(> .wwx-scroll) {
     color: rgb(from var(--content-color) r g b / 55%);
 }
 
-.wwx-kpi b .wwx-badge {
+.wwx-kpi > div > b .wwx-badge {
     align-self: center;
     margin: 0;
 }
 
-.wwx-kpi i {
+.wwx-kpi > div > i {
     display: block;
     margin-top: 2px;
     font-size: 11px;
@@ -1543,6 +1677,57 @@ body:has(> .wwx-scroll) {
     overflow: hidden;
     text-overflow: ellipsis;
     color: rgb(from var(--content-color) r g b / 55%);
+}
+
+/**
+ * Section (since v1.20): a box over the full width that groups controls and values, e.g. one per device or topic
+ * <div class="wwx-section">
+ *   <div class="wwx-section-head"><span>Leuchten</span><span class="wwx-btn" data-refresh="light" data-args="all=0">Alles aus</span></div>  (optional)
+ *   … wwx-form, wwx-slide, wwx-kpi, wwx-progress …
+ * </div>
+ * Sections always stand one below the other, the components inside look as usual.
+ */
+.wwx-section {
+    margin-bottom: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background-color: rgb(from var(--content-color) r g b / 4%);
+}
+
+.wwx-section:has(+ .wwx-section) {
+    margin-bottom: 3px;
+}
+
+.wwx-section:last-child {
+    margin-bottom: 0;
+}
+
+.wwx-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+/* caption = the plain <span>, on the right a button, badge or value */
+.wwx-section-head > span:not([class]) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: rgb(from var(--content-color) r g b / 55%);
+}
+
+/* the box has its own space at the bottom */
+.wwx-section > .wwx-form:last-child {
+    padding-bottom: 0;
+}
+
+.wwx-section > :is(.wwx-kpi, .wwx-spark):last-child {
+    margin-bottom: 0;
 }
 
 /**
@@ -1739,7 +1924,7 @@ body:has(> .wwx-scroll) {
     font-size: inherit;
 }
 
-.wwx-kpi b .wwx-dir {
+.wwx-kpi > div > b .wwx-dir {
     align-self: center;
 }
 

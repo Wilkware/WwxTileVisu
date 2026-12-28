@@ -27,7 +27,7 @@ Die wichtigste Regel: **Rollenfarben zeigen einen Zustand oder eine Bedeutung, d
 | Erfolg / OK | `is-ok` / `--wwx-ok` | Grün | Erfolg, „Alles in Ordnung“ |
 | Aufgabe (ab v1.19) | `is-task` / `--wwx-task` | Blau | etwas muss erledigt werden: Filter wechseln, Müll rausstellen |
 | Info | `is-info` / `--wwx-info` | Grün (bis v1.18 Blau) | Mitteilung ohne Handlungsbedarf: Hinweis, Update verfügbar |
-| Neutral | `is-neutral` / `--wwx-neutral` | Grau | Benutzer, unbestimmt |
+| Neutral | `is-neutral` / `--wwx-neutral` | Grau | wartet, Benutzer, unbestimmt |
 | „Alle“ in Filtern | `is-all` / `--wwx-all` | Violett | immer „Alle“ |
 | Vergangen / unwichtig | ohne Farbe + `wwx-dim` | – | vorbei, offen |
 
@@ -40,6 +40,24 @@ Die wichtigste Regel: **Rollenfarben zeigen einen Zustand oder eine Bedeutung, d
 * **Kontrast erhöhen:** `<style>:root { --wwx-contrast-l: .6; }</style>` gibt auch Rot, Grün, Blau und Grau dunkle Schrift.
 * Liegt die eigene Akzentfarbe nah an Rot oder Orange, unterscheiden sich Bedienung und Zustand über die Form: Bedienung = Knopf (`wwx-btn`, normal, 22 px hoch), Zustand = Badge (fett, klein).
 * **Anpassen:** Eine Bedeutung umstellen über die Rolle, z. B. Ereignis in Türkis: `<style>:root { --wwx-event: #1abc9c; }</style>`. Die Palettenfarben (`--wwx-red` …) nur in der Nuance ändern, nicht im Farbton, sonst steht `red` im HTML und man sieht etwas anderes. Keine Rolle auf die Akzentfarbe legen. Die Akzentfarbe kommt immer aus dem Theme der Visu.
+
+### 2.1 Zustand eines Geräts (ab v1.20)
+
+Welche Rolle ein Gerät in seiner Status-Plakette bekommt (`wwx-badge`):
+
+| Zustand des Geräts | Rolle | Beispiel |
+| ------------------ | ----- | -------- |
+| läuft, lädt | `is-info` | „Läuft“ |
+| fertig, alles in Ordnung (auch Dauerbetrieb) | `is-ok` | „Fertig“ |
+| fertig, muss noch ausgeräumt werden | `is-task` | „Fertig“ |
+| pausiert | `is-warning` | „Pausiert“ |
+| wartet auf eine Handlung | `is-task` | „Eingriff nötig“ |
+| Störung | `is-error` | „Störung“ |
+| Startvorwahl, wartet auf Strom, keine Verbindung | `is-neutral` | „Wartet“ |
+| bereit, aus, Standby | keine Plakette, nur Text | „Bereit“ |
+
+* „Läuft“ und „Fertig“ sind beide grün, der Text macht den Unterschied. Muss jemand etwas tun, ist es immer `is-task`.
+* Kein `accent tint` für einen Zustand: Das heißt „Bedienung aus“ und sieht aus wie ein Schalter.
 
 ## 3. Schrift und Texte
 
@@ -173,6 +191,8 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 
 * Für Übersichts-Kacheln (System, Integrität, Zähler). Beschriftung oben (Großbuchstaben, gedimmt) mit Linien-Symbol 24×24 – `stroke` wird in Akzentfarbe gezeichnet, keine Füllung.
 * Wert `<b>`: `<small>` hängt direkt am Wert (Einheit, „/ 45“) und steht wie bei `wwx-label` auf der Grundlinie (ab v1.18), Badges halten Abstand, bleiben mittig und rutschen in schmalen Karten in die nächste Zeile. Unterzeile `<i>` optional.
+* Ohne Badge bleibt die Einheit immer neben dem Wert (ab v1.20). Sind Werte zu lang für die Karte, die Mindestbreite erhöhen.
+* Für ganze Abschnitte mit Bedienelementen ist `wwx-section` gedacht (4.27), nicht `wwx-kpi`.
 * Mindestbreite je Karte: `style="--wwx-kpi-min: 100px"` (Standard 120 px), das Raster bricht selbst um.
 
 ### 4.11 Leer-Zustände
@@ -351,10 +371,45 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 <span class="wwx-btn red" data-refresh="water" data-args="stop=1" data-confirm="Wasser absperren?">Absperren</span>
 ```
 
-* Für Klicks mit Folgen (Wasser absperren, Alarm scharf schalten, Neustart). Der erste Klick zeigt die Frage als Hinweis am Element und hebt es mit einem Rahmen hervor, erst ein zweiter Klick innerhalb von 4 s sendet. Ein Tipp woanders oder Ablauf der Zeit bricht ab.
+* Für Klicks mit Folgen (Wasser absperren, Alarm scharf schalten, Neustart). Der erste Klick zeigt die Frage als Hinweis am Element und hebt es mit einem Rahmen hervor, erst ein zweiter Klick innerhalb von 4 s sendet. Ein Tipp woanders oder Ablauf der Zeit bricht ab. Ein Doppelklick bestätigt nicht: Klicks in weniger als 0,5 s Abstand stellen die Frage nur neu (ab v1.20).
 * Geht an jedem Element mit `data-refresh` (Badge, Knopf, `wwx-run`, Aktualisieren-Knopf), nicht an Stepper und Schieberegler.
 * Bewusst kein Browser-Dialog (`confirm()`): Den zeigen die Apps und der Rahmen der Kachel nicht zuverlässig an.
 * Sparsam einsetzen – was man leicht zurückschalten kann, braucht keine Rückfrage.
+
+### 4.25 Mehr Inhalt unten (ab v1.20)
+
+* Passt der Inhalt nicht in die Kachel, zeigt `wwx.js` am unteren Rand einen kleinen Pfeil wie die Listen von Symcon. Am Ende des Inhalts verschwindet er. Im HTML ist dafür nichts nötig.
+* Er gilt für die ganze Kachel und für Tabellen in `wwx-scroll` und fängt keine Klicks ab.
+* Kein Pfeil, wenn nur wenige Pixel fehlen oder die Kachel das Rollen selbst abschaltet (`overflow: hidden`).
+* Abschalten: `<style>:root { --wwx-more: none; }</style>`
+
+### 4.26 Auswahl aus einer Liste – `<select>` (ab v1.20)
+
+```html
+<select class="wwx-btn" data-refresh="oven" data-name="program">
+  <option value="0">Heißluft</option>
+  <option value="1" selected>Pizzastufe</option>
+</select>
+```
+
+* Für längere Listen, z. B. die Programme eines Backofens. Bei zwei bis fünf Möglichkeiten besser `wwx-pick`, da sieht man alle auf einen Blick.
+* Am PC mit Chrome oder Edge (ab Version 135) erscheint die Liste in den Farben der Visu. Sie bleibt innerhalb der Kachel und lässt sich scrollen, wenn der Platz nicht reicht. Sonst zeichnen der Browser bzw. das Handy ihre eigene Liste, die Farbe der Markierung ist dann vorgegeben (z. B. Blau). Der gewählte Eintrag ist markiert. Den aktuellen Wert gibt die Kachel mit `selected` aus.
+* Gesendet wird `data-name=Wert` sofort nach der Auswahl, mit der Tastatur wie beim Stepper 0,8 s nach der letzten Änderung (`data-delay`). Geht es schief, steht wieder der alte Wert da, mit Rahmen in Fehlerfarbe.
+* Gesperrt: `disabled` (Attribut oder Klasse). `data-confirm` wirkt hier nicht.
+* In einer HTML-Box schließt neuer Inhalt eine offene Liste. Die Visu Kachel (VisuToolkit ab v1.4) wartet damit, bis die Liste zu ist.
+
+### 4.27 Abschnitt – `wwx-section` (ab v1.20)
+
+```html
+<div class="wwx-section">
+  <div class="wwx-section-head"><span>Leuchten</span><span class="wwx-btn" data-refresh="light" data-args="all=0">Alles aus</span></div>
+  … wwx-form, wwx-slide, wwx-kpi, wwx-progress …
+</div>
+```
+
+* Fasst Bedienung und Werte in einem Kasten über die volle Breite zusammen, z. B. je Gerät oder Thema. Abschnitte stehen immer untereinander.
+* Die Kopfzeile ist optional: links die Beschriftung (`<span>` ohne Klasse), rechts ein Knopf, eine Plakette oder ein Wert.
+* Für einzelne Zahlen bleibt es bei `wwx-kpi`, das auch in einem Abschnitt stehen kann.
 
 ## 5. Technik
 
