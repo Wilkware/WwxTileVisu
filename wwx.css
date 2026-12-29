@@ -12,7 +12,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.20.20261228
+ * @version       1.21.20261229
  * 
  */
 
@@ -1728,6 +1728,58 @@ select.wwx-btn option {
 
 .wwx-section > :is(.wwx-kpi, .wwx-spark):last-child {
     margin-bottom: 0;
+}
+
+/**
+ * Fill the tile height (since v1.21): the content is at least as high as the visible tile, no own CSS for
+ * 'height: 100%' in the script. Has to be a direct child of <body>. Too little space: the tile scrolls as usual,
+ * but without the transparent scrollbar (Chrome), which made the right margin wider.
+ * <div class="wwx-kpi wwx-fill">...</div>    cards share the height equally, content vertically centered
+ * <div class="wwx-fill">...</div>            one below the other, wwx-foot sticks to the lower edge
+ * <div class="wwx-center">...</div>          small tile: icon, value, text in the middle
+ * What disappears in low tiles is up to the script (@media (max-height: ...)).
+ * All rules have the weight of one class, so a single class in the script is enough to override them.
+ */
+html:has(> body > :is(.wwx-fill, .wwx-center)),
+body:has(> :is(.wwx-fill, .wwx-center)) {
+    height: 100%;
+}
+
+/* Chrome takes the scrollbar of the page from <body>, not from <html> */
+html:has(> body > :is(.wwx-fill, .wwx-center))::-webkit-scrollbar,
+body:has(> :is(.wwx-fill, .wwx-center))::-webkit-scrollbar {
+    width: 0;
+}
+
+.wwx-fill,
+.wwx-center {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    margin: 0;
+}
+
+.wwx-center {
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+}
+
+:where(.wwx-fill) > .wwx-foot {
+    margin-top: auto;
+}
+
+:where(.wwx-kpi).wwx-fill {
+    display: grid;
+    grid-auto-rows: 1fr;
+}
+
+:where(.wwx-kpi.wwx-fill) > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /**

@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.20.20261228-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.21.20261229-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -167,11 +167,17 @@ New in v1.20:
 * `wwx-kpi`: the unit stays next to the value in narrow cards as well, only cards with a badge wrap. Components inside a card (e.g. `wwx-slide`) keep their normal look.
 * Design guide: which role a device state gets (section 2.1).
 
+New in v1.21:
+
+* `wwx-fill`: the content fills the height of the tile, without your own `height: 100%` in the script. `<div class="wwx-kpi wwx-fill">` shares the height equally between the cards, otherwise everything stands one below the other with `wwx-foot` at the lower edge.
+* `wwx-center`: icon, value and text in the middle of a small tile.
+* Both are placed directly in `<body>`. If the content does not fit, the tile scrolls as usual, but the transparent scrollbar no longer makes the right margin wider (Chrome).
+
 General:
 
 * Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, `--wwx-brown`, e.g. `<style>:root { --wwx-red: #e53935; }</style>` (shade only; a different hue goes through the role colors).
   The accent color always comes from the TileVisu theme (`--accent-color`).
-* Only the tile margins (padding of `<html>`, 0, adjustable via `--wwx-body-margin`) and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll` sits directly in `<body>`; all components use the prefix `wwx-`.
+* Only the tile margins (padding of `<html>`, 0, adjustable via `--wwx-body-margin`) and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll`, `wwx-fill` or `wwx-center` sits directly in `<body>`; all components use the prefix `wwx-`.
 * `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, theme, init, send, text, version, api}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
 * `wwx.version` is the version of `wwx.js` and `wwx.css` (also `@version` in the header of both files), `wwx.api` the major version of the interface (`wwx`, the `wwx-…` classes, the answer `{ok, skipped, message}`). It only changes on incompatible changes.
 * Every release carries `wwx.js`, `wwx.css` and the manifest `wwx.json` (version, API, checksums) under [Releases](https://github.com/Wilkware/WwxTileVisu/releases).
@@ -206,7 +212,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.20.20261228"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.21.20261229"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -290,6 +296,10 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.21.20261229
+
+* _NEW_: `wwx-fill` fills the height of the tile (cards or list), `wwx-center` puts the content of a small tile in the middle
 
 v1.20.20261228
 

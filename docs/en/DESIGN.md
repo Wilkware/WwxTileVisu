@@ -410,6 +410,26 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * The head is optional: the caption on the left (`<span>` without a class), a button, badge or value on the right.
 * Single numbers stay in `wwx-kpi`, which can also be placed inside a section.
 
+### 4.28 Filling the tile height – `wwx-fill`, `wwx-center` (since v1.21)
+
+```html
+<div class="wwx-kpi wwx-fill">…</div>
+
+<div class="wwx-fill">
+  <table class="wwx tiles">…</table>
+  <div class="wwx-foot">…</div>
+</div>
+
+<div class="wwx-center"><svg …></svg><b>No mail</b><span class="wwx-sub">last yesterday 10:12</span></div>
+```
+
+* Both classes belong to an element directly in `<body>`. Your own `html, body { height: 100% }` is no longer needed.
+* `wwx-fill` on `wwx-kpi`: all rows have the same height, the content of the cards is centered vertically. Otherwise everything stands one below the other, `wwx-foot` at the lower edge.
+* `wwx-center` is meant for small tiles with an icon, a value and a short text.
+* If the content does not fit, the tile scrolls. What may disappear in low tiles is up to the script: `@media (max-height: 260px) { … }`.
+* Your own layout: a single class in the script is enough to override the rules, e.g. `.fz { flex-direction: row; flex-wrap: wrap; }`.
+* For long tables where only the table should scroll, use `wwx-scroll` (4.9).
+
 ## 5. Technique
 
 * Variable with the presentation **web content**, the HTML starts with the script tag for `wwx.js` (with a version against the browser cache).

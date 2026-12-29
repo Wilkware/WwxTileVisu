@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.20.20261228"></script>' . $html; -->
-<script src="../wwx.js?v=1.20.20261228"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.21.20261229"></script>' . $html; -->
+<script src="../wwx.js?v=1.21.20261229"></script>
 <!-- Demo only: fonts like in the tile visualization (Poppins, digits 0-9 from Roboto);
      in a tile they come from the visualization itself, nothing is loaded from Google -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -49,6 +49,8 @@
     .demo-tile .demo-scroll { max-height: 260px; overflow: auto; }
     .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
     .demo-cap { width: 100%; font-size: 11px; opacity: .55; margin: 6px 0 2px; }
+    .demo-frame { height: 130px; min-height: 60px; min-width: 120px; margin-bottom: 8px; border-radius: 8px; overflow: hidden; resize: both; outline: 1px dashed rgb(from var(--content-color) r g b / 25%); }
+    .demo-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
     code { font-size: 11px; }
 </style>
 </head>
@@ -494,6 +496,18 @@
         </div>
         <div class="demo-cap">A section takes the full width, its head is optional. The choice is a native select and sends at once.</div>
     </div>
+
+    <!-- Filling the tile height: works directly in <body>, so every example is a small page of its own -->
+    <div class="demo-tile">
+        <h2>Tile height <small>wwx-fill · wwx-center</small></h2>
+        <div class="demo-frame" data-from="demo-fill-kpi"></div>
+        <div class="demo-frame" data-from="demo-fill-list"></div>
+        <div class="demo-frame" data-from="demo-center"></div>
+        <div class="demo-cap">Drag the lower right corner of a box: cards share the height, the footer stays at the lower edge, the small tile stays centered.</div>
+        <template id="demo-fill-kpi"><div class="wwx-kpi wwx-fill"><div><span class="wwx-kpi-label">Boiler</span><b>57.7 <small> °C</small></b><i>Target 54.5 °C</i></div><div><span class="wwx-kpi-label">Hot water</span><b>45.5 <small> °C</small></b><i>Target 45.0 °C</i></div></div></template>
+        <template id="demo-fill-list"><div class="wwx-fill"><table class="wwx tiles wwx-tr2"><tr><td>Main street</td><td class="fit">16:20</td></tr><tr><td>Station road</td><td class="fit">15:05</td></tr></table><div class="wwx-foot"><span class="wwx-time">2 entries</span></div></div></template>
+        <template id="demo-center"><div class="wwx-center"><svg viewBox="0 0 24 24" width="30" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><b>No mail</b><span class="wwx-sub">last yesterday 10:12</span></div></template>
+    </div>
 </div>
 
 <script>
@@ -572,6 +586,25 @@
     });
     document.getElementById('demo-accent').addEventListener('input', function (e) {
         document.documentElement.style.setProperty('--accent-color', e.target.value);
+    });
+    // 6. small pages for wwx-fill and wwx-center with the current theme
+    function demoFrames() {
+        var root = document.documentElement, css = getComputedStyle(root);
+        var vars = ['--accent-color', '--card-color', '--content-color', '--wwx-contrast-l'].map(function (n) {
+            var v = css.getPropertyValue(n).trim();
+            return v ? n + ':' + v : '';
+        }).filter(Boolean).join(';');
+        document.querySelectorAll('.demo-frame').forEach(function (box) {
+            var frame = box.firstElementChild || box.appendChild(document.createElement('iframe'));
+            frame.srcdoc = '<!DOCTYPE html><html lang="' + root.lang + '"><head><style>:root{' + vars + ';--wwx-body-margin:8px}'
+                + 'html{background:var(--card-color)}body{font:14px Poppins,sans-serif;color:var(--content-color)}</style>'
+                + '<script src="../wwx.js?v=1.21.20261229"><\/script></head><body>'
+                + document.getElementById(box.getAttribute('data-from')).innerHTML + '</body></html>';
+        });
+    }
+    demoFrames();
+    ['demo-light', 'demo-accent', 'demo-contrast'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', demoFrames);
     });
     var lang = document.getElementById('demo-lang');
     lang.value = document.documentElement.lang;

@@ -411,6 +411,26 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * Die Kopfzeile ist optional: links die Beschriftung (`<span>` ohne Klasse), rechts ein Knopf, eine Plakette oder ein Wert.
 * Für einzelne Zahlen bleibt es bei `wwx-kpi`, das auch in einem Abschnitt stehen kann.
 
+### 4.28 Kachelhöhe füllen – `wwx-fill`, `wwx-center` (ab v1.21)
+
+```html
+<div class="wwx-kpi wwx-fill">…</div>
+
+<div class="wwx-fill">
+  <table class="wwx tiles">…</table>
+  <div class="wwx-foot">…</div>
+</div>
+
+<div class="wwx-center"><svg …></svg><b>Keine Post</b><span class="wwx-sub">zuletzt gestern 10:12</span></div>
+```
+
+* Beide Klassen gehören an ein Element direkt im `<body>`. Eigenes `html, body { height: 100% }` entfällt.
+* `wwx-fill` an `wwx-kpi`: Alle Zeilen sind gleich hoch, der Inhalt der Karten sitzt senkrecht in der Mitte. Sonst steht alles untereinander, `wwx-foot` am unteren Rand.
+* `wwx-center` ist für kleine Kacheln mit Symbol, Wert und kurzem Text.
+* Passt der Inhalt nicht, rollt die Kachel. Was in niedrigen Kacheln wegfallen darf, legt das Skript fest: `@media (max-height: 260px) { … }`.
+* Eigene Anordnung: Eine einzelne Klasse im Skript reicht, um die Regeln zu überschreiben, z. B. `.fz { flex-direction: row; flex-wrap: wrap; }`.
+* Für lange Tabellen, bei denen nur die Tabelle rollen soll, bleibt es bei `wwx-scroll` (4.9).
+
 ## 5. Technik
 
 * Variable mit Darstellung **Webinhalt**, das HTML beginnt mit dem Skript-Tag für `wwx.js` (mit Versionsangabe gegen den Browser-Cache).
