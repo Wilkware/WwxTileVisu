@@ -10,7 +10,7 @@ Alle Bausteine sind in [`examples/demo.html`](../../examples/demo.html) zu sehen
    Eigenes CSS/JS in der Kachel nur für echte Sonderelemente – mit eigenem Präfix (z. B. `epg-`) und gekapselt in einer Funktion, damit keine globalen Namen entstehen.
 3. **Theme-fest:** Nur Theme-Variablen (`--content-color`, `--card-color`, `--accent-color`) und Palettenfarben (`--wwx-…`), keine festen Grautöne. Jede Kachel hell **und** dunkel prüfen.
 4. **Ruhig:** Fett nur für Beschriftungen, Werte und Zustands-Badges. Keine Rahmen (Ausnahme: Eingabefelder), keine Schatten, keine farbigen Spangen.
-5. **Eine Knopfgröße:** Alle Bedienelemente einer Kachel sind gleich hoch (22 px), auch Eingabe- und Suchfelder.
+5. **Eine Knopfgröße:** Alle Bedienelemente einer Kachel sind gleich hoch (22 px), auch Eingabe- und Suchfelder. Ausnahme ab v1.22: `big` (40 px) für die Hauptaktionen einer Kachel am Touchdisplay, innerhalb einer Zeile nicht mischen.
 6. **Kein eigener Titel:** Den Kacheltitel zeigt Symcon. Eine Leiste oben nur, wenn die Kachel dort Bedienelemente braucht.
 
 ## 2. Farben – Bedeutung oder Bedienung
@@ -102,6 +102,7 @@ Mehrere Zeilen mit Beschriftung und Bedienelementen (Einstellungen, Steuerung ei
 ```
 
 * Maße der Visu-Knöpfe: Innenabstand 4/10 px, Radius 6 px, 11 px, normal, 22 px hoch.
+* Groß für den Finger (ab v1.22): `<button class="wwx-btn big accent"><svg …></svg>Smart</button>`, 40 px hoch, 14 px Schrift, Symbol (20 px) neben dem Text. Farben und Zustände wie sonst, auch für `select` und die Knöpfe im Stepper. Nicht zusätzlich `<big>` verwenden.
 * `accent`, Rolle (`is-…`) oder Palettenfarbe = gewählt/an, zusätzlich `tint` = nicht gewählt/aus. Ohne Farbe = neutrale Aktion.
 * `disabled` (Attribut oder Klasse): 30 %, `busy`: läuft, `error`: Rahmen in Fehlerfarbe (`--wwx-error`) + Tooltip. Auf Touch-Geräten gibt es keinen Tooltip, dort zeigt wwx.js die Meldung einige Sekunden als Hinweis (`wwx-hint`) am Element; ein Tipp irgendwo schließt ihn. Für Fehler des eigenen Skripts: `wwx.hint('Text', element)`.
 * Hover wie beim Aktualisieren-Knopf: alles Klickbare (Knöpfe, Filter- und Aktions-Badges) wird kräftiger hinterlegt (`tint` 22 % statt 16 %, neutral 14 % statt 8 %). Kein Hover bei gewählten (voll gefärbten), gesperrten und laufenden Elementen – auch wenn sie noch klickbar sind (Schalter an, Stepper-Wert).

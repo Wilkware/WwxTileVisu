@@ -266,7 +266,7 @@ table.wwx.tiles {
     text-transform: uppercase;
     letter-spacing: .04em;
     white-space: nowrap;
-    color: rgb(from var(--content-color) r g b / 45%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 .wwx.tiles th.sel {
@@ -393,15 +393,15 @@ body:has(> .wwx-scroll) {
     white-space: nowrap;
 }
 
-/* Helpers for content (usable in all table styles) */
+/* Helpers for content (usable in all table styles); gray text is 65 % of the content color everywhere (since v1.22, readable on light cards) */
 .wwx-sub {
     display: block;
     font-size: 10px;
-    color: rgb(from var(--content-color) r g b / 50%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 .wwx-dim {
-    color: rgb(from var(--content-color) r g b / 50%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 .wwx-nowrap {
@@ -606,14 +606,14 @@ body:has(> .wwx-scroll) {
 .wwx-note {
     padding: 20px 8px;
     text-align: center;
-    color: rgb(from var(--content-color) r g b / 55%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 .wwx-time {
     padding: 2px 8px 0;
     font-size: 10px;
     text-align: right;
-    color: rgb(from var(--content-color) r g b / 45%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 /* Badges, colors like the message badges (default = neutral) */
@@ -626,7 +626,7 @@ body:has(> .wwx-scroll) {
     font-weight: 600;
     text-align: center;
     white-space: nowrap;
-    color: rgb(from var(--content-color) r g b / 50%);
+    color: rgb(from var(--content-color) r g b / 65%);
     background-color: rgb(from var(--content-color) r g b / 10%);
 }
 
@@ -978,6 +978,8 @@ body:has(> .wwx-scroll) {
  * <button class="wwx-btn">Jetzt</button> or <span class="wwx-btn accent">Spieltag</span>
  * - accent (or a palette color): selected / on, plus 'tint': not selected / off
  * - disabled (attribute or class): 30 %, busy: 60 %, error: outline in the error color
+ * - big (since v1.22): 40px high, 14px, for the main actions of a tile on a touch display, icon (svg) beside the text
+ *   <button class="wwx-btn big accent"><svg ...></svg>Smart</button>
  */
 .wwx-btn {
     display: inline-block;
@@ -997,6 +999,24 @@ body:has(> .wwx-scroll) {
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
+}
+
+.wwx-btn.big {
+    display: inline-flex;
+    align-items: center;
+    justify-content: safe center;
+    gap: 8px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 10px 16px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.wwx-btn.big > svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
 }
 
 .wwx-btn.accent {
@@ -1166,6 +1186,13 @@ select.wwx-btn {
     background-position: right 12px center, right 8px center;
     background-size: 4px 4px;
     background-repeat: no-repeat;
+}
+
+select.wwx-btn.big {
+    display: inline-block;
+    padding-right: 32px;
+    background-position: right 17px center, right 12px center;
+    background-size: 5px 5px;
 }
 
 select.wwx-btn option {
@@ -1690,7 +1717,7 @@ select.wwx-btn option {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: rgb(from var(--content-color) r g b / 55%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 .wwx-kpi-label svg {
@@ -1725,7 +1752,7 @@ select.wwx-btn option {
     white-space: pre; /* keeps a leading space, e.g. ' + 12' */
     font-size: 11px;
     font-weight: 400;
-    color: rgb(from var(--content-color) r g b / 55%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 .wwx-kpi > div > b .wwx-badge {
@@ -1741,7 +1768,7 @@ select.wwx-btn option {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: rgb(from var(--content-color) r g b / 55%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 /**
@@ -1783,7 +1810,7 @@ select.wwx-btn option {
     white-space: nowrap;
     font-size: 10px;
     text-transform: uppercase;
-    color: rgb(from var(--content-color) r g b / 55%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 /* the box has its own space at the bottom */
@@ -1852,7 +1879,7 @@ body:has(> :is(.wwx-fill, .wwx-center)) {
     gap: 8px;
     font-size: 10px;
     text-transform: uppercase;
-    color: rgb(from var(--content-color) r g b / 55%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 .wwx-label > span {
@@ -1882,7 +1909,7 @@ body:has(> :is(.wwx-fill, .wwx-center)) {
     margin-left: 0;
     font-size: 11px;
     font-weight: 400;
-    color: rgb(from var(--content-color) r g b / 55%);
+    color: rgb(from var(--content-color) r g b / 65%);
 }
 
 /**

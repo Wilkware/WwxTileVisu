@@ -179,6 +179,8 @@ Neu in v1.22:
 * Der Balken liegt ganz rechts im Rand der Kachel, ist blass und lässt sich mit der Maus ziehen. Er braucht keinen Platz, der rechte Rand bleibt immer gleich breit.
 * Er erscheint nur bei Bedienung mit der Maus. Auf Handy und Tablet ist jetzt auch der Balken des Browsers ausgeblendet (unter Android war er schwarz). Ein Tipp auf den Pfeil scrollt dort eine Seite weiter, ebenso in Tabellen mit `wwx-scroll`.
 * Abschalten: `<style>:root { --wwx-scrollbar: none; }</style>`. Tabellen in `wwx-scroll` behalten ihren bisherigen Balken.
+* `wwx-btn big`: großer Knopf für Touchdisplays (40 px hoch, 14 px Schrift), mit Symbol neben dem Text: `<button class="wwx-btn big accent"><svg …></svg>Smart</button>`. Farben und Zustände wie bei jedem Knopf, auch für `select`.
+* Graue Texte (`wwx-sub`, `wwx-dim`, `wwx-time`, `wwx-note`, `wwx-label`, Tabellenkopf, Kartenbeschriftung, neutrales Badge) sind kräftiger und überall gleich: 65 % der Schriftfarbe statt 45 bis 55 %.
 
 Allgemein:
 
@@ -308,6 +310,8 @@ v1.22.20261230
 
 * _NEU_: Scrollbalken ganz rechts im Rand der Kachel wie in den Listen von Symcon, nur mit der Maus (abschalten mit `--wwx-scrollbar: none`)
 * _NEU_: Der Pfeil am unteren Rand ist anklickbar: Er zeigt den Scrollbalken oder scrollt eine Seite weiter (Touch, `wwx-scroll`)
+* _NEU_: `wwx-btn big`, großer Knopf für Touchdisplays
+* _FIX_: Graue Texte waren schlecht zu lesen, vor allem im hellen Theme (jetzt einheitlich 65 % der Schriftfarbe)
 * _FIX_: Passte der Inhalt nicht in die Kachel, war der rechte Rand 4 Pixel breiter (Chrome)
 * _FIX_: Beim Scrollen auf dem Handy erschien ein schwarzer Scrollbalken (Android)
 

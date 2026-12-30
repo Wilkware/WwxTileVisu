@@ -179,6 +179,8 @@ New in v1.22:
 * The bar lies at the outer right edge in the margin of the tile, is pale and can be dragged with the mouse. It takes no space, the right margin always keeps its width.
 * It only appears when a mouse is used. On phones and tablets the scrollbar of the browser is now hidden as well (it was black on Android). A tap on the arrow scrolls on by one page there, as it does in tables with `wwx-scroll`.
 * Switch off: `<style>:root { --wwx-scrollbar: none; }</style>`. Tables in `wwx-scroll` keep their scrollbar.
+* `wwx-btn big`: big button for touch displays (40 px high, 14 px font), with an icon beside the text: `<button class="wwx-btn big accent"><svg …></svg>Smart</button>`. Colors and states as for every button, also for `select`.
+* Gray texts (`wwx-sub`, `wwx-dim`, `wwx-time`, `wwx-note`, `wwx-label`, table head, card captions, neutral badge) are stronger and the same everywhere: 65 % of the content color instead of 45 to 55 %.
 
 General:
 
@@ -308,6 +310,8 @@ v1.22.20261230
 
 * _NEW_: Scrollbar at the outer right edge of the tile like in the lists of Symcon, mouse only (switch off with `--wwx-scrollbar: none`)
 * _NEW_: The arrow at the lower edge can be clicked: it shows the scrollbar or scrolls on by one page (touch, `wwx-scroll`)
+* _NEW_: `wwx-btn big`, big button for touch displays
+* _FIX_: Gray texts were hard to read, especially in the light theme (now 65 % of the content color everywhere)
 * _FIX_: If the content did not fit into the tile, the right margin was 4 pixels wider (Chrome)
 * _FIX_: A black scrollbar appeared while scrolling on a phone (Android)
 

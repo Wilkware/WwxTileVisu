@@ -10,7 +10,7 @@ All components can be seen in [`examples/demo.html`](../../examples/demo.html). 
    Own CSS/JS in a tile only for truly special elements – with your own prefix (e.g. `epg-`) and wrapped in a function so that no global names are created.
 3. **Theme-proof:** only theme variables (`--content-color`, `--card-color`, `--accent-color`) and palette colors (`--wwx-…`), no fixed grays. Check every tile in light **and** dark.
 4. **Calm:** bold only for labels, values and state badges. No borders (except input fields), no shadows, no colored stripes.
-5. **One control size:** all controls of a tile have the same height (22 px), input and search fields too.
+5. **One control size:** all controls of a tile have the same height (22 px), input and search fields too. Exception since v1.22: `big` (40 px) for the main actions of a tile on a touch display, do not mix sizes within a row.
 6. **No own title:** Symcon shows the tile title. A bar at the top only if the tile needs controls there.
 
 ## 2. Colors – meaning or control
@@ -102,6 +102,7 @@ Several rows with a caption and controls (settings, controlling a device): `wwx-
 ```
 
 * Size of the visu buttons: padding 4/10 px, radius 6 px, 11 px, normal weight, 22 px high.
+* Big for the finger (since v1.22): `<button class="wwx-btn big accent"><svg …></svg>Smart</button>`, 40 px high, 14 px font, icon (20 px) beside the text. Colors and states as usual, also for `select` and the buttons of a stepper. Do not add `<big>` as well.
 * `accent`, a role (`is-…`) or a palette color = selected/on, plus `tint` = not selected/off. Without color = neutral action.
 * `disabled` (attribute or class): 30 %, `busy`: running, `error`: outline in the error color (`--wwx-error`) + tooltip. Touch devices have no tooltip, there wwx.js shows the message for a few seconds as a hint (`wwx-hint`) next to the element; a tap anywhere closes it. For errors of your own script: `wwx.hint('Text', element)`.
 * Hover like the refresh button: everything clickable (buttons, filter and action badges) gets a stronger background (`tint` 22 % instead of 16 %, neutral 14 % instead of 8 %). No hover on selected (full color), disabled and busy elements – even if they are still clickable (switch on, stepper value).

@@ -509,6 +509,21 @@
         <template id="demo-center"><div class="wwx-center"><svg viewBox="0 0 24 24" width="30" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><b>No mail</b><span class="wwx-sub">last yesterday 10:12</span></div></template>
     </div>
 
+    <!-- Big buttons for touch displays -->
+    <div class="demo-tile">
+        <h2>Big buttons <small>wwx-btn big</small></h2>
+        <div class="demo-row">
+            <button type="button" class="wwx-btn big accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></svg>Off</button>
+            <button type="button" class="wwx-btn big accent tint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Fast</button>
+            <button type="button" class="wwx-btn big" title="Fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></button>
+        </div>
+        <div class="demo-row">
+            <span class="wwx-step" data-refresh="alarm" data-name="pre" data-values="5,10,15" data-labels='["5 min","10 min","15 min"]' data-value="5"><span class="wwx-btn big" data-step="-1">&minus;</span><span class="wwx-btn big accent wwx-step-value">5 min</span><span class="wwx-btn big" data-step="1">+</span></span>
+            <select class="wwx-btn big" data-refresh="oven" data-name="program"><option value="0">Hot air</option><option value="1" selected>Pizza</option></select>
+        </div>
+        <div class="demo-cap">40 px high for the main actions on a touch display, icon beside the text.</div>
+    </div>
+
     <!-- Scrollbar of the tile: drawn by wwx.js, nothing needed in the HTML -->
     <div class="demo-tile">
         <h2>Scrollbar <small>automatic · mouse only</small></h2>
