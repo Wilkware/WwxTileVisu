@@ -379,7 +379,8 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 ### 4.25 Mehr Inhalt unten (ab v1.20)
 
 * Passt der Inhalt nicht in die Kachel, zeigt `wwx.js` am unteren Rand einen kleinen Pfeil wie die Listen von Symcon. Am Ende des Inhalts verschwindet er. Im HTML ist dafür nichts nötig.
-* Er gilt für die ganze Kachel und für Tabellen in `wwx-scroll` und fängt keine Klicks ab.
+* Er gilt für die ganze Kachel und für Tabellen in `wwx-scroll`.
+* Ab v1.22 ist er anklickbar: Mit der Maus erscheint statt des Pfeils der Scrollbalken (4.29). Wo es keinen gibt (Touch, `wwx-scroll`, abgeschaltet), scrollt ein Klick eine Seite weiter. Knöpfe deshalb nicht genau in die Mitte des unteren Rands setzen.
 * Kein Pfeil, wenn nur wenige Pixel fehlen oder die Kachel das Rollen selbst abschaltet (`overflow: hidden`).
 * Abschalten: `<style>:root { --wwx-more: none; }</style>`
 
@@ -430,6 +431,16 @@ Werte sind Unix-Zeitstempel in Sekunden, z. B. in PHP `'<span data-wwx-ago="' . 
 * Passt der Inhalt nicht, rollt die Kachel. Was in niedrigen Kacheln wegfallen darf, legt das Skript fest: `@media (max-height: 260px) { … }`.
 * Eigene Anordnung: Eine einzelne Klasse im Skript reicht, um die Regeln zu überschreiben, z. B. `.fz { flex-direction: row; flex-wrap: wrap; }`.
 * Für lange Tabellen, bei denen nur die Tabelle rollen soll, bleibt es bei `wwx-scroll` (4.9).
+
+### 4.29 Scrollbalken der Kachel (ab v1.22)
+
+* Passt der Inhalt nicht in die Kachel, zeichnet `wwx.js` ganz rechts im Rand einen Balken wie in den Listen von Symcon. Im HTML ist dafür nichts nötig.
+* Es ist immer nur eines zu sehen: in Ruhe der Pfeil (4.25), nach einem Klick darauf oder beim Scrollen der Balken. 2 Sekunden nachdem die Maus die Kachel verlassen hat, kommt der Pfeil zurück.
+* 6 Pixel breit, in der Textfarbe mit 10 % Deckkraft, beim Scrollen und unter der Maus 20 %. Er liegt über dem Rand und verschiebt den Inhalt nicht.
+* Nur bei Bedienung mit der Maus. Auf Handy und Tablet zeigt allein der Pfeil (4.25), dass noch etwas kommt.
+* Hat die Kachel innen keinen Rand (HTML-Box), liegt er über den letzten 8 Pixeln des Inhalts. Dort möglichst keine kleinen Knöpfe anordnen.
+* Abschalten: `<style>:root { --wwx-scrollbar: none; }</style>`. Die Kachel hat dann gar keinen Scrollbalken, auch nicht den des Browsers, lässt sich aber weiter scrollen. Mit `overflow: hidden` entfällt er von selbst.
+* Kein eigenes CSS für `::-webkit-scrollbar` an `html` oder `body`. Tabellen in `wwx-scroll` behalten ihren bisherigen Balken.
 
 ## 5. Technik
 

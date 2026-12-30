@@ -11,8 +11,8 @@
         if (m) document.documentElement.lang = m[1];
     })();
 </script>
-<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.21.20261229"></script>' . $html; -->
-<script src="../wwx.js?v=1.21.20261229"></script>
+<!-- In a tile: $html = '<script src="./user/wwx.js?v=1.22.20261230"></script>' . $html; -->
+<script src="../wwx.js?v=1.22.20261230"></script>
 <!-- Demo only: fonts like in the tile visualization (Poppins, digits 0-9 from Roboto);
      in a tile they come from the visualization itself, nothing is loaded from Google -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -508,6 +508,14 @@
         <template id="demo-fill-list"><div class="wwx-fill"><table class="wwx tiles wwx-tr2"><tr><td>Main street</td><td class="fit">16:20</td></tr><tr><td>Station road</td><td class="fit">15:05</td></tr></table><div class="wwx-foot"><span class="wwx-time">2 entries</span></div></div></template>
         <template id="demo-center"><div class="wwx-center"><svg viewBox="0 0 24 24" width="30" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><b>No mail</b><span class="wwx-sub">last yesterday 10:12</span></div></template>
     </div>
+
+    <!-- Scrollbar of the tile: drawn by wwx.js, nothing needed in the HTML -->
+    <div class="demo-tile">
+        <h2>Scrollbar <small>automatic · mouse only</small></h2>
+        <div class="demo-frame" data-from="demo-scroll"></div>
+        <div class="demo-cap">Click the arrow or scroll: the bar at the right edge takes its place and can be dragged. The arrow returns 2 s after the mouse has left. Switch off with --wwx-scrollbar: none.</div>
+        <template id="demo-scroll"><table class="wwx tiles"><tr><td>Living room</td><td class="fit">21.5 °C</td></tr><tr><td>Kitchen</td><td class="fit">20.8 °C</td></tr><tr><td>Bathroom</td><td class="fit">22.4 °C</td></tr><tr><td>Bedroom</td><td class="fit">18.2 °C</td></tr><tr><td>Office</td><td class="fit">21.0 °C</td></tr><tr><td>Hallway</td><td class="fit">19.3 °C</td></tr><tr><td>Studio</td><td class="fit">20.1 °C</td></tr><tr><td>Cellar</td><td class="fit">14.6 °C</td></tr></table></template>
+    </div>
 </div>
 
 <script>
@@ -587,7 +595,7 @@
     document.getElementById('demo-accent').addEventListener('input', function (e) {
         document.documentElement.style.setProperty('--accent-color', e.target.value);
     });
-    // 6. small pages for wwx-fill and wwx-center with the current theme
+    // 6. small pages for wwx-fill, wwx-center and the scrollbar with the current theme
     function demoFrames() {
         var root = document.documentElement, css = getComputedStyle(root);
         var vars = ['--accent-color', '--card-color', '--content-color', '--wwx-contrast-l'].map(function (n) {
@@ -598,7 +606,7 @@
             var frame = box.firstElementChild || box.appendChild(document.createElement('iframe'));
             frame.srcdoc = '<!DOCTYPE html><html lang="' + root.lang + '"><head><style>:root{' + vars + ';--wwx-body-margin:8px}'
                 + 'html{background:var(--card-color)}body{font:14px Poppins,sans-serif;color:var(--content-color)}</style>'
-                + '<script src="../wwx.js?v=1.21.20261229"><\/script></head><body>'
+                + '<script src="../wwx.js?v=1.22.20261230"><\/script></head><body>'
                 + document.getElementById(box.getAttribute('data-from')).innerHTML + '</body></html>';
         });
     }

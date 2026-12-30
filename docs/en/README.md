@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.21.20261229-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.22.20261230-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet and components for custom HTML tiles in the tile visualization (TileVisu): tables, badges, header and footer bars, selection and refresh buttons. Everything uses the colors of the visualization theme. HTML written for the WwxSkin in the WebFront is still supported.
@@ -171,13 +171,20 @@ New in v1.21:
 
 * `wwx-fill`: the content fills the height of the tile, without your own `height: 100%` in the script. `<div class="wwx-kpi wwx-fill">` shares the height equally between the cards, otherwise everything stands one below the other with `wwx-foot` at the lower edge.
 * `wwx-center`: icon, value and text in the middle of a small tile.
-* Both are placed directly in `<body>`. If the content does not fit, the tile scrolls as usual, but the transparent scrollbar no longer makes the right margin wider (Chrome).
+* Both are placed directly in `<body>`. If the content does not fit, the tile scrolls as usual.
+
+New in v1.22:
+
+* Scrollbar like in the lists of Symcon: if the content does not fit, only the arrow at the lower edge is visible at first. A click on it or scrolling with the wheel or the keyboard replaces it with the bar. 2 seconds after the mouse has left the tile the arrow returns.
+* The bar lies at the outer right edge in the margin of the tile, is pale and can be dragged with the mouse. It takes no space, the right margin always keeps its width.
+* It only appears when a mouse is used. On phones and tablets the scrollbar of the browser is now hidden as well (it was black on Android). A tap on the arrow scrolls on by one page there, as it does in tables with `wwx-scroll`.
+* Switch off: `<style>:root { --wwx-scrollbar: none; }</style>`. Tables in `wwx-scroll` keep their scrollbar.
 
 General:
 
 * Palette colors as CSS variables, overridable per tile: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, `--wwx-brown`, e.g. `<style>:root { --wwx-red: #e53935; }</style>` (shade only; a different hue goes through the role colors).
   The accent color always comes from the TileVisu theme (`--accent-color`).
-* Only the tile margins (padding of `<html>`, 0, adjustable via `--wwx-body-margin`) and a slim scrollbar (Chrome on desktop) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll`, `wwx-fill` or `wwx-center` sits directly in `<body>`; all components use the prefix `wwx-`.
+* Only the tile margins (padding of `<html>`, 0, adjustable via `--wwx-body-margin`) and the scrollbar of the tile (mouse only) apply globally, plus the height layout of `<html>` and `<body>` when a `wwx-scroll`, `wwx-fill` or `wwx-center` sits directly in `<body>`; all components use the prefix `wwx-`.
 * `wwx.js` runs in its own scope and only adds `wwxFilter()` and `wwx` (`{filter, times, theme, init, send, text, version, api}`) as globals. The stylesheet is loaded from the same folder as `wwx.js`.
 * `wwx.version` is the version of `wwx.js` and `wwx.css` (also `@version` in the header of both files), `wwx.api` the major version of the interface (`wwx`, the `wwx-…` classes, the answer `{ok, skipped, message}`). It only changes on incompatible changes.
 * Every release carries `wwx.js`, `wwx.css` and the manifest `wwx.json` (version, API, checksums) under [Releases](https://github.com/Wilkware/WwxTileVisu/releases).
@@ -212,7 +219,7 @@ General:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... or, if you use my [Pitti's script library](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // write as first line of the HTML definition`
-4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.21.20261229"`.  
+4. Optional against the browser cache: append a version to the script, e.g. `src="./user/wwx.js?v=1.22.20261230"`.  
     `wwx.js` then loads the stylesheet with the same version (`wwx.css?v=…`). After changing the stylesheet, just increase the version.
 
 > [!NOTE]
@@ -296,6 +303,13 @@ Response to `wwx.js`:
 A detailed description of the technique and background can be found on my [blog](https://wilkware.de) on the page [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) (German).
 
 ### 4. Changelog
+
+v1.22.20261230
+
+* _NEW_: Scrollbar at the outer right edge of the tile like in the lists of Symcon, mouse only (switch off with `--wwx-scrollbar: none`)
+* _NEW_: The arrow at the lower edge can be clicked: it shows the scrollbar or scrolls on by one page (touch, `wwx-scroll`)
+* _FIX_: If the content did not fit into the tile, the right margin was 4 pixels wider (Chrome)
+* _FIX_: A black scrollbar appeared while scrolling on a phone (Android)
 
 v1.21.20261229
 

@@ -2,7 +2,7 @@
  * wwx.css
  *
  * Injection stylesheet for the new TileVisu.
- * Global rules: tile margins and a slim scrollbar (Chrome) apply to every tile
+ * Global rules: tile margins and the scrollbar at the edge (mouse only) apply to every tile
  * that loads wwx.js; all components use the prefix 'wwx-'.
  * Background: Use the same HTML & CSS (~HTMLBox) in WebFront and TileVisu!
  * https://github.com/wilkware/WwxTileVisu
@@ -12,7 +12,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.21.20261229
+ * @version       1.22.20261230
  * 
  */
 
@@ -63,7 +63,21 @@ body {
     margin: 0;
 }
 
-/* app-like scrollbar only for google chrome (pc) */
+/**
+ * Scrollbar of the tile (since v1.22): the browsers can no longer lay their scrollbar over the content, so theirs
+ * is off for the page (on touch as well, black on Android) and wwx.js draws its own (wwx-scrollbar, see below).
+ */
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* scroll areas inside a tile, e.g. wwx-scroll: app-like scrollbar only for google chrome (pc) */
 @supports (-webkit-appearance:none) and (not (overflow:-webkit-marquee))
     and (not (-ms-ime-align:auto)) and (not (-moz-appearance:none)) {
     ::-webkit-scrollbar {
@@ -497,6 +511,7 @@ body:has(> .wwx-scroll) {
 /**
  * More content below (since v1.20): arrow at the lower edge of the tile or of a scroll pane (wwx-scroll), created
  * and placed by wwx.js (left/top = center of the lower edge). Off: <style>:root { --wwx-more: none; }</style>
+ * Since v1.22 a click on it shows the scrollbar instead (or scrolls on, where there is none).
  */
 .wwx-more {
     display: var(--wwx-more, block);
@@ -530,10 +545,60 @@ body:has(> .wwx-scroll) {
 .wwx-more.show {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
+    cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .wwx-more {
+        transition: none;
+    }
+}
+
+/**
+ * Scrollbar of the tile (since v1.22): like in the lists of Symcon at the outer right edge, over the margin instead
+ * of beside the content, pale and a little stronger while scrolling or under the mouse. It takes the place of the
+ * arrow (wwx-more) after a click on it or while the tile is scrolled. Created and placed by wwx.js, can be dragged.
+ * Only for the mouse, none on touch. Off: <style>:root { --wwx-scrollbar: none; }</style>
+ */
+.wwx-scrollbar {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .wwx-scrollbar {
+        display: var(--wwx-scrollbar, block);
+        position: fixed;
+        z-index: 6; /* above the arrow, below the hint */
+        top: 0;
+        right: 0;
+        width: 8px; /* reaches the edge of the tile, easier to grab */
+        opacity: 0;
+        visibility: hidden;
+        touch-action: none;
+        transition: opacity .2s, visibility .2s;
+    }
+
+    .wwx-scrollbar::before {
+        content: '';
+        position: absolute;
+        inset: 0 2px 0 0;
+        border-radius: 3px;
+        background-color: var(--content-color);
+    }
+
+    .wwx-scrollbar.show {
+        opacity: .1;
+        visibility: visible;
+    }
+
+    .wwx-scrollbar.show:is(.active, .drag, :hover) {
+        opacity: .2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wwx-scrollbar {
         transition: none;
     }
 }
@@ -1732,8 +1797,7 @@ select.wwx-btn option {
 
 /**
  * Fill the tile height (since v1.21): the content is at least as high as the visible tile, no own CSS for
- * 'height: 100%' in the script. Has to be a direct child of <body>. Too little space: the tile scrolls as usual,
- * but without the transparent scrollbar (Chrome), which made the right margin wider.
+ * 'height: 100%' in the script. Has to be a direct child of <body>. Too little space: the tile scrolls as usual.
  * <div class="wwx-kpi wwx-fill">...</div>    cards share the height equally, content vertically centered
  * <div class="wwx-fill">...</div>            one below the other, wwx-foot sticks to the lower edge
  * <div class="wwx-center">...</div>          small tile: icon, value, text in the middle
@@ -1743,12 +1807,6 @@ select.wwx-btn option {
 html:has(> body > :is(.wwx-fill, .wwx-center)),
 body:has(> :is(.wwx-fill, .wwx-center)) {
     height: 100%;
-}
-
-/* Chrome takes the scrollbar of the page from <body>, not from <html> */
-html:has(> body > :is(.wwx-fill, .wwx-center))::-webkit-scrollbar,
-body:has(> :is(.wwx-fill, .wwx-center))::-webkit-scrollbar {
-    width: 0;
 }
 
 .wwx-fill,

@@ -378,7 +378,8 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 ### 4.25 More content below (since v1.20)
 
 * If the content does not fit into the tile, `wwx.js` shows a small arrow at the lower edge like the lists of Symcon. It disappears at the end of the content. The HTML needs nothing for it.
-* It works for the whole tile and for tables in `wwx-scroll` and does not catch clicks.
+* It works for the whole tile and for tables in `wwx-scroll`.
+* Since v1.22 it can be clicked: with a mouse the scrollbar (4.29) appears instead of the arrow. Where there is none (touch, `wwx-scroll`, switched off), a click scrolls on by one page. So do not place buttons exactly in the middle of the lower edge.
 * No arrow if only a few pixels are missing or if the tile switches scrolling off itself (`overflow: hidden`).
 * Switch off: `<style>:root { --wwx-more: none; }</style>`
 
@@ -429,6 +430,16 @@ Values are unix timestamps in seconds, e.g. in PHP `'<span data-wwx-ago="' . $ts
 * If the content does not fit, the tile scrolls. What may disappear in low tiles is up to the script: `@media (max-height: 260px) { … }`.
 * Your own layout: a single class in the script is enough to override the rules, e.g. `.fz { flex-direction: row; flex-wrap: wrap; }`.
 * For long tables where only the table should scroll, use `wwx-scroll` (4.9).
+
+### 4.29 Scrollbar of the tile (since v1.22)
+
+* If the content does not fit into the tile, `wwx.js` draws a bar at the outer right edge like in the lists of Symcon. The HTML needs nothing for it.
+* Only one of the two is visible: the arrow (4.25) at rest, the bar after a click on it or while scrolling. 2 seconds after the mouse has left the tile the arrow returns.
+* 6 pixels wide, in the text color with 10 % opacity, 20 % while scrolling and under the mouse. It lies over the margin and does not move the content.
+* Only when a mouse is used. On phones and tablets only the arrow (4.25) shows that there is more.
+* If the tile has no margin inside (HTML box), it lies over the last 8 pixels of the content. Avoid small buttons there.
+* Switch off: `<style>:root { --wwx-scrollbar: none; }</style>`. The tile then has no scrollbar at all, not even that of the browser, but can still be scrolled. With `overflow: hidden` it is gone anyway.
+* No CSS of your own for `::-webkit-scrollbar` on `html` or `body`. Tables in `wwx-scroll` keep their scrollbar.
 
 ## 5. Technique
 

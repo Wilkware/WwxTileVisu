@@ -13,7 +13,7 @@
  * @copyright     2026 Heiko Wilknitz
  * @link          https://wilkware.de
  * @license       https://creativecommons.org/licenses/by-nc-sa/4.0/ CC BY-NC-SA 4.0
- * @version       1.21.20261229
+ * @version       1.22.20261230
  *
 **/
 
@@ -21,7 +21,7 @@
 
 // Version of wwx.js and wwx.css (must match '@version' in both headers) and the major version of the public
 // API (window.wwx, the 'wwx-' classes, the answer {ok, skipped, message}); API only changes on breaking changes.
-var VERSION = '1.21.20261229';
+var VERSION = '1.22.20261230';
 var API = 1;
 
 // UI texts (German or English by page/browser language), override in a tile e.g.: wwx.text.of = 'aus';
@@ -732,7 +732,8 @@ if (document.readyState === 'loading') {
 }
 
 // More content below (since v1.20): a small arrow at the lower edge while the tile or a scroll pane (wwx-scroll)
-// can be scrolled further down, like the lists of Symcon. It is only a sign: clicks go through to the content.
+// can be scrolled further down, like the lists of Symcon. Since v1.22 a click on it shows the scrollbar of the tile
+// instead of the arrow; where there is none (touch, wwx-scroll, switched off), it scrolls on by one page.
 // Off per tile: <style>:root { --wwx-more: none; }</style>
 // The arrow is a child of <html>, not of <body>: exchanging the content does not remove it and rules like
 // ':last-child' still match the last element of the content.
@@ -741,19 +742,23 @@ var wwxMoreBox = null, wwxMoreWaiting = false;
 function wwxMoreRest(el) {
     return el.scrollHeight - el.clientHeight - el.scrollTop;
 }
+// the tile switches scrolling off itself
+function wwxPageFixed() {
+    return [root, document.body].some(function (el) { return /hidden|clip/.test(getComputedStyle(el).overflowY); });
+}
 // lower edge and center of the area with more content below, null = everything is visible
 function wwxMoreArea() {
-    var fixed = [root, document.body].some(function (el) { return /hidden|clip/.test(getComputedStyle(el).overflowY); });
+    var fixed = wwxPageFixed();
     var page = wwxPage();
     // the lower margin of the tile is no content
     if (!fixed && wwxMoreRest(page) - (parseFloat(getComputedStyle(root).paddingBottom) || 0) > WWX_MORE) {
-        return {x: page.clientWidth / 2, y: page.clientHeight};
+        return {el: page, x: page.clientWidth / 2, y: page.clientHeight};
     }
     var area = null;
     document.querySelectorAll('.wwx-scroll').forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (!area && r.height > 0 && r.bottom <= page.clientHeight + 1 && wwxMoreRest(el) > WWX_MORE) {
-            area = {x: r.left + el.clientLeft + el.clientWidth / 2, y: r.top + el.clientTop + el.clientHeight};
+            area = {el: el, x: r.left + el.clientLeft + el.clientWidth / 2, y: r.top + el.clientTop + el.clientHeight};
         }
     });
     return area;
@@ -761,11 +766,14 @@ function wwxMoreArea() {
 function wwxMore() {
     if (!document.body) return;
     var area = wwxMoreArea();
+    // either the arrow or the scrollbar
+    if (area && wwxScrollOn && area.el === wwxPage()) area = null;
     if (!wwxMoreBox) {
         if (!area) return;
         wwxMoreBox = document.createElement('div');
         wwxMoreBox.className = 'wwx-more';
         wwxMoreBox.setAttribute('aria-hidden', 'true');
+        wwxMoreBox.addEventListener('click', wwxMoreClick);
         root.appendChild(wwxMoreBox);
     }
     if (area) {
@@ -774,12 +782,115 @@ function wwxMore() {
     }
     wwxMoreBox.classList.toggle('show', !!area);
 }
-// at most once per frame
+function wwxMoreClick(e) {
+    e.stopPropagation();
+    var area = wwxMoreArea();
+    if (!area) return;
+    if (area.el === wwxPage() && wwxScrollUsable()) {
+        wwxScrollShow();
+    } else {
+        area.el.scrollBy({top: area.el.clientHeight * .8, behavior: 'smooth'});
+    }
+}
+
+// Scrollbar of the tile (since v1.22): a bar at the outer right edge that takes no space, like in the lists of Symcon.
+// At rest only the arrow is there. The bar replaces it after a click on the arrow or as soon as the tile scrolls (wheel,
+// keyboard) and goes again a moment after the mouse has left the tile.
+// Only the mouse sees it (wwx.css), touch and the apps scroll without one. Like the arrow it is a child of <html>.
+// Off per tile: <style>:root { --wwx-scrollbar: none; }</style>
+var WWX_BAR_GAP = 4, WWX_BAR_MIN = 28; // px: distance to the upper and lower edge, smallest length
+var WWX_BAR_ACTIVE = 800; // ms it stays stronger after scrolling
+var WWX_BAR_REST = 2000; // ms until the arrow returns after the mouse has left the tile
+var wwxScrollBox = null, wwxScrollTimer = 0, wwxScrollRest = 0, wwxScrollDrag = null, wwxScrollOn = false, wwxScrollOver = false;
+// length of the bar, way it can move and way the content can scroll, null = nothing to scroll
+function wwxScrollSize() {
+    var page = wwxPage(), view = page.clientHeight, all = page.scrollHeight;
+    if (all - view <= 1 || wwxPageFixed()) return null;
+    var track = view - 2 * WWX_BAR_GAP;
+    var length = Math.min(track, Math.max(WWX_BAR_MIN, track * view / all));
+    return {page: page, length: length, way: track - length, max: all - view};
+}
+function wwxScrollCreate() {
+    var box = document.createElement('div');
+    box.className = 'wwx-scrollbar';
+    box.setAttribute('aria-hidden', 'true');
+    var end = function () {
+        wwxScrollDrag = null;
+        box.classList.remove('drag');
+        wwxScrollLater();
+    };
+    box.addEventListener('pointerdown', function (e) {
+        if (e.button) return;
+        e.preventDefault(); // no text selection
+        wwxScrollDrag = {y: e.clientY, top: wwxPage().scrollTop};
+        box.setPointerCapture(e.pointerId);
+        box.classList.add('drag');
+    });
+    box.addEventListener('pointermove', function (e) {
+        if (!e.buttons) end(); // released outside the tile
+        var size = wwxScrollDrag && wwxScrollSize();
+        if (size && size.way > 0) size.page.scrollTop = wwxScrollDrag.top + (e.clientY - wwxScrollDrag.y) * size.max / size.way;
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (name) {
+        box.addEventListener(name, end);
+    });
+    root.appendChild(box);
+    return box;
+}
+function wwxScroll() {
+    if (!document.body) return;
+    var size = wwxScrollSize();
+    if (!wwxScrollBox) {
+        if (!size) return;
+        wwxScrollBox = wwxScrollCreate();
+    }
+    if (size) {
+        wwxScrollBox.style.height = size.length + 'px';
+        wwxScrollBox.style.transform = 'translateY(' + (WWX_BAR_GAP + size.way * size.page.scrollTop / size.max) + 'px)';
+    }
+    if (!size) wwxScrollOn = false;
+    wwxScrollBox.classList.toggle('show', wwxScrollOn);
+}
+// there is a scrollbar: a mouse is used, it is not switched off and the tile can be scrolled
+function wwxScrollUsable() {
+    wwxScroll();
+    return !!(wwxScrollBox && wwxScrollSize() && getComputedStyle(wwxScrollBox).display !== 'none');
+}
+function wwxScrollShow() {
+    wwxScrollOn = true;
+    wwxScrollLater();
+    wwxMoreSoon();
+}
+// back to the arrow, not while the mouse is over the tile
+function wwxScrollLater() {
+    clearTimeout(wwxScrollRest);
+    if (!wwxScrollOn || wwxScrollOver || wwxScrollDrag) return;
+    wwxScrollRest = setTimeout(function () {
+        wwxScrollOn = false;
+        wwxMoreSoon();
+    }, WWX_BAR_REST);
+}
+function wwxScrollMouse(over) {
+    if (wwxScrollOver === over) return;
+    wwxScrollOver = over;
+    wwxScrollLater();
+}
+// stronger while the tile scrolls, not for scroll areas inside it
+function wwxScrollActive(e) {
+    if (e.target !== document || !wwxScrollUsable()) return;
+    wwxScrollShow();
+    wwxScrollBox.classList.add('active');
+    clearTimeout(wwxScrollTimer);
+    wwxScrollTimer = setTimeout(function () { wwxScrollBox.classList.remove('active'); }, WWX_BAR_ACTIVE);
+}
+
+// arrow and scrollbar, at most once per frame
 function wwxMoreSoon() {
     if (wwxMoreWaiting) return;
     wwxMoreWaiting = true;
     requestAnimationFrame(function () {
         wwxMoreWaiting = false;
+        wwxScroll();
         wwxMore();
     });
 }
@@ -789,6 +900,9 @@ function wwxMoreStart() {
     if (window.ResizeObserver) new ResizeObserver(wwxMoreSoon).observe(document.body);
     window.addEventListener('resize', wwxMoreSoon);
     document.addEventListener('scroll', wwxMoreSoon, {capture: true, passive: true});
+    document.addEventListener('scroll', wwxScrollActive, {capture: true, passive: true});
+    root.addEventListener('mousemove', function () { wwxScrollMouse(true); }, {passive: true});
+    root.addEventListener('mouseleave', function () { wwxScrollMouse(false); });
     document.addEventListener('load', wwxMoreSoon, true);
     wwxMoreSoon();
 }
@@ -801,7 +915,7 @@ if (document.readyState === 'loading') {
 // Init (since v1.12): what wwx.js does on load, again after the content of a tile was replaced
 // without reloading the page (e.g. a module tile): apply the filters, update relative times,
 // mark 'data-open' elements and draw the sliders (both since v1.15), format numbers (since v1.17),
-// check for more content below and take over the values of choices (both since v1.20).
+// check for more content below (with the scrollbar of the tile) and take over the values of choices (both since v1.20).
 function wwxInit() {
     wwxFilterAll();
     wwxTimes();

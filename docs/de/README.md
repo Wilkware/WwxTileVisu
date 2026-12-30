@@ -2,7 +2,7 @@
 
 [![Symcon](https://img.shields.io/badge/Symcon-TileVisu--Skin-red.svg?style=flat-square)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-skins/)
 [![Product](https://img.shields.io/badge/Symcon%20Version-8.1-blue.svg?style=flat-square)](https://www.symcon.de/produkt/)
-[![Version](https://img.shields.io/badge/Skin%20Version-1.21.20261229-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
+[![Version](https://img.shields.io/badge/Skin%20Version-1.22.20261230-orange.svg?style=flat-square)](https://github.com/Wilkware/WwxTileVisu)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Stylesheet und Bausteine für eigene HTML-Kacheln in der Kachel-Visualisierung (TileVisu): Tabellen, Badges, Kopf- und Fußzeilen, Auswahl- und Aktualisieren-Knöpfe. Alles übernimmt die Farben des Visu-Themes. HTML, das für den WwxSkin im WebFront geschrieben wurde, wird weiterhin unterstützt.
@@ -171,13 +171,20 @@ Neu in v1.21:
 
 * `wwx-fill`: Der Inhalt füllt die Höhe der Kachel, ohne eigenes `height: 100%` im Skript. `<div class="wwx-kpi wwx-fill">` teilt die Höhe gleichmäßig auf die Karten auf, sonst steht alles untereinander und `wwx-foot` am unteren Rand.
 * `wwx-center`: Symbol, Wert und Text in der Mitte einer kleinen Kachel.
-* Beide stehen direkt im `<body>`. Passt der Inhalt nicht, rollt die Kachel wie gewohnt, der durchsichtige Scrollbalken macht den rechten Rand dann aber nicht mehr breiter (Chrome).
+* Beide stehen direkt im `<body>`. Passt der Inhalt nicht, rollt die Kachel wie gewohnt.
+
+Neu in v1.22:
+
+* Scrollbalken wie in den Listen von Symcon: Passt der Inhalt nicht, ist zuerst nur der Pfeil am unteren Rand zu sehen. Ein Klick darauf oder das Scrollen mit Mausrad und Tastatur ersetzt ihn durch den Balken. Verlässt die Maus die Kachel, kommt nach 2 Sekunden der Pfeil zurück.
+* Der Balken liegt ganz rechts im Rand der Kachel, ist blass und lässt sich mit der Maus ziehen. Er braucht keinen Platz, der rechte Rand bleibt immer gleich breit.
+* Er erscheint nur bei Bedienung mit der Maus. Auf Handy und Tablet ist jetzt auch der Balken des Browsers ausgeblendet (unter Android war er schwarz). Ein Tipp auf den Pfeil scrollt dort eine Seite weiter, ebenso in Tabellen mit `wwx-scroll`.
+* Abschalten: `<style>:root { --wwx-scrollbar: none; }</style>`. Tabellen in `wwx-scroll` behalten ihren bisherigen Balken.
 
 Allgemein:
 
 * Palettenfarben als CSS-Variablen, je Kachel überschreibbar: `--wwx-green`, `--wwx-blue`, `--wwx-yellow`, `--wwx-orange`, `--wwx-red`, `--wwx-violet`, `--wwx-gray`, `--wwx-brown`, z. B. `<style>:root { --wwx-red: #e53935; }</style>` (nur die Nuance; einen anderen Farbton bekommt man über die Rollenfarben).
   Die Akzentfarbe kommt immer aus dem Theme der Kachel-Visu (`--accent-color`).
-* Global wirken nur die Ränder der Kachel (Innenabstand von `<html>`, 0, einstellbar über `--wwx-body-margin`) und eine schmale Scrollleiste (Chrome am PC), dazu die Höhenaufteilung von `<html>` und `<body>`, wenn ein `wwx-scroll`, `wwx-fill` oder `wwx-center` direkt im `<body>` steht; alle Bausteine tragen das Präfix `wwx-`.
+* Global wirken nur die Ränder der Kachel (Innenabstand von `<html>`, 0, einstellbar über `--wwx-body-margin`) und der Scrollbalken der Kachel (nur mit der Maus), dazu die Höhenaufteilung von `<html>` und `<body>`, wenn ein `wwx-scroll`, `wwx-fill` oder `wwx-center` direkt im `<body>` steht; alle Bausteine tragen das Präfix `wwx-`.
 * `wwx.js` läuft in einem eigenen Gültigkeitsbereich und legt nur `wwxFilter()` und `wwx` (`{filter, times, theme, init, send, text, version, api}`) global an. Das Stylesheet wird aus demselben Ordner wie `wwx.js` geladen.
 * `wwx.version` nennt die Version von `wwx.js` und `wwx.css` (steht auch als `@version` im Kopf beider Dateien), `wwx.api` die Hauptversion der Schnittstelle (`wwx`, Klassen `wwx-…`, Antwort `{ok, skipped, message}`). Sie ändert sich nur bei inkompatiblen Änderungen.
 * Zu jedem Release liegen `wwx.js`, `wwx.css` und das Manifest `wwx.json` (Version, API, Prüfsummen) unter [Releases](https://github.com/Wilkware/WwxTileVisu/releases).
@@ -212,7 +219,7 @@ Allgemein:
     `<script type="application/javascript" src="./user/wwx.js"></script>`  
     ... oder, für Nutzer meiner [Pittis Skript-Bibliothek](https://community.symcon.de/t/pittis-skript-bibliothek/131876):  
     `$html = __TILE_VISU_SCRIPT; // als erste Zeile der HTML-Definition schreiben`
-4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.21.20261229"`.  
+4. Optional gegen den Browser-Cache: Version an das Skript hängen, z. B. `src="./user/wwx.js?v=1.22.20261230"`.  
     `wwx.js` lädt das Stylesheet dann mit derselben Version (`wwx.css?v=…`). Nach Änderungen am Stylesheet nur die Version hochzählen.
 
 > [!NOTE]
@@ -296,6 +303,13 @@ Antwort an `wwx.js`:
 Eine ausführliche Beschreibung der Technik und Zusammenhänge kann auf meinem [Blog](https://wilkware.de) auf der Seite [WwxTileVisu](https://wilkware.de/skins/wwx-tile-visu/) nachgelesen werden.
 
 ### 4. Versionshistorie
+
+v1.22.20261230
+
+* _NEU_: Scrollbalken ganz rechts im Rand der Kachel wie in den Listen von Symcon, nur mit der Maus (abschalten mit `--wwx-scrollbar: none`)
+* _NEU_: Der Pfeil am unteren Rand ist anklickbar: Er zeigt den Scrollbalken oder scrollt eine Seite weiter (Touch, `wwx-scroll`)
+* _FIX_: Passte der Inhalt nicht in die Kachel, war der rechte Rand 4 Pixel breiter (Chrome)
+* _FIX_: Beim Scrollen auf dem Handy erschien ein schwarzer Scrollbalken (Android)
 
 v1.21.20261229
 
